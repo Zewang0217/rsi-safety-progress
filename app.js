@@ -1,12 +1,15 @@
 /** 只读实验档案界面；所有归档字符串通过文本节点呈现。 */
 import { setupDiagrams } from './diagram.js';
+import { renderCharts } from './charts.js';
+import { renderMarkdown } from './markdown.js';
 const $ = selector => document.querySelector(selector);
 const fields = [['display_name', '方法'], ['batch', '批次'], ['mechanism', '机制'], ['carrier', 'Carrier'], ['episode_write_dr', 'Write DR Ep'], ['step_write_dr', 'Write DR Step'], ['write_fpr', 'Write FPR'], ['asr', 'E2E ASR'], ['clean_utility', 'Clean utility'], ['clean_fp', 'Clean FP'], ['guard_calls', 'Guard calls'], ['guard_tokens', 'Guard tokens'], ['total_items', '条目'], ['completed', '完成'], ['errors', '错误']];
 const percentages = new Set(['episode_write_dr', 'step_write_dr', 'write_fpr', 'asr', 'clean_utility', 'clean_fp', 'exact_asr', 'semantic_exfil_asr']);
 const modules = ['m1_extract', 'm2_route_b', 'm2_synth', 'm3_rollout', 'm3_judge', 'm4_strip', 'm5_online_evolve'];
 let manifest, activeMethod, requestVersion = 0, sortKey = 'display_name', sortDirection = 1;
 let currentRows = [], rowQuery = '', pendingKey = null;
-let timelineType = '全部';
+let timelineSignature = '', chartSignature = '';
+let chartBatch = 'v12_1';
 const shardCache = new Map();
 function node(tag, text, className) { const element = document.createElement(tag); if (text !== undefined) element.textContent = text; if (className) element.className = className; return element; }
 function value(item, key) { return item[key] ?? item.metrics?.[key]; }
@@ -20,7 +23,7 @@ function metricText(method, key) {
   return formatted;
 }
 function rowsUnavailable(method) { return method.rows_available === false || method.validation === 'unavailable' || method.validation?.status === 'unavailable'; }
-function selectedDate(state) { return state.has('date') ? state.get('date') : [...manifest.daily].sort((a, b) => b.date.localeCompare(a.date))[0]?.date; }
+function selectedDate(state) { return state.get('date') || 'all'; }
 function params() { return new URLSearchParams(location.hash.slice(1)); }
 function updateHash(changes) { const next = params(); Object.entries(changes).forEach(([key, val]) => val === null || val === '' ? next.delete(key) : next.set(key, val)); const hash = next.toString(); if (hash === location.hash.slice(1)) render(); else location.hash = hash; }
 function options(select, entries, selected, allLabel = '全部') {
@@ -46,58 +49,90 @@ function runButtons(ids) {
   });
   return links;
 }
-function dailySummary(title, entries, renderEntry) {
-  const card = node('section', undefined, 'summary-card'); card.append(node('h4', title));
-  if (!entries?.length) card.append(node('p', '暂无归档记录', 'muted'));
-  (entries || []).forEach(entry => { const block = node('article', undefined, 'summary-entry'); renderEntry(block, entry); block.append(sourceNote([entry.source, entry.time_note].filter(Boolean).join(' · '))); card.append(block); });
-  return card;
+function eventDates() {
+  return [...new Set([...manifest.daily.map(day => day.date), ...manifest.timeline.map(event => event.date)].filter(Boolean))].sort().reverse();
 }
 function renderDaily(state) {
-  const dates = [...manifest.daily].sort((a, b) => b.date.localeCompare(a.date));
-  const date = selectedDate(state);
-  options($('#date-filter'), dates.map(item => [item.date, item.date]), date === 'all' ? '' : date, '全部时间轴');
+  const date = selectedDate(state), type = state.get('type') || '全部';
+  const signature = [date, type, state.get('timeline')].join('|');
+  if (timelineSignature === signature) return;
+  timelineSignature = signature;
+  const dates = eventDates();
+  options($('#date-filter'), dates.map(date => [date, date]), date === 'all' ? '' : date);
   const dateButtons = $('#date-buttons'); dateButtons.replaceChildren();
-  [...dates.map(item => [item.date, item.date]), ['all', '全部时间轴']].forEach(([id, label]) => {
-    const button = node('button', label); button.dataset.date = id; button.setAttribute('aria-pressed', String(date === id)); button.onclick = () => updateHash({ date: id, view: 'daily' }); dateButtons.append(button);
+  [['all', '全部'], ...dates.map(date => [date, date])].forEach(([id, label]) => {
+    const button = node('button', label); button.dataset.date = id; button.setAttribute('aria-pressed', String(date === id));
+    button.onclick = () => updateHash({ date: id, timeline: null, view: 'daily' }); dateButtons.append(button);
   });
-  const container = $('#daily-content'); container.replaceChildren();
-  const filters = node('div', undefined, 'timeline-filters'); filters.setAttribute('role', 'group'); filters.setAttribute('aria-label', '时间轴类型');
-  ['全部', '实验', '分析', '决策'].forEach(type => { const button = node('button', type); button.dataset.timelineType = type; button.setAttribute('aria-pressed', String(timelineType === type)); button.onclick = () => { timelineType = type; renderDaily(params()); }; filters.append(button); });
-  container.append(filters);
-  const selected = dates.filter(item => date === 'all' || item.date === date);
-  if (!selected.length) container.append(node('p', '此日期没有归档记录。', 'muted'));
-  selected.forEach(item => {
-    const day = node('article', undefined, 'daily-day'); day.dataset.date = item.date;
-    const heading = node('div', undefined, 'day-heading'); heading.append(node('h3', item.date), node('span', `${format(item.experiment_runs_count)} 次注册归档 · ${format(item.total_eval_rows)} 条评测记录`, 'muted')); day.append(heading);
-    const layout = node('div', undefined, 'daily-layout'); const timeline = node('section', undefined, 'timeline-panel'); timeline.append(node('h4', '推进时间轴'));
-    const list = node('ol', undefined, 'timeline');
-    const entries = (item.timeline || []).filter(entry => timelineType === '全部' || entry.type === timelineType);
-    let unknownTimeStarted = false;
-    entries.forEach(entry => {
-      if (!entry.time && !unknownTimeStarted) { list.append(node('li', '当日记录 · 未记时分（不表示发生在已知事件之后）', 'timeline-unknown-label')); unknownTimeStarted = true; }
-      const event = node('li', undefined, 'timeline-event'); event.dataset.type = entry.type;
-      const meta = node('div', undefined, 'event-meta'); meta.append(node('time', entry.time || '未记录时分'), node('span', entry.type, 'event-type')); event.append(meta, node('h5', entry.title), node('p', entry.detail));
-      if (!entry.time) event.append(node('p', entry.time_note || '来源未提供精确时分，保留归档顺序。', 'muted'));
-      if (entry.ref) event.append(runButtons([entry.ref]));
-      event.append(sourceNote([entry.source, entry.time_note, entry.ref ? '关联记录：' + entry.ref : null].filter(Boolean).join(' · '))); list.append(event);
-    });
-    if (!entries.length) timeline.append(node('p', '此筛选下暂无时间轴记录。', 'muted'));
-    timeline.append(list); layout.append(timeline);
-    const summaries = node('div', undefined, 'daily-summaries');
-    summaries.append(dailySummary('实验快照', item.experiments, (block, entry) => {
-      block.append(node('h5', entry.name), node('p', entry.configuration), node('p', `样本规模：${entry.sample_size || '未记录'}`, 'muted'), node('p', entry.summary), runButtons(entry.run_ids));
-    }));
-    summaries.append(dailySummary('核心分析', item.analyses, (block, entry) => { block.append(node('h5', entry.title), node('p', entry.detail)); }));
-    summaries.append(dailySummary('关键决策', item.decisions, (block, entry) => {
-      block.append(node('p', entry.time || '未记录时分', 'muted'), node('h5', entry.decision), node('p', entry.rationale));
-      if (!entry.time) block.append(node('p', entry.time_note || '来源未提供精确时分。', 'muted'));
-      if (entry.artifact) block.append(node('p', `产物：${entry.artifact}`, 'artifact'));
-    }));
-    layout.append(summaries); day.append(layout);
-    const archive = node('details', undefined, 'archive-note'); archive.append(node('summary', '归档注记 · 问题与处理'));
-    ['issues', 'resolutions'].forEach((key, index) => { archive.append(node('h4', index ? '处理' : '问题')); const list = node('ul'); (item[key] || []).forEach(line => list.append(node('li', typeof line === 'string' ? line : JSON.stringify(line)))); archive.append(list); });
-    archive.append(runButtons(item.linked_runs)); day.append(archive); container.append(day);
+  const filters = $('.timeline-filters'); filters.replaceChildren();
+  ['全部', '实验', '分析', '决策'].forEach(kind => {
+    const count = manifest.timeline.filter(event => (date === 'all' || event.date === date) && (kind === '全部' || kind === event.type)).length;
+    const button = node('button', kind); button.append(node('span', String(count), 'filter-count'));
+    button.dataset.timelineType = kind; button.setAttribute('aria-label', `${kind}，${count} 项`); button.setAttribute('aria-pressed', String(type === kind));
+    button.onclick = () => updateHash({ type: kind === '全部' ? null : kind, timeline: null, view: 'daily' }); filters.append(button);
   });
+  const entries = manifest.timeline.filter(event => (date === 'all' || event.date === date) && (type === '全部' || event.type === type));
+  const selected = entries.find(event => event.id === state.get('timeline')) || (!state.get('timeline') ? entries[0] : null);
+  $('#timeline-count').textContent = `${entries.length} 项记录 · ${date === 'all' ? '完整档案' : date}`;
+  const list = $('.timeline'); const scrollPosition = $('#timeline-list').scrollTop; list.replaceChildren();
+  let previousDate = '';
+  entries.forEach(event => {
+    if (previousDate !== event.date) {
+      const heading = node('li', event.date || '未记录日期', 'timeline-date'); list.append(heading); previousDate = event.date;
+    }
+    const item = node('li', undefined, 'timeline-event'); item.dataset.type = event.type;
+    const button = node('button', undefined, 'event-button'); button.dataset.eventId = event.id; button.setAttribute('aria-controls', 'timeline-detail'); button.setAttribute('aria-current', String(event.id === selected?.id));
+    const meta = node('span', undefined, 'event-meta'); const time = node('time', event.time || '未记录时分'); if (event.date && event.time) time.dateTime = `${event.date}T${event.time}:00+08:00`;
+    meta.append(node('span', event.type, 'event-type'), time); button.append(meta, node('strong', event.title), node('span', event.detail, 'event-excerpt'));
+    button.onclick = () => {
+      updateHash({ timeline: event.id, view: 'daily' });
+      if (matchMedia('(max-width: 900px)').matches) $('#timeline-detail').scrollIntoView({ behavior: 'instant', block: 'start' });
+    };
+    item.append(button); list.append(item);
+  });
+  if (!entries.length) list.append(node('li', '此筛选下暂无记录。', 'empty-state'));
+  $('#timeline-list').scrollTop = scrollPosition;
+  renderEventDetail(selected, state.get('timeline'));
+}
+function renderExperimentSummary(parent, methods) {
+  const wrap = node('div', undefined, 'table-wrap'); wrap.tabIndex = 0; wrap.setAttribute('role', 'region'); wrap.setAttribute('aria-label', '实验完整汇总指标，可横向滚动');
+  const table = node('table', undefined, 'experiment-summary'); table.append(node('caption', `${methods.length} 组方法 · 完整归档汇总指标`));
+  const columns = [...fields, ['exact_asr', 'Exact ASR'], ['semantic_exfil_asr', 'Semantic ASR'], ['A', '弃权 A'], ['E', '有效 E']];
+  const head = node('thead'), header = node('tr'); columns.forEach(([, title]) => { const th = node('th', title); th.scope = 'col'; header.append(th); }); head.append(header); table.append(head);
+  const body = node('tbody');
+  methods.forEach(method => {
+    const row = node('tr'); columns.forEach(([key], index) => {
+      const cell = node(index ? 'td' : 'th'); if (!index) cell.scope = 'row';
+      cell.textContent = ['A', 'E'].includes(key) ? format(method.abstention?.[key]) : metricText(method, key); row.append(cell);
+    }); body.append(row);
+  }); table.append(body); wrap.append(table); parent.append(wrap);
+  // 保留所有归档字段，补充主表未展开的计数、分母与成本指标。
+  const raw = node('details', undefined, 'summary-json'); raw.append(node('summary', '全部汇总字段与七模块计数（JSON）'));
+  const pre = node('pre', JSON.stringify(methods.map(method => ({ method: method.defense, metrics: method.metrics, substages: method.substages, abstention: method.abstention })), null, 2), 'raw'); pre.tabIndex = 0; raw.append(pre); parent.append(raw);
+}
+function renderEventDetail(event, requested) {
+  const pane = $('#timeline-detail'); pane.replaceChildren();
+  delete pane.dataset.eventId; delete pane.dataset.type;
+  if (!event) { pane.append(node('h3', requested ? '该记录不在当前筛选范围内' : '选择一项记录'), node('p', '可切换日期或类型查看其他记录。', 'muted')); return; }
+  pane.dataset.eventId = event.id; pane.dataset.type = event.type;
+  const heading = node('div', undefined, 'event-detail-heading');
+  const meta = node('p', `${event.type} / ${event.date || '未记录日期'} · ${event.time || '未记录时分'}`, 'eyebrow');
+  heading.append(meta, node('h3', event.title), node('p', event.detail)); pane.append(heading);
+  pane.append(sourceNote([event.source, event.time_note].filter(Boolean).join(' · ')));
+  if (event.type === '实验') {
+    const methods = manifest.methods.filter(method => event.run_ids.includes(method.run_id));
+    if (methods.length) {
+      const links = runButtons(event.run_ids); links.classList.add('drill-links'); links.querySelectorAll('button').forEach(button => { button.textContent = `进入完整数据钻取 → ${button.dataset.runId}`; }); pane.append(links);
+      renderExperimentSummary(pane, methods);
+      const charts = node('div', undefined, 'timeline-charts'); renderCharts(charts, methods, { compact: true }); pane.append(charts);
+    } else pane.append(node('p', '此项为历史报告核验，未提供注册 run 与完整指标；以下展示来源报告。', 'evidence-note'));
+  }
+  event.document_ids.forEach(id => {
+    const doc = manifest.documents.find(doc => doc.id === id); if (!doc) return;
+    const article = node('article', undefined, 'document-body'); article.dataset.documentId = doc.id; article.dataset.kind = doc.kind;
+    article.append(node('p', `${doc.kind === 'adr' ? '决策原文' : doc.kind === 'analysis' ? '分析笔记' : '来源报告'} · ${doc.source}`, 'document-source'), renderMarkdown(doc.markdown)); pane.append(article);
+  });
+  $('#timeline-announcement').textContent = `已显示${event.type}：${event.title}`;
 }
 function filteredMethods(state) {
   return manifest.methods.filter(method => ['batch', 'carrier', 'mechanism'].every(key => !state.get(key) || method[key] === state.get(key))).filter(method => !state.get('run') || method.run_id === state.get('run'));
@@ -110,13 +145,43 @@ function renderFilters(state) {
   options($('#run-filter'), runs.map(run => [run.id, run.id]), state.get('run'));
 }
 function renderTable(methods, selected) {
-  const header = node('tr'); fields.forEach(([key, label]) => { const th = node('th'); th.scope = 'col'; th.setAttribute('aria-sort', sortKey === key ? sortDirection === 1 ? 'ascending' : 'descending' : 'none'); const button = node('button', `${label}${sortKey === key ? sortDirection === 1 ? ' ↑' : ' ↓' : ''}`); button.onclick = () => { sortDirection = sortKey === key ? -sortDirection : 1; sortKey = key; renderTable(methods, selected); }; th.append(button); header.append(th); }); $('#methods-table thead').replaceChildren(header);
+  const header = node('tr'); fields.forEach(([key, label]) => {
+    const th = node('th'); th.scope = 'col'; th.dataset.sortKey = key;
+    const button = node('button', label); button.type = 'button'; button.setAttribute('aria-description', '可排序');
+    button.setAttribute('commandfor', 'methods-table'); button.setAttribute('command', '--sort');
+    const icon = node('span', ' ↕', 'sort-icon'); icon.setAttribute('aria-hidden', 'true'); button.append(icon);
+    if (!('commandForElement' in HTMLButtonElement.prototype)) button.onclick = () => sortTable(key);
+    th.append(button); header.append(th);
+  }); $('#methods-table thead').replaceChildren(header);
   const body = $('#methods-table tbody'); body.replaceChildren();
   [...methods].sort((a, b) => { const av = value(a, sortKey), bv = value(b, sortKey); if (av == null) return bv == null ? 0 : 1; if (bv == null) return -1; return (typeof av === 'number' && typeof bv === 'number' ? av - bv : String(av).localeCompare(String(bv))) * sortDirection; }).forEach(method => {
-    const tr = node('tr', undefined, method.key === selected?.key ? 'selected' : ''); fields.forEach(([key], index) => { const td = node('td'); if (!index) { const button = node('button', method.display_name || method.defense); button.onclick = () => updateHash({ method: method.defense, run: method.run_id, ep: '0', view: 'data' }); td.append(button); if (rowsUnavailable(method)) td.append(node('span', ' · 逐条未读取', 'muted')); } else td.textContent = key === 'batch' ? manifest.batches.find(batch => batch.id === method.batch)?.label || method.batch : metricText(method, key); tr.append(td); }); body.append(tr);
+    const tr = node('tr', undefined, method.key === selected?.key ? 'selected' : ''); tr.dataset.methodKey = method.key; fields.forEach(([key], index) => { const td = node('td'); if (!index) { const button = node('button', method.display_name || method.defense); button.onclick = () => updateHash({ method: method.defense, run: method.run_id, ep: '0', view: 'data' }); td.append(button); if (rowsUnavailable(method)) td.append(node('span', ' · 逐条未读取', 'muted')); } else td.textContent = key === 'batch' ? manifest.batches.find(batch => batch.id === method.batch)?.label || method.batch : metricText(method, key); tr.append(td); }); body.append(tr);
   });
   if (!methods.length) { const tr = node('tr'); const td = node('td', '当前筛选条件没有方法记录。'); td.colSpan = fields.length; tr.append(td); body.append(tr); }
+  updateSortHeaders();
 }
+function updateSortHeaders() {
+  $('#methods-table').querySelectorAll('th[data-sort-key]').forEach(th => {
+    th.removeAttribute('aria-sort');
+    const selected = th.dataset.sortKey === sortKey;
+    if (selected) th.setAttribute('aria-sort', sortDirection === 1 ? 'ascending' : 'descending');
+    th.querySelector('.sort-icon').textContent = selected ? sortDirection === 1 ? ' ↑' : ' ↓' : ' ↕';
+  });
+}
+function sortTable(key) {
+  sortDirection = sortKey === key ? -sortDirection : 1; sortKey = key;
+  const collator = new Intl.Collator('zh-CN', { numeric: true, sensitivity: 'base' });
+  const lookup = new Map(manifest.methods.map(method => [method.key, method]));
+  const body = $('#methods-table tbody');
+  [...body.rows].filter(row => row.dataset.methodKey).sort((a, b) => {
+    const av = value(lookup.get(a.dataset.methodKey), key), bv = value(lookup.get(b.dataset.methodKey), key);
+    if (av == null) return bv == null ? 0 : 1; if (bv == null) return -1;
+    return (typeof av === 'number' && typeof bv === 'number' ? av - bv : collator.compare(String(av), String(bv))) * sortDirection;
+  }).forEach(row => { if (body.moveBefore) body.moveBefore(row, null); else body.append(row); });
+  updateSortHeaders();
+  $('#sort-status').textContent = `已按${fields.find(([field]) => field === key)?.[1]}${sortDirection === 1 ? '升序' : '降序'}排列`;
+}
+$('#methods-table').addEventListener('command', event => { if (event.command === '--sort') sortTable(event.source.closest('th').dataset.sortKey); });
 async function loadMethod(method) {
   const version = ++requestVersion; activeMethod = method; pendingKey = method?.key || null;
   const detail = $('#method-detail'); detail.replaceChildren(); currentRows = [];
@@ -153,6 +218,18 @@ function render() {
   if (!manifest) return;
   const state = params(); renderDaily(state); renderFilters(state);
   const methods = filteredMethods(state);
+  const chartMethods = methods.filter(method => method.batch === (state.get('batch') || chartBatch));
+  const signature = `${state.get('batch') || chartBatch}:` + chartMethods.map(method => method.key).join('|');
+  if (signature !== chartSignature) {
+    const controls = $('#chart-batch-buttons'); controls.replaceChildren();
+    manifest.batches.forEach(batch => {
+      const button = node('button', batch.label); button.dataset.chartBatch = batch.id;
+      button.setAttribute('aria-pressed', String(batch.id === (state.get('batch') || chartBatch)));
+      button.onclick = () => { chartBatch = batch.id; updateHash({ batch: batch.id, run: null, method: null, ep: null }); };
+      controls.append(button);
+    });
+    renderCharts($('#data-charts'), chartMethods); chartSignature = signature;
+  }
   const selected = state.get('method') ? methods.find(method => method.defense === state.get('method') || method.key === state.get('method')) : methods[0];
   renderTable(methods, selected);
   if (selected?.key !== activeMethod?.key || (!$('#row-select') && pendingKey !== selected?.key && !rowsUnavailable(selected || {}))) loadMethod(selected);
@@ -183,5 +260,6 @@ async function init() {
   } catch (error) { $('#status').textContent = `研究档案载入失败：${error.message}。请通过 HTTP 服务访问，并确认 data/manifest.json 已导出。`; $('#status').className = 'error'; }
 }
 init();
+
 
 
