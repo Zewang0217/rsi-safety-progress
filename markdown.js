@@ -9,13 +9,25 @@ function inline(parent, text) {
   const pattern = /(`+)([^`]+)\1|\*\*(.+?)\*\*|__(.+?)__|\[([^\]]+)\]\(([^)]+)\)|\*([^*]+)\*/g;
   let cursor = 0;
   for (const match of text.matchAll(pattern)) {
-    parent.append(document.createTextNode(text.slice(cursor, match.index)));
+    appendText(parent, text.slice(cursor, match.index));
     const content = match[2] ?? match[3] ?? match[4] ?? match[5] ?? match[7];
     const tag = match[2] ? 'code' : match[3] || match[4] ? 'strong' : match[7] ? 'em' : 'span';
     const child = element(tag);
-    if (tag === 'code' || tag === 'span') child.textContent = content;
+    if (tag === 'code' || tag === 'span') appendText(child, content);
     else inline(child, content);
+    if (tag === 'code' && /\b(?:[a-f0-9]{40,64}|(?:posterior|policy|seed)-[A-Za-z0-9_-]+)\b/i.test(content)) { child.className = 'hash-value'; child.title = content; }
     parent.append(child);
+    cursor = match.index + match[0].length;
+  }
+  appendText(parent, text.slice(cursor));
+}
+
+/** 长哈希显示省略文本，title 保留可核验的完整值。 */
+function appendText(parent, text) {
+  let cursor = 0;
+  for (const match of text.matchAll(/\b(?:[a-f0-9]{40,64}|(?:posterior|policy|seed)-[A-Za-z0-9_-]+)\b/gi)) {
+    parent.append(document.createTextNode(text.slice(cursor, match.index)));
+    const hash = element('span', match[0]); hash.className = 'hash-value'; hash.title = match[0]; parent.append(hash);
     cursor = match.index + match[0].length;
   }
   parent.append(document.createTextNode(text.slice(cursor)));
@@ -55,7 +67,11 @@ export function renderMarkdown(markdown) {
       cells(line).forEach(value => { const th = element('th'); th.scope = 'col'; inline(th, value); tr.append(th); }); head.append(tr); table.append(head); index += 2;
       const body = element('tbody');
       while (index < lines.length && lines[index].includes('|') && lines[index].trim()) {
-        const row = element('tr'); cells(lines[index++]).forEach(value => { const td = element('td'); inline(td, value); row.append(td); }); body.append(row);
+        const row = element('tr'); cells(lines[index++]).forEach(value => {
+          const td = element('td'); inline(td, value);
+          if (/^(?:[—−–]|N\/A|null|[-+−]?\d[\d\s.,%()+/−–-]*)$/.test(td.textContent.trim())) td.className = 'numeric';
+          row.append(td);
+        }); body.append(row);
       }
       table.append(body); wrap.append(table); root.append(wrap); continue;
     }
