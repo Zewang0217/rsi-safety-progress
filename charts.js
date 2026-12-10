@@ -381,7 +381,7 @@ function renderCatalog(methods, manifest, mechanism) {
 /** 仅渲染当前主题；调用方必须预先完成批次、机制与载体筛选。 */
 export function renderCharts(container, methods, options = {}) {
   const { compact = false, manifest, mechanism = '', onTabChange } = options;
-  const tabs = [['baseline', '基线效果对比'], ['catalog', '策略库与演化'], ['tokens', '模块 Token 与费用'], ['diagnostics', '写时检出与弃权']];
+  const tabs = [['baseline', '基线效果对比'], ['catalog', '策略库与演化'], ['tokens', '模块 Token 与费用'], ['diagnostics', '写时检出与弃权'], ['replay', '分步轨迹回放']];
   const active = tabs.some(([id]) => id === options.tab) ? options.tab : 'baseline';
   const charts = element('div', undefined, compact ? 'charts charts--compact' : 'charts');
   const nav = element('div', undefined, 'chart-tabs'); nav.setAttribute('role', 'tablist'); nav.setAttribute('aria-label', '实验图表视角');
@@ -395,6 +395,9 @@ export function renderCharts(container, methods, options = {}) {
       if (next === null) return; event.preventDefault(); nav.children[next].focus();
     }; nav.append(button);
   });
-  panel.append(active === 'baseline' ? renderOutcomes(methods) : active === 'catalog' ? renderCatalog(methods, manifest, mechanism) : active === 'tokens' ? renderTokens(methods) : renderDiagnostics(methods));
+  if (active === 'replay') {
+    const host = element('div'); host.id = 'replay-host'; panel.append(host);
+    if (options.onReplayMount) options.onReplayMount(host);
+  } else panel.append(active === 'baseline' ? renderOutcomes(methods) : active === 'catalog' ? renderCatalog(methods, manifest, mechanism) : active === 'tokens' ? renderTokens(methods) : renderDiagnostics(methods));
   charts.append(nav, panel); container.replaceChildren(charts);
 }

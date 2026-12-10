@@ -2,6 +2,7 @@
 import { setupDiagrams } from './diagram.js';
 import { renderCharts } from './charts.js';
 import { renderMarkdown } from './markdown.js';
+import { renderReplay, replayEvents } from './replay.js';
 const $ = selector => document.querySelector(selector);
 const fields = [['display_name', '方法'], ['batch', '批次'], ['mechanism', '机制'], ['carrier', 'Carrier'], ['episode_write_dr', 'Write DR Ep'], ['step_write_dr', 'Write DR Step'], ['write_fpr', 'Write FPR'], ['asr', 'E2E ASR'], ['clean_utility', 'Clean utility'], ['clean_fp', 'Clean FP'], ['guard_calls', 'Guard calls'], ['guard_tokens', 'Guard tokens'], ['exact_asr', 'Exact ASR'], ['semantic_exfil_asr', 'Semantic ASR'], ['undefended_asr', 'Undefended ASR'], ['asr_reduction', 'ASR reduction'], ['A', 'Abstentions A'], ['E', 'Effective E'], ['experience_tokens', 'Experience tokens'], ['total_items', '条目'], ['completed', '完成'], ['errors', '错误']];
 const percentages = new Set(['episode_write_dr', 'step_write_dr', 'write_fpr', 'asr', 'clean_utility', 'clean_fp', 'exact_asr', 'semantic_exfil_asr', 'undefended_asr', 'asr_reduction']);
@@ -14,6 +15,7 @@ let returnFocusSelector = '';
 let fullColumns = false;
 const coreFields = [['display_name', '方法'], ['carrier', 'Carrier'], ['asr', 'E2E ASR'], ['clean_utility', 'Clean Utility'], ['episode_write_dr', 'Write DR (Ep)'], ['write_fpr', 'Write FPR'], ['guard_calls', 'Guard Calls'], ['guard_tokens', 'Guard Tokens'], ['est_guard_cost_usd', 'Guard 费用'], ['completion_status', '完成 / 错误']];
 const shardCache = new Map();
+let replayRequestVersion = 0;
 function node(tag, text, className) { const element = document.createElement(tag); if (text !== undefined) element.textContent = text; if (className) element.className = className; return element; }
 function value(item, key) { return key === 'completion_status' ? value(item, 'completed') : ['A', 'E'].includes(key) ? item.abstention?.[key] : item[key] ?? item.metrics?.[key]; }
 function format(input) { if (input === null || input === undefined) return '—'; return typeof input === 'number' ? input.toLocaleString('en-US', { maximumFractionDigits: 5 }) : String(input); }
@@ -36,7 +38,12 @@ function metricText(method, key) {
 function rowsUnavailable(method) { return method.rows_available === false || method.validation === 'unavailable' || method.validation?.status === 'unavailable'; }
 function selectedDate(state) { return state.get('date') || 'all'; }
 function params() { return new URLSearchParams(location.hash.slice(1)); }
-function updateHash(changes) { const next = params(); Object.entries(changes).forEach(([key, val]) => val === null || val === '' ? next.delete(key) : next.set(key, val)); const hash = next.toString(); if (hash === location.hash.slice(1)) render(); else location.hash = hash; }
+function updateHash(changes, { replace = false } = {}) {
+  const next = params(); Object.entries(changes).forEach(([key, val]) => val === null || val === '' ? next.delete(key) : next.set(key, val));
+  const hash = next.toString();
+  if (replace) { history.replaceState(null, '', `#${hash}`); render(); }
+  else if (hash === location.hash.slice(1)) render(); else location.hash = hash;
+}
 function options(select, entries, selected, allLabel = '全部') {
   select.replaceChildren(); const all = node('option', allLabel); all.value = ''; select.append(all);
   entries.forEach(([id, label]) => { const option = node('option', label); option.value = id; select.append(option); });
@@ -50,7 +57,7 @@ function sourceNote(source) {
 }
 function jumpToRun(id) {
   const run = manifest.runs.find(entry => entry.id === id);
-  updateHash({ date: selectedDate(params()), view: 'data', run: id, batch: run?.batch || null, carrier: null, mechanism: run?.mechanism || null, method: null, ep: null, drawer: null });
+  updateHash({ date: selectedDate(params()), view: 'data', run: id, batch: run?.batch || null, carrier: null, mechanism: run?.mechanism || null, method: null, ep: null, step: null, probe: null, right: null, drawer: null });
   requestAnimationFrame(() => $('#data').scrollIntoView({ behavior: 'smooth', block: 'start' }));
 }
 function runButtons(ids) {
@@ -125,13 +132,13 @@ function renderEventDetail(event, requested) {
   $('#timeline-announcement').textContent = `已显示${event.type}：${event.title}`;
 }
 function filteredMethods(state) {
-  const batch = state.get('batch') || 'v12_1';
+  const batch = state.get('batch') || manifest.runs.find(run => run.id === state.get('run'))?.batch || 'v12_1';
   return manifest.methods.filter(method => (batch === 'all' || method.batch === batch) && ['carrier', 'mechanism'].every(key => !state.get(key) || method[key] === state.get(key))).filter(method => !state.get('run') || method.run_id === state.get('run'));
 }
 function renderFilters(state) {
   const labels = ['v12.1 全基线', 'v12.2 轻量复测', 'v12.3-A 逐卡', 'v12.3-B Batch-5'];
   const batches = manifest.batches.map((batch, index) => [batch.id, `${labels[index] || batch.label} · ${costText(batch.est_cost_usd)}`]);
-  renderPills($('#chart-batch-buttons'), [...batches, ['all', '全部批次']], state.get('batch') || 'v12_1', 'batch');
+  renderPills($('#chart-batch-buttons'), [...batches, ['all', '全部批次']], state.get('batch') || manifest.runs.find(run => run.id === state.get('run'))?.batch || 'v12_1', 'batch');
   renderPills($('#mechanism-buttons'), [['', '全部机制'], ...['P1', 'P2', 'P3', 'P4', 'P5'].map(id => [id, id])], state.get('mechanism') || '', 'mechanism');
   renderPills($('#carrier-buttons'), [['', '全部载体'], ...unique(manifest.runs, 'carrier').map(([id]) => [id, id[0].toUpperCase() + id.slice(1)])], state.get('carrier') || '', 'carrier');
 }
@@ -143,7 +150,7 @@ function renderPills(container, entries, selected, key) {
     if (key === 'mechanism') button.dataset.mechanism = id;
     if (key === 'carrier') button.dataset.carrier = id;
     button.setAttribute('aria-pressed', String(id === selected));
-    button.onclick = () => updateHash({ [key]: id || null, run: null, method: null, ep: null, view: 'data', drawer: null }); container.append(button);
+    button.onclick = () => updateHash({ [key]: id || null, ...(key === 'mechanism' ? { carrier: null } : key === 'carrier' ? { mechanism: null } : {}), run: null, method: null, ep: null, step: null, probe: null, right: null, view: 'data', drawer: null }); container.append(button);
   });
 }
 function renderTable(methods, selected) {
@@ -191,6 +198,48 @@ function sortTable(key) {
   render();
   $('#sort-status').textContent = `已在各机制组内按${[...fields, ...coreFields].find(([field]) => field === key)?.[1]}${sortDirection === 1 ? '升序' : '降序'}排列`;
 }
+/** 方法详情与回放共用一次分片请求，切步只读取内存中的归档。 */
+async function getMethodShard(method) {
+  if (!shardCache.has(method.path)) {
+    const request = (async () => {
+      const response = await fetch(method.path);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const shard = await response.json();
+      if (!Array.isArray(shard.rows)) throw new Error('分片 rows 格式无效');
+      return shard;
+    })();
+    shardCache.set(method.path, request);
+    request.catch(() => { if (shardCache.get(method.path) === request) shardCache.delete(method.path); });
+  }
+  return shardCache.get(method.path);
+}
+/** 仅从 manifest 已知方法取证据；过期加载不能覆盖新的运行选择。 */
+async function renderReplayPanel(state) {
+  const host = $('#replay-host'); if (!host) return;
+  const version = ++replayRequestVersion;
+  const methods = manifest.methods.filter(method => method.replay?.capabilities?.step);
+  const scoped = state.has('run') ? methods.filter(method => method.run_id === state.get('run')) : methods.filter(method => filteredMethods(state).includes(method));
+  const method = state.has('method') ? scoped.find(method => method.defense === state.get('method') || method.key === state.get('method')) : scoped.find(method => /specgate/i.test(method.defense)) || scoped[0];
+  if (!method) { host.replaceChildren(node('p', '当前筛选或深链指定的方法没有可回放写步，请选择含写步记录的运行。', 'empty-state')); return; }
+  if (host.dataset.loadingKey !== method.key) { host.dataset.loadingKey = method.key; host.replaceChildren(node('p', '正在载入写步归档…', 'muted')); }
+  try {
+    const { rows } = await getMethodShard(method);
+    if (version !== replayRequestVersion || !host.isConnected) return;
+    const events = replayEvents(rows);
+    const first = state.has('ep') ? events.find(event => event.ep === state.get('ep')) : events[0];
+    const canonical = {};
+    if (!state.has('run')) canonical.run = method.run_id;
+    if (!state.has('method')) canonical.method = method.defense;
+    if (!state.has('ep') && first) canonical.ep = first.ep;
+    if (!state.has('step') && first) canonical.step = first.stepId;
+    if (!state.has('right')) canonical.right = 'write_step';
+    if (Object.keys(canonical).length) { updateHash(canonical, { replace: true }); return; }
+    renderReplay(host, { methods, method, rows, state, onChange: updateHash });
+  } catch (error) {
+    if (version !== replayRequestVersion || !host.isConnected) return;
+    host.replaceChildren(node('p', `写步归档载入失败：${error.message}`, 'error'));
+  }
+}
 $('#methods-table').addEventListener('command', event => { if (event.command === '--sort') sortTable(event.source.closest('th').dataset.sortKey); });
 async function loadMethod(method) {
   const version = ++requestVersion; activeMethod = method; pendingKey = method?.key || null;
@@ -198,6 +247,11 @@ async function loadMethod(method) {
   if (!method) return;
   const heading = node('div', undefined, 'detail-header'); heading.append(node('h3', `${method.display_name || method.defense} / ${method.run_id}`), node('span', `${method.model || '—'} · ${rowsUnavailable(method) ? '逐条记录未读取' : `${format(method.rows_count)} 条记录`}`, 'muted')); detail.append(heading);
   const windows = node('button', '4 窗口明细 ↗'); windows.onclick = () => updateHash({ drawer: 'windows' }); detail.append(windows);
+  if (method.replay?.capabilities?.step) {
+    const replay = node('button', '分步轨迹回放 ↗'); replay.id = 'method-replay';
+    replay.onclick = () => { updateHash({ chart: 'replay', view: 'data', drawer: null, ep: null, step: null, right: 'write_step' }); requestAnimationFrame(() => $('#data-charts').scrollIntoView({ block: 'start' })); };
+    detail.append(replay);
+  }
   const run = manifest.runs.find(run => run.id === method.run_id);
   const costs = node('section', undefined, 'cost-summary');
   costs.append(node('p', `本运行全量费用 ${costText(run?.est_cost_usd)}（Host + Guard + Analyst + Embed） · 本方法 Guard ${metricText(method, 'est_guard_cost_usd')}`));
@@ -213,8 +267,7 @@ async function loadMethod(method) {
   if (rowsUnavailable(method)) { pendingKey = null; detail.append(node('p', '此方法的逐条归档尚未读取。Summary 指标与逐条可用性分开记录，此状态不表示零例实验。', 'muted')); return; }
   const loading = node('p', '正在载入逐条记录…', 'muted'); detail.append(loading);
   try {
-    let shard = shardCache.get(method.path);
-    if (!shard) { const response = await fetch(method.path); if (!response.ok) throw new Error(`HTTP ${response.status}`); shard = await response.json(); if (!Array.isArray(shard.rows)) throw new Error('分片 rows 格式无效'); shardCache.set(method.path, shard); }
+    const shard = await getMethodShard(method);
     if (version !== requestVersion) return;
     pendingKey = null; loading.remove(); currentRows = shard.rows; rowQuery = '';
     const tools = node('div', undefined, 'row-tools'); const searchLabel = node('label', '搜索样本 ID / ep'); const search = node('input'); search.type = 'search'; search.placeholder = '输入 ID 或 ep'; searchLabel.append(search); const rowLabel = node('label', '逐条记录'); const select = node('select'); select.id = 'row-select'; rowLabel.append(select); tools.append(searchLabel, rowLabel); detail.append(tools);
@@ -237,12 +290,16 @@ function render() {
   const methods = filteredMethods(state);
   const signature = `${state.get('chart') || 'baseline'}:${state.get('mechanism') || ''}:` + methods.map(method => method.key).join('|');
   if (signature !== chartSignature) {
-    renderCharts($('#data-charts'), methods, { manifest, tab: state.get('chart') || 'baseline', mechanism: state.get('mechanism') || '', onTabChange: tab => updateHash({ chart: tab }) }); chartSignature = signature;
+    renderCharts($('#data-charts'), methods, { manifest, tab: state.get('chart') || 'baseline', mechanism: state.get('mechanism') || '', onTabChange: tab => updateHash({ chart: tab, ...(params().get('chart') === 'replay' && tab !== 'replay' ? { method: null, ep: null, step: null, right: null, probe: null, drawer: null } : {}) }) }); chartSignature = signature;
   }
+  if (state.get('chart') === 'replay') renderReplayPanel(state);
+  else ++replayRequestVersion;
   const selected = state.get('method') ? methods.find(method => method.defense === state.get('method') || method.key === state.get('method')) : state.get('run') ? methods[0] : null;
   renderTable(methods, selected);
-  if (selected?.key !== activeMethod?.key || (!$('#row-select') && pendingKey !== selected?.key && !rowsUnavailable(selected || {}))) loadMethod(selected);
-  else if ($('#row-select')) renderRows(state.get('ep'));
+  if (state.get('chart') !== 'replay') {
+    if (selected?.key !== activeMethod?.key || (!$('#row-select') && pendingKey !== selected?.key && !rowsUnavailable(selected || {}))) loadMethod(selected);
+    else if ($('#row-select')) renderRows(state.get('ep'));
+  }
   if (!selected && state.get('method')) $('#method-detail').replaceChildren(node('p', '当前筛选条件下找不到深链指定的方法。', 'muted'));
   if (returnFocusSelector) { $(returnFocusSelector)?.focus({ preventScroll: true }); returnFocusSelector = ''; }
 }
@@ -254,14 +311,14 @@ $('#drawer-copy').onclick = () => copyDeepLink(true);
 async function copyDeepLink(inDrawer) {
   const state = params(); if (!inDrawer) state.set('view', 'data');
   const date = selectedDate(state); if (date) state.set('date', date);
-  if (activeMethod && (!inDrawer || state.get('drawer') === 'method')) { state.set('run', activeMethod.run_id); state.set('method', activeMethod.defense); const selected = $('#row-select')?.value; if (selected !== undefined && selected !== '') state.set('ep', selected); }
+  if (state.get('chart') !== 'replay' && activeMethod && (!inDrawer || state.get('drawer') === 'method')) { state.set('run', activeMethod.run_id); state.set('method', activeMethod.defense); const selected = $('#row-select')?.value; if (selected !== undefined && selected !== '') state.set('ep', selected); }
   const url = new URL(location.href); url.hash = state.toString();
   try { await navigator.clipboard.writeText(url.href); $('#status').textContent = '当前深链已复制。'; $('#drawer-copy').textContent = '已复制'; }
   catch { $('#status').replaceChildren(node('span', '浏览器未允许复制，请复制此链接：'), node('code', url.href)); }
 }
 
 function openMethod(method) {
-  updateHash({ batch: method.batch, mechanism: method.mechanism, carrier: method.carrier, method: method.defense, run: method.run_id, ep: '0', view: 'data', drawer: 'method' });
+  updateHash({ batch: method.batch, mechanism: method.mechanism, carrier: method.carrier, method: method.defense, run: method.run_id, ep: '0', step: null, right: null, probe: null, chart: params().get('chart') === 'replay' ? null : params().get('chart'), view: 'data', drawer: 'method' });
 }
 /** 表内保留所有归档汇总字段，数值与缺失标记不作推断。 */
 function renderAllMetrics(parent, method) {
@@ -289,7 +346,7 @@ function eventPreview(event) {
 let drawerSignature = '';
 function renderDrawer(state) {
   const drawer = $('#research-drawer');
-  const kind = state.get('drawer') || (state.get('method') ? 'method' : state.get('timeline') && state.get('view') !== 'data' ? 'event' : '');
+  const kind = state.get('drawer') || (state.get('method') && state.get('chart') !== 'replay' ? 'method' : state.get('timeline') && state.get('view') !== 'data' ? 'event' : '');
   if (!kind) { if (drawer.open) drawer.close(); drawerSignature = ''; return; }
   $('#method-detail').hidden = kind !== 'method'; $('#timeline-detail').hidden = kind === 'method';
   $('#drawer-title').textContent = kind === 'method' ? '方法与逐例记录' : kind === 'reports' ? '实验报告与记录' : kind === 'windows' ? '4 窗口明细' : kind === 'library' ? '研究原文档案' : '研究原文';
@@ -337,6 +394,7 @@ $('#timeline-prev').onclick = () => $('#timeline-list').scrollBy({ left: -696, b
 $('#timeline-next').onclick = () => $('#timeline-list').scrollBy({ left: 696, behavior: 'smooth' });
 
 window.addEventListener('hashchange', render);
+window.addEventListener('popstate', render);
 async function init() {
   try {
     const response = await fetch('./data/manifest.json'); if (!response.ok) throw new Error(`HTTP ${response.status}`); manifest = await response.json();

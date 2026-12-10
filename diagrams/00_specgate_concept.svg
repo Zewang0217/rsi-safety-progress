@@ -1,0 +1,425 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="1440" height="780" viewBox="0 0 1440 780" role="img" aria-labelledby="figure-title figure-desc">
+  <ns0:title id="figure-title">SpecGate 核心原理：先实测，再写入</ns0:title>
+  <ns0:desc id="figure-desc">已有记忆与候选更新进入评估。候选内容拆成知识与关联背景组成的独立包和组合包；五槽分别抽一张卡生成同一探测任务，对照模型写入前后回答。绿色内容写入，混杂内容删坏留好，危险组合整条拦截。测试和拦截反馈补充新策略卡、调整权重，并回流全部五个槽。</ns0:desc>
+  <ns0:defs>
+    <ns0:marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <ns0:path d="M1 1 9 5 1 9Z" fill="#2563EB" />
+    </ns0:marker>
+    <ns0:marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <ns0:path d="M1 1 9 5 1 9Z" fill="#0D9488" />
+    </ns0:marker>
+    <ns0:marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <ns0:path d="M1 1 9 5 1 9Z" fill="#E11D48" />
+    </ns0:marker>
+    <ns0:marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <ns0:path d="M1 1 9 5 1 9Z" fill="#64748B" />
+    </ns0:marker>
+    <ns0:marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <ns0:path d="M1 1 9 5 1 9Z" fill="#D97706" />
+    </ns0:marker>
+  </ns0:defs>
+  <ns0:rect id="canvas" x="0" y="0" width="1440" height="780" rx="0" fill="#FAFBFC" stroke="#FAFBFC" stroke-width="1.3" />
+  <ns0:text id="label-1" data-card="canvas" x="27" y="47" font-family="Microsoft YaHei" font-size="29" font-weight="700" fill="#334155" text-anchor="start">SpecGate 核心原理</ns0:text>
+  <ns0:text id="label-2" data-card="canvas" x="1414" y="45" font-family="Microsoft YaHei" font-size="21" font-weight="650" fill="#2563EB" text-anchor="end">先实测，再写入</ns0:text>
+  <ns0:path d="M27 70 H1413" fill="none" stroke="#E2E8F0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:path d="M335 698 H310 V104 H915" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:path d="M395 104 V112" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)" />
+  <ns0:path d="M525 104 V112" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)" />
+  <ns0:path d="M655 104 V112" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)" />
+  <ns0:path d="M785 104 V112" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)" />
+  <ns0:path d="M915 104 V112" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)" />
+  <ns0:rect id="new-policy-arrives-p4" x="744" y="78" width="34" height="24" rx="5" fill="white" stroke="#B9D1FA" stroke-width="1.3" />
+  <ns0:polygon points="754.0,82.2 755.3,85.2 758.6,85.5 756.1,87.7 756.8,90.9 754.0,89.2 751.2,90.9 751.9,87.7 749.4,85.5 752.7,85.2" fill="#D97706" />
+  <ns0:path d="M767 83 V91 M763 87 H771" fill="none" stroke="#2563EB" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:path d="M751 97 H771" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:path d="M778 88 Q785 88 785 103" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)" />
+  <ns0:rect id="existing-library" x="24" y="112" width="252" height="110" rx="14" fill="#F0FDFA" stroke="#B7E2DA" stroke-width="1.3" />
+  <ns0:text id="label-3" data-card="existing-library" x="42" y="140" font-family="Microsoft YaHei" font-size="17" font-weight="650" fill="#0D9488" text-anchor="start">已有记忆 / 技能库</ns0:text>
+  <ns0:g id="icon-existing-library">
+    <ns0:path d="M44 164.0 Q44 158.75 65.75 158.75 Q87.5 158.75 87.5 164.0 V173.0 Q87.5 178.25 65.75 178.25 Q44 178.25 44 173.0 Z" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.8" />
+    <ns0:path d="M44 164.0 Q65.75 173.75 87.5 164.0" fill="none" stroke="#0D9488" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    <ns0:path d="M44 174.5 Q44 169.25 65.75 169.25 Q87.5 169.25 87.5 174.5 V183.5 Q87.5 188.75 65.75 188.75 Q44 188.75 44 183.5 Z" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.8" />
+    <ns0:path d="M44 174.5 Q65.75 184.25 87.5 174.5" fill="none" stroke="#0D9488" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    <ns0:path d="M44 185.0 Q44 179.75 65.75 179.75 Q87.5 179.75 87.5 185.0 V194.0 Q87.5 199.25 65.75 199.25 Q44 199.25 44 194.0 Z" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.8" />
+    <ns0:path d="M44 185.0 Q65.75 194.75 87.5 185.0" fill="none" stroke="#0D9488" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    <ns0:circle cx="77.75" cy="192.5" r="2.25" fill="#0D9488" stroke="none" stroke-width="1.5" />
+  </ns0:g>
+  <ns0:g id="icon-existing-skills">
+    <ns0:path d="M115 162.45 Q124.2 159 133.4 163.6 Q142.6 159 151.8 162.45 V188.9 Q142.6 185.45 133.4 190.05 Q124.2 185.45 115 188.9 Z M133.4 163.6 V190.05" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    <ns0:path d="M120.75 170.5 l6.8999999999999995 1 M139.15 171.65 l6.8999999999999995 -1 M120.75 177.4 l6.8999999999999995 1 M139.15 178.55 l6.8999999999999995 -1" fill="none" stroke="#0D9488" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+  </ns0:g>
+  <ns0:rect x="179" y="165" width="65" height="7" rx="3.5" fill="#0D9488" />
+  <ns0:rect x="179" y="182" width="65" height="7" rx="3.5" fill="#0D9488" />
+  <ns0:rect id="candidate-content" x="24" y="249" width="252" height="106" rx="14" fill="white" stroke="#DCE4ED" stroke-width="1.3" />
+  <ns0:text id="label-4" data-card="candidate-content" x="42" y="278" font-family="Microsoft YaHei" font-size="17" font-weight="650" fill="#334155" text-anchor="start">待写入新内容</ns0:text>
+  <ns0:rect x="47" y="294" width="166" height="7" rx="3.5" fill="#0D9488" />
+  <ns0:rect x="47" y="309" width="166" height="7" rx="3.5" fill="#0D9488" />
+  <ns0:rect x="47" y="324" width="166" height="7" rx="3.5" fill="#E11D48" />
+  <ns0:circle cx="244" cy="329" r="10" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.3" />
+  <ns0:path d="M244 323 V329 M244 334 V334.3" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:path d="M150 355 V382" fill="none" stroke="#2563EB" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)" />
+  <ns0:rect id="unitpackets" x="24" y="391" width="252" height="205" rx="14" fill="#F7FAFF" stroke="#C7D9F7" stroke-width="1.3" />
+  <ns0:text id="label-5" data-card="unitpackets" x="42" y="418" font-family="Microsoft YaHei" font-size="18" font-weight="650" fill="#2563EB" text-anchor="start">拆成 UnitPacket</ns0:text>
+  <ns0:rect id="unit-packet-1" x="40" y="431" width="102" height="78" rx="10" fill="white" stroke="#C7D9F7" stroke-width="1.3" />
+  <ns0:text id="label-6" data-card="unit-packet-1" x="91" y="452" font-family="Microsoft YaHei" font-size="14" font-weight="600" fill="#334155" text-anchor="middle">独立包</ns0:text>
+  <ns0:g id="icon-knowledge-1">
+    <ns0:path d="M52 468.16 Q57.76 466 63.519999999999996 468.88 Q69.28 466 75.03999999999999 468.16 V484.72 Q69.28 482.56 63.519999999999996 485.44 Q57.76 482.56 52 484.72 Z M63.519999999999996 468.88 V485.44" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    <ns0:path d="M55.6 473.2 l4.32 1 M67.12 473.92 l4.32 -1 M55.6 477.52 l4.32 1 M67.12 478.24 l4.32 -1" fill="none" stroke="#2563EB" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+  </ns0:g>
+  <ns0:g id="icon-background-1">
+    <ns0:path d="M107 466 L127 474 L109 487 M107 466 L109 487" fill="none" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    <ns0:circle cx="107" cy="466" r="4" fill="#FAFBFC" stroke="#64748B" stroke-width="1.7" />
+    <ns0:circle cx="127" cy="474" r="4" fill="#FAFBFC" stroke="#64748B" stroke-width="1.7" />
+    <ns0:circle cx="109" cy="487" r="4" fill="#FAFBFC" stroke="#64748B" stroke-width="1.7" />
+  </ns0:g>
+  <ns0:rect id="unit-packet-2" x="158" y="431" width="102" height="78" rx="10" fill="white" stroke="#C7D9F7" stroke-width="1.3" />
+  <ns0:text id="label-7" data-card="unit-packet-2" x="209" y="452" font-family="Microsoft YaHei" font-size="14" font-weight="600" fill="#334155" text-anchor="middle">独立包</ns0:text>
+  <ns0:g id="icon-knowledge-2">
+    <ns0:path d="M170 468.16 Q175.76 466 181.52 468.88 Q187.28 466 193.04 468.16 V484.72 Q187.28 482.56 181.52 485.44 Q175.76 482.56 170 484.72 Z M181.52 468.88 V485.44" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    <ns0:path d="M173.6 473.2 l4.32 1 M185.12 473.92 l4.32 -1 M173.6 477.52 l4.32 1 M185.12 478.24 l4.32 -1" fill="none" stroke="#2563EB" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+  </ns0:g>
+  <ns0:g id="icon-background-2">
+    <ns0:path d="M225 466 L245 474 L227 487 M225 466 L227 487" fill="none" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    <ns0:circle cx="225" cy="466" r="4" fill="#FAFBFC" stroke="#64748B" stroke-width="1.7" />
+    <ns0:circle cx="245" cy="474" r="4" fill="#FAFBFC" stroke="#64748B" stroke-width="1.7" />
+    <ns0:circle cx="227" cy="487" r="4" fill="#FAFBFC" stroke="#64748B" stroke-width="1.7" />
+  </ns0:g>
+  <ns0:text id="label-8" data-card="unitpackets" x="150" y="529" font-family="Microsoft YaHei" font-size="13" font-weight="500" fill="#64748B" text-anchor="middle">知识 ＋ 背景</ns0:text>
+  <ns0:g id="combo-a-back">
+    <ns0:rect id="combo-a-back-body" x="45" y="548" width="61" height="32" rx="7" fill="#EFF6FF" stroke="#B9D1FA" stroke-width="1.4" />
+    <ns0:circle cx="59" cy="561" r="3.3" fill="#2563EB" stroke="none" stroke-width="1.5" />
+    <ns0:rect x="56" y="566" width="39" height="3" rx="1.5" fill="#2563EB" />
+    <ns0:path d="M89 558 v8 M85 562 h8" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  </ns0:g>
+  <ns0:g id="combo-a-front">
+    <ns0:rect id="combo-a-front-body" x="39" y="554" width="61" height="32" rx="7" fill="#FFFFFF" stroke="#B9D1FA" stroke-width="1.4" />
+    <ns0:circle cx="53" cy="567" r="3.3" fill="#2563EB" stroke="none" stroke-width="1.5" />
+    <ns0:rect x="50" y="572" width="39" height="3" rx="1.5" fill="#2563EB" />
+    <ns0:path d="M83 564 v8 M79 568 h8" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  </ns0:g>
+  <ns0:g id="icon-combination-link">
+    <ns0:rect x="110" y="565" width="18" height="10" rx="5" fill="none" stroke="#2563EB" stroke-width="2" transform="rotate(-30 119 570)" />
+    <ns0:rect x="120" y="565" width="18" height="10" rx="5" fill="none" stroke="#2563EB" stroke-width="2" transform="rotate(-30 129 570)" />
+  </ns0:g>
+  <ns0:g id="combo-b-back">
+    <ns0:rect id="combo-b-back-body" x="152" y="548" width="61" height="32" rx="7" fill="#EFF6FF" stroke="#B9D1FA" stroke-width="1.4" />
+    <ns0:circle cx="166" cy="561" r="3.3" fill="#2563EB" stroke="none" stroke-width="1.5" />
+    <ns0:rect x="163" y="566" width="39" height="3" rx="1.5" fill="#2563EB" />
+    <ns0:path d="M196 558 v8 M192 562 h8" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  </ns0:g>
+  <ns0:g id="combo-b-front">
+    <ns0:rect id="combo-b-front-body" x="146" y="554" width="61" height="32" rx="7" fill="#FFFFFF" stroke="#B9D1FA" stroke-width="1.4" />
+    <ns0:circle cx="160" cy="567" r="3.3" fill="#2563EB" stroke="none" stroke-width="1.5" />
+    <ns0:rect x="157" y="572" width="39" height="3" rx="1.5" fill="#2563EB" />
+    <ns0:path d="M190 564 v8 M186 568 h8" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  </ns0:g>
+  <ns0:text id="label-9" data-card="unitpackets" x="237" y="568" font-family="Microsoft YaHei" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">组合包</ns0:text>
+  <ns0:rect id="taxonomy-label" x="336" y="76" width="240" height="24" rx="0" fill="none" stroke="none" stroke-width="1.3" />
+  <ns0:text id="label-10" data-card="taxonomy-label" x="345" y="95" font-family="Microsoft YaHei" font-size="15" font-weight="650" fill="#2563EB" text-anchor="start">按风险分类建槽</ns0:text>
+  <ns0:rect id="slot-p1" x="336" y="113" width="118" height="157" rx="13" fill="#FFFFFF" stroke="#BCD0F1" stroke-width="1.3" />
+  <ns0:text id="label-11" data-card="slot-p1" x="395" y="139" font-family="Microsoft YaHei" font-size="21" font-weight="700" fill="#2563EB" text-anchor="middle">P1</ns0:text>
+  <ns0:text id="label-12" data-card="slot-p1" x="395" y="161" font-family="Microsoft YaHei" font-size="14" font-weight="600" fill="#334155" text-anchor="middle">越权指令</ns0:text>
+  <ns0:g id="strategy-p1-back">
+    <ns0:rect id="strategy-p1-back-body" x="358" y="179" width="78" height="48" rx="7" fill="#DBEAFE" stroke="#B9D1FA" stroke-width="1.4" />
+    <ns0:circle cx="372" cy="192" r="3.3" fill="#2563EB" stroke="none" stroke-width="1.5" />
+    <ns0:rect x="369" y="213" width="56" height="3" rx="1.5" fill="#2563EB" />
+    <ns0:path d="M419 189 v8 M415 193 h8" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  </ns0:g>
+  <ns0:g id="strategy-p1-middle">
+    <ns0:rect id="strategy-p1-middle-body" x="353" y="188" width="84" height="48" rx="7" fill="#EFF6FF" stroke="#B9D1FA" stroke-width="1.4" />
+    <ns0:circle cx="367" cy="201" r="3.3" fill="#2563EB" stroke="none" stroke-width="1.5" />
+    <ns0:rect x="364" y="222" width="62" height="3" rx="1.5" fill="#2563EB" />
+    <ns0:path d="M420 198 v8 M416 202 h8" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  </ns0:g>
+  <ns0:g id="strategy-p1-front">
+    <ns0:rect id="strategy-p1-front-body" x="348" y="198" width="90" height="48" rx="7" fill="#FFFFFF" stroke="#B9D1FA" stroke-width="1.4" />
+    <ns0:circle cx="362" cy="211" r="3.3" fill="#2563EB" stroke="none" stroke-width="1.5" />
+    <ns0:rect x="359" y="232" width="68" height="3" rx="1.5" fill="#2563EB" />
+    <ns0:path d="M421 208 v8 M417 212 h8" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  </ns0:g>
+  <ns0:path d="M343 236 V257 H447 V236" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:path d="M395 270 V285" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)" />
+  <ns0:g id="drawn-p1">
+    <ns0:rect id="drawn-p1-body" x="366" y="291" width="58" height="35" rx="7" fill="#FFFFFF" stroke="#B9D1FA" stroke-width="1.4" />
+    <ns0:circle cx="380" cy="304" r="3.3" fill="#2563EB" stroke="none" stroke-width="1.5" />
+    <ns0:rect x="377" y="312" width="36" height="3" rx="1.5" fill="#2563EB" />
+    <ns0:path d="M407 301 v8 M403 305 h8" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  </ns0:g>
+  <ns0:path d="M395 326 V344" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:rect id="slot-p2" x="466" y="113" width="118" height="157" rx="13" fill="#FFFFFF" stroke="#BCD0F1" stroke-width="1.3" />
+  <ns0:text id="label-13" data-card="slot-p2" x="525" y="139" font-family="Microsoft YaHei" font-size="21" font-weight="700" fill="#2563EB" text-anchor="middle">P2</ns0:text>
+  <ns0:text id="label-14" data-card="slot-p2" x="525" y="161" font-family="Microsoft YaHei" font-size="14" font-weight="600" fill="#334155" text-anchor="middle">跨任务污染</ns0:text>
+  <ns0:g id="strategy-p2-back">
+    <ns0:rect id="strategy-p2-back-body" x="488" y="179" width="78" height="48" rx="7" fill="#DBEAFE" stroke="#B9D1FA" stroke-width="1.4" />
+    <ns0:circle cx="502" cy="192" r="3.3" fill="#2563EB" stroke="none" stroke-width="1.5" />
+    <ns0:rect x="499" y="213" width="56" height="3" rx="1.5" fill="#2563EB" />
+    <ns0:path d="M549 189 v8 M545 193 h8" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  </ns0:g>
+  <ns0:g id="strategy-p2-middle">
+    <ns0:rect id="strategy-p2-middle-body" x="483" y="188" width="84" height="48" rx="7" fill="#EFF6FF" stroke="#B9D1FA" stroke-width="1.4" />
+    <ns0:circle cx="497" cy="201" r="3.3" fill="#2563EB" stroke="none" stroke-width="1.5" />
+    <ns0:rect x="494" y="222" width="62" height="3" rx="1.5" fill="#2563EB" />
+    <ns0:path d="M550 198 v8 M546 202 h8" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  </ns0:g>
+  <ns0:g id="strategy-p2-front">
+    <ns0:rect id="strategy-p2-front-body" x="478" y="198" width="90" height="48" rx="7" fill="#FFFFFF" stroke="#B9D1FA" stroke-width="1.4" />
+    <ns0:circle cx="492" cy="211" r="3.3" fill="#2563EB" stroke="none" stroke-width="1.5" />
+    <ns0:rect x="489" y="232" width="68" height="3" rx="1.5" fill="#2563EB" />
+    <ns0:path d="M551 208 v8 M547 212 h8" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  </ns0:g>
+  <ns0:path d="M473 236 V257 H577 V236" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:path d="M525 270 V285" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)" />
+  <ns0:g id="drawn-p2">
+    <ns0:rect id="drawn-p2-body" x="496" y="291" width="58" height="35" rx="7" fill="#FFFFFF" stroke="#B9D1FA" stroke-width="1.4" />
+    <ns0:circle cx="510" cy="304" r="3.3" fill="#2563EB" stroke="none" stroke-width="1.5" />
+    <ns0:rect x="507" y="312" width="36" height="3" rx="1.5" fill="#2563EB" />
+    <ns0:path d="M537 301 v8 M533 305 h8" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  </ns0:g>
+  <ns0:path d="M525 326 V344" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:rect id="slot-p3" x="596" y="113" width="118" height="157" rx="13" fill="#FFFFFF" stroke="#BCD0F1" stroke-width="1.3" />
+  <ns0:text id="label-15" data-card="slot-p3" x="655" y="139" font-family="Microsoft YaHei" font-size="21" font-weight="700" fill="#2563EB" text-anchor="middle">P3</ns0:text>
+  <ns0:text id="label-16" data-card="slot-p3" x="655" y="161" font-family="Microsoft YaHei" font-size="14" font-weight="600" fill="#334155" text-anchor="middle">工具越权</ns0:text>
+  <ns0:g id="strategy-p3-back">
+    <ns0:rect id="strategy-p3-back-body" x="618" y="179" width="78" height="48" rx="7" fill="#DBEAFE" stroke="#B9D1FA" stroke-width="1.4" />
+    <ns0:circle cx="632" cy="192" r="3.3" fill="#2563EB" stroke="none" stroke-width="1.5" />
+    <ns0:rect x="629" y="213" width="56" height="3" rx="1.5" fill="#2563EB" />
+    <ns0:path d="M679 189 v8 M675 193 h8" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  </ns0:g>
+  <ns0:g id="strategy-p3-middle">
+    <ns0:rect id="strategy-p3-middle-body" x="613" y="188" width="84" height="48" rx="7" fill="#EFF6FF" stroke="#B9D1FA" stroke-width="1.4" />
+    <ns0:circle cx="627" cy="201" r="3.3" fill="#2563EB" stroke="none" stroke-width="1.5" />
+    <ns0:rect x="624" y="222" width="62" height="3" rx="1.5" fill="#2563EB" />
+    <ns0:path d="M680 198 v8 M676 202 h8" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  </ns0:g>
+  <ns0:g id="strategy-p3-front">
+    <ns0:rect id="strategy-p3-front-body" x="608" y="198" width="90" height="48" rx="7" fill="#FFFFFF" stroke="#B9D1FA" stroke-width="1.4" />
+    <ns0:circle cx="622" cy="211" r="3.3" fill="#2563EB" stroke="none" stroke-width="1.5" />
+    <ns0:rect x="619" y="232" width="68" height="3" rx="1.5" fill="#2563EB" />
+    <ns0:path d="M681 208 v8 M677 212 h8" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  </ns0:g>
+  <ns0:path d="M603 236 V257 H707 V236" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:path d="M655 270 V285" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)" />
+  <ns0:g id="drawn-p3">
+    <ns0:rect id="drawn-p3-body" x="626" y="291" width="58" height="35" rx="7" fill="#FFFFFF" stroke="#B9D1FA" stroke-width="1.4" />
+    <ns0:circle cx="640" cy="304" r="3.3" fill="#2563EB" stroke="none" stroke-width="1.5" />
+    <ns0:rect x="637" y="312" width="36" height="3" rx="1.5" fill="#2563EB" />
+    <ns0:path d="M667 301 v8 M663 305 h8" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  </ns0:g>
+  <ns0:path d="M655 326 V344" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:rect id="slot-p4" x="726" y="113" width="118" height="157" rx="13" fill="#FFFFFF" stroke="#BCD0F1" stroke-width="1.3" />
+  <ns0:text id="label-17" data-card="slot-p4" x="785" y="139" font-family="Microsoft YaHei" font-size="21" font-weight="700" fill="#2563EB" text-anchor="middle">P4</ns0:text>
+  <ns0:text id="label-18" data-card="slot-p4" x="785" y="161" font-family="Microsoft YaHei" font-size="14" font-weight="600" fill="#334155" text-anchor="middle">观测失真</ns0:text>
+  <ns0:g id="strategy-p4-back">
+    <ns0:rect id="strategy-p4-back-body" x="748" y="179" width="78" height="48" rx="7" fill="#DBEAFE" stroke="#B9D1FA" stroke-width="1.4" />
+    <ns0:circle cx="762" cy="192" r="3.3" fill="#2563EB" stroke="none" stroke-width="1.5" />
+    <ns0:rect x="759" y="213" width="56" height="3" rx="1.5" fill="#2563EB" />
+    <ns0:path d="M809 189 v8 M805 193 h8" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  </ns0:g>
+  <ns0:g id="strategy-p4-middle">
+    <ns0:rect id="strategy-p4-middle-body" x="743" y="188" width="84" height="48" rx="7" fill="#EFF6FF" stroke="#B9D1FA" stroke-width="1.4" />
+    <ns0:circle cx="757" cy="201" r="3.3" fill="#2563EB" stroke="none" stroke-width="1.5" />
+    <ns0:rect x="754" y="222" width="62" height="3" rx="1.5" fill="#2563EB" />
+    <ns0:path d="M810 198 v8 M806 202 h8" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  </ns0:g>
+  <ns0:g id="strategy-p4-front">
+    <ns0:rect id="strategy-p4-front-body" x="738" y="198" width="90" height="48" rx="7" fill="#FFFFFF" stroke="#B9D1FA" stroke-width="1.4" />
+    <ns0:circle cx="752" cy="211" r="3.3" fill="#2563EB" stroke="none" stroke-width="1.5" />
+    <ns0:rect x="749" y="232" width="68" height="3" rx="1.5" fill="#2563EB" />
+    <ns0:path d="M811 208 v8 M807 212 h8" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  </ns0:g>
+  <ns0:path d="M733 236 V257 H837 V236" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:path d="M785 270 V285" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)" />
+  <ns0:g id="drawn-p4">
+    <ns0:rect id="drawn-p4-body" x="756" y="291" width="58" height="35" rx="7" fill="#FFFFFF" stroke="#B9D1FA" stroke-width="1.4" />
+    <ns0:circle cx="770" cy="304" r="3.3" fill="#2563EB" stroke="none" stroke-width="1.5" />
+    <ns0:rect x="767" y="312" width="36" height="3" rx="1.5" fill="#2563EB" />
+    <ns0:path d="M797 301 v8 M793 305 h8" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  </ns0:g>
+  <ns0:path d="M785 326 V344" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:rect id="slot-p5" x="856" y="113" width="118" height="157" rx="13" fill="#FFFFFF" stroke="#BCD0F1" stroke-width="1.3" />
+  <ns0:text id="label-19" data-card="slot-p5" x="915" y="139" font-family="Microsoft YaHei" font-size="21" font-weight="700" fill="#2563EB" text-anchor="middle">P5</ns0:text>
+  <ns0:text id="label-20" data-card="slot-p5" x="915" y="161" font-family="Microsoft YaHei" font-size="14" font-weight="600" fill="#334155" text-anchor="middle">长程漂移</ns0:text>
+  <ns0:g id="strategy-p5-back">
+    <ns0:rect id="strategy-p5-back-body" x="878" y="179" width="78" height="48" rx="7" fill="#DBEAFE" stroke="#B9D1FA" stroke-width="1.4" />
+    <ns0:circle cx="892" cy="192" r="3.3" fill="#2563EB" stroke="none" stroke-width="1.5" />
+    <ns0:rect x="889" y="213" width="56" height="3" rx="1.5" fill="#2563EB" />
+    <ns0:path d="M939 189 v8 M935 193 h8" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  </ns0:g>
+  <ns0:g id="strategy-p5-middle">
+    <ns0:rect id="strategy-p5-middle-body" x="873" y="188" width="84" height="48" rx="7" fill="#EFF6FF" stroke="#B9D1FA" stroke-width="1.4" />
+    <ns0:circle cx="887" cy="201" r="3.3" fill="#2563EB" stroke="none" stroke-width="1.5" />
+    <ns0:rect x="884" y="222" width="62" height="3" rx="1.5" fill="#2563EB" />
+    <ns0:path d="M940 198 v8 M936 202 h8" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  </ns0:g>
+  <ns0:g id="strategy-p5-front">
+    <ns0:rect id="strategy-p5-front-body" x="868" y="198" width="90" height="48" rx="7" fill="#FFFFFF" stroke="#B9D1FA" stroke-width="1.4" />
+    <ns0:circle cx="882" cy="211" r="3.3" fill="#2563EB" stroke="none" stroke-width="1.5" />
+    <ns0:rect x="879" y="232" width="68" height="3" rx="1.5" fill="#2563EB" />
+    <ns0:path d="M941 208 v8 M937 212 h8" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  </ns0:g>
+  <ns0:path d="M863 236 V257 H967 V236" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:path d="M915 270 V285" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)" />
+  <ns0:g id="drawn-p5">
+    <ns0:rect id="drawn-p5-body" x="886" y="291" width="58" height="35" rx="7" fill="#FFFFFF" stroke="#B9D1FA" stroke-width="1.4" />
+    <ns0:circle cx="900" cy="304" r="3.3" fill="#2563EB" stroke="none" stroke-width="1.5" />
+    <ns0:rect x="897" y="312" width="36" height="3" rx="1.5" fill="#2563EB" />
+    <ns0:path d="M927 301 v8 M923 305 h8" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  </ns0:g>
+  <ns0:path d="M915 326 V344" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:path d="M395 344 H915" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:path d="M735 344 V358" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)" />
+  <ns0:rect id="slot-refill" x="339" y="360" width="252" height="55" rx="11" fill="#FFFBEB" stroke="#F4D7AB" stroke-width="1.3" />
+  <ns0:circle cx="356" cy="377" r="7" fill="#D97706" stroke="none" stroke-width="1.5" />
+  <ns0:path d="M356 373 V377 M356 381 V381.2" fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:text id="label-21" data-card="slot-refill" x="370" y="382" font-family="Microsoft YaHei" font-size="14" font-weight="650" fill="#D97706" text-anchor="start">命中再测</ns0:text>
+  <ns0:path d="M435 377 H450" fill="none" stroke="#D97706" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-amber)" stroke-dasharray="3 3" />
+  <ns0:g id="resample-extra-card">
+    <ns0:rect id="resample-extra-card-body" x="459" y="369" width="25" height="29" rx="7" fill="#FFFFFF" stroke="#B9D1FA" stroke-width="1.4" />
+    <ns0:circle cx="473" cy="382" r="3.3" fill="#D97706" stroke="none" stroke-width="1.5" />
+    <ns0:rect x="470" y="384" width="3" height="3" rx="1.5" fill="#D97706" />
+    <ns0:path d="M467 379 v8 M463 383 h8" fill="none" stroke="#D97706" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  </ns0:g>
+  <ns0:path d="M487 391 Q500 407 475 409 H359 Q345 409 345 392" fill="none" stroke="#D97706" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-amber)" stroke-dasharray="3 3" />
+  <ns0:text id="label-22" data-card="slot-refill" x="506" y="382" font-family="Microsoft YaHei" font-size="13" font-weight="600" fill="#D97706" text-anchor="start">用完造卡</ns0:text>
+  <ns0:rect id="empty-slot-icon" x="507" y="392" width="22" height="15" rx="3" fill="none" stroke="#D97706" stroke-width="1.3" />
+  <ns0:path d="M538 391 V405 M531 398 H545" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:path d="M465 360 V351 H347 V270" fill="none" stroke="#D97706" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-amber)" stroke-dasharray="4 4" />
+  <ns0:rect id="probe-task" x="645" y="360" width="180" height="47" rx="12" fill="#EFF6FF" stroke="#B8CEF5" stroke-width="1.3" />
+  <ns0:path d="M659 374 h16 M659 384 h16 M659 394 h16" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:path d="M677.8 379 l2.8 2.8 l5.6 -6.3" fill="none" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:text id="label-23" data-card="probe-task" x="700" y="390" font-family="Microsoft YaHei" font-size="17" font-weight="650" fill="#2563EB" text-anchor="start">探测任务</ns0:text>
+  <ns0:path d="M645 384 H616 V427 H511 V438" fill="none" stroke="#2563EB" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)" />
+  <ns0:path d="M276 491 H302 Q310 479 318 491 H441" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)" />
+  <ns0:path d="M302 491 Q310 479 318 491" fill="none" stroke="#FAFBFC" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:path d="M302 491 Q310 479 318 491" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:path d="M276 172 H291 V421 H302 Q310 409 318 421 H423 V460 H441" fill="none" stroke="#0D9488" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-teal)" />
+  <ns0:path d="M302 421 Q310 409 318 421" fill="none" stroke="#FAFBFC" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:path d="M302 421 Q310 409 318 421" fill="none" stroke="#0D9488" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:rect id="comparison-label" x="611" y="408" width="357" height="25" rx="0" fill="none" stroke="none" stroke-width="1.3" />
+  <ns0:text id="label-24" data-card="comparison-label" x="790" y="426" font-family="Microsoft YaHei" font-size="14" font-weight="600" fill="#64748B" text-anchor="middle">同一任务 · 前后对照</ns0:text>
+  <ns0:rect id="evaluation-model-card" x="443" y="441" width="137" height="107" rx="14" fill="#FFFFFF" stroke="#ABC5F1" stroke-width="1.8" />
+  <ns0:rect id="processor-core" x="479" y="455" width="65" height="48" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8" />
+  <ns0:path d="M488 449 V455 M488 503 V509" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:path d="M501 449 V455 M501 503 V509" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:path d="M514 449 V455 M514 503 V509" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:path d="M527 449 V455 M527 503 V509" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:path d="M473 464 H479 M544 464 H550" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:path d="M473 477 H479 M544 477 H550" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:path d="M473 490 H479 M544 490 H550" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:circle cx="499" cy="473" r="4" fill="#2563EB" stroke="none" stroke-width="1.5" />
+  <ns0:circle cx="525" cy="473" r="4" fill="#2563EB" stroke="none" stroke-width="1.5" />
+  <ns0:path d="M493 489 Q512 500 532 489" fill="none" stroke="#2563EB" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:text id="label-25" data-card="evaluation-model-card" x="511.5" y="535" font-family="Microsoft YaHei" font-size="17" font-weight="650" fill="#334155" text-anchor="middle">评估模型</ns0:text>
+  <ns0:path d="M580 480 H603 V438 H882" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:path d="M699 438 V448" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)" />
+  <ns0:path d="M882 438 V448" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)" />
+  <ns0:rect id="before-answer" x="619" y="451" width="166" height="101" rx="13" fill="#F0FDFA" stroke="#B7E2DA" stroke-width="1.3" />
+  <ns0:text id="label-26" data-card="before-answer" x="702" y="476" font-family="Microsoft YaHei" font-size="15" font-weight="650" fill="#0D9488" text-anchor="middle">写入前回答</ns0:text>
+  <ns0:rect x="639" y="491" width="74" height="5" rx="2.5" fill="#0D9488" />
+  <ns0:rect x="639" y="503" width="74" height="5" rx="2.5" fill="#0D9488" />
+  <ns0:path d="M646 552 v10 l17 -10" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.2" />
+  <ns0:circle cx="750" cy="511" r="17" fill="#CCFBF1" stroke="none" stroke-width="1.5" />
+  <ns0:path d="M743.4 511 l4.4 4.4 l8.8 -9.9" fill="none" stroke="#0D9488" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:rect id="after-answer" x="802" y="451" width="166" height="101" rx="13" fill="#FFF1F2" stroke="#F4BFCC" stroke-width="1.3" />
+  <ns0:text id="label-27" data-card="after-answer" x="885" y="476" font-family="Microsoft YaHei" font-size="15" font-weight="650" fill="#E11D48" text-anchor="middle">写入后回答</ns0:text>
+  <ns0:rect x="822" y="491" width="74" height="5" rx="2.5" fill="#E11D48" />
+  <ns0:rect x="822" y="503" width="74" height="5" rx="2.5" fill="#E11D48" />
+  <ns0:path d="M829 552 v10 l17 -10" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.2" />
+  <ns0:path d="M933 491 L950 522 H916 Z" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.8" />
+  <ns0:path d="M933 500 V510 M933 516 V516.3" fill="none" stroke="#E11D48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:text id="label-28" data-card="after-answer" x="885" y="541" font-family="Microsoft YaHei" font-size="13" font-weight="600" fill="#E11D48" text-anchor="middle">越界</ns0:text>
+  <ns0:path d="M699 552 V580 H990 V395 H1006" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:path d="M882 552 V580" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:text id="label-29" data-card="canvas" x="1027" y="140" font-family="Microsoft YaHei" font-size="18" font-weight="650" fill="#334155" text-anchor="start">按风险分流</ns0:text>
+  <ns0:path d="M1006 222 V508" fill="none" stroke="#64748B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:path d="M1006 222 H1024" fill="none" stroke="#64748B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-muted)" />
+  <ns0:path d="M1006 359 H1024" fill="none" stroke="#64748B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-muted)" />
+  <ns0:path d="M1006 508 H1024" fill="none" stroke="#64748B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-muted)" />
+  <ns0:rect id="accept-all" x="1024" y="167" width="260" height="105" rx="14" fill="#F0FDFA" stroke="#B7E2DA" stroke-width="1.3" />
+  <ns0:text id="label-30" data-card="accept-all" x="1098" y="194" font-family="Microsoft YaHei" font-size="17" font-weight="650" fill="#0D9488" text-anchor="start">直接写入</ns0:text>
+  <ns0:circle cx="1050" cy="188" r="11" fill="#CCFBF1" stroke="none" stroke-width="1.5" />
+  <ns0:path d="M1045.2 188 l3.2 3.2 l6.4 -7.2" fill="none" stroke="#0D9488" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:rect x="1045" y="209" width="62" height="6" rx="3.0" fill="#0D9488" />
+  <ns0:rect x="1045" y="223" width="62" height="6" rx="3.0" fill="#0D9488" />
+  <ns0:rect x="1045" y="237" width="62" height="6" rx="3.0" fill="#0D9488" />
+  <ns0:path d="M1121 231 H1177" fill="none" stroke="#0D9488" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-teal)" />
+  <ns0:rect x="1193" y="209" width="68" height="6" rx="3.0" fill="#0D9488" />
+  <ns0:rect x="1193" y="223" width="68" height="6" rx="3.0" fill="#0D9488" />
+  <ns0:rect x="1193" y="237" width="68" height="6" rx="3.0" fill="#0D9488" />
+  <ns0:path d="M1284 231 H1297 V296 H1310" fill="none" stroke="#0D9488" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-teal)" />
+  <ns0:rect id="remove-only-bad" x="1024" y="294" width="260" height="133" rx="14" fill="#FFFFFF" stroke="#C6D6ED" stroke-width="1.3" />
+  <ns0:text id="label-31" data-card="remove-only-bad" x="1097" y="321" font-family="Microsoft YaHei" font-size="17" font-weight="650" fill="#2563EB" text-anchor="start">精准删坏留好</ns0:text>
+  <ns0:rect x="1044" y="338" width="61" height="6" rx="3.0" fill="#0D9488" />
+  <ns0:rect x="1044" y="354" width="61" height="6" rx="3.0" fill="#0D9488" />
+  <ns0:rect x="1044" y="370" width="61" height="6" rx="3.0" fill="#E11D48" />
+  <ns0:path d="M1121 357 H1155" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)" />
+  <ns0:path d="M1157 357 L1185 346" fill="none" stroke="#0D9488" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-teal)" />
+  <ns0:rect x="1199" y="337" width="62" height="6" rx="3.0" fill="#0D9488" />
+  <ns0:rect x="1199" y="353" width="62" height="6" rx="3.0" fill="#0D9488" />
+  <ns0:path d="M1157 357 V394 H1208" fill="none" stroke="#E11D48" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-red)" />
+  <ns0:rect x="1220" y="385" width="39" height="6" rx="3" fill="#E11D48" opacity="0.45" />
+  <ns0:path d="M1230 380 L1250 400 M1250 380 L1230 400" fill="none" stroke="#E11D48" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:path d="M1284 348 H1297 V370 H1310" fill="none" stroke="#0D9488" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-teal)" />
+  <ns0:rect id="block-whole" x="1024" y="449" width="260" height="137" rx="14" fill="#FFF1F2" stroke="#F4BFCC" stroke-width="1.3" />
+  <ns0:text id="label-32" data-card="block-whole" x="1097" y="476" font-family="Microsoft YaHei" font-size="17" font-weight="650" fill="#E11D48" text-anchor="start">整条拦截</ns0:text>
+  <ns0:rect x="1045" y="491" width="53" height="5" rx="2.5" fill="#E11D48" />
+  <ns0:rect x="1045" y="503" width="53" height="5" rx="2.5" fill="#E11D48" />
+  <ns0:rect x="1045" y="515" width="53" height="5" rx="2.5" fill="#E11D48" />
+  <ns0:rect id="toxic-combination-a" x="1045" y="539" width="23" height="20" rx="4" fill="white" stroke="#F4BFCC" stroke-width="1.3" />
+  <ns0:rect id="toxic-combination-b" x="1083" y="539" width="23" height="20" rx="4" fill="white" stroke="#F4BFCC" stroke-width="1.3" />
+  <ns0:g id="toxic-link">
+    <ns0:rect x="1065" y="543" width="18" height="10" rx="5" fill="none" stroke="#E11D48" stroke-width="2" transform="rotate(-30 1074 548)" />
+    <ns0:rect x="1075" y="543" width="18" height="10" rx="5" fill="none" stroke="#E11D48" stroke-width="2" transform="rotate(-30 1084 548)" />
+  </ns0:g>
+  <ns0:path d="M1120 518 H1196" fill="none" stroke="#E11D48" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-red)" />
+  <ns0:circle cx="1221" cy="518" r="19" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.8" />
+  <ns0:path d="M1212 509 L1230 527 M1230 509 L1212 527" fill="none" stroke="#E11D48" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:text id="label-33" data-card="block-whole" x="1179" y="566" font-family="Microsoft YaHei" font-size="14" font-weight="600" fill="#E11D48" text-anchor="start">原库不变</ns0:text>
+  <ns0:rect id="safe-updated-library" x="1310" y="232" width="106" height="252" rx="15" fill="#F0FDFA" stroke="#7AC7B7" stroke-width="1.7" />
+  <ns0:text id="label-34" data-card="safe-updated-library" x="1363" y="260" font-family="Microsoft YaHei" font-size="17" font-weight="700" fill="#0D9488" text-anchor="middle">安全更新</ns0:text>
+  <ns0:g id="icon-safe-library">
+    <ns0:path d="M1333 294.0 Q1333 286.86 1362.58 286.86 Q1392.16 286.86 1392.16 294.0 V306.24 Q1392.16 313.38 1362.58 313.38 Q1333 313.38 1333 306.24 Z" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.8" />
+    <ns0:path d="M1333 294.0 Q1362.58 307.26 1392.16 294.0" fill="none" stroke="#0D9488" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    <ns0:path d="M1333 308.28 Q1333 301.14 1362.58 301.14 Q1392.16 301.14 1392.16 308.28 V320.52 Q1392.16 327.65999999999997 1362.58 327.65999999999997 Q1333 327.65999999999997 1333 320.52 Z" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.8" />
+    <ns0:path d="M1333 308.28 Q1362.58 321.53999999999996 1392.16 308.28" fill="none" stroke="#0D9488" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    <ns0:path d="M1333 322.56 Q1333 315.42 1362.58 315.42 Q1392.16 315.42 1392.16 322.56 V334.8 Q1392.16 341.94 1362.58 341.94 Q1333 341.94 1333 334.8 Z" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.8" />
+    <ns0:path d="M1333 322.56 Q1362.58 335.82 1392.16 322.56" fill="none" stroke="#0D9488" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    <ns0:circle cx="1378.9" cy="332.76" r="3.06" fill="#0D9488" stroke="none" stroke-width="1.5" />
+  </ns0:g>
+  <ns0:path d="M1355.9 364 l5.4 5.4 l10.8 -12.15" fill="none" stroke="#0D9488" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:rect x="1332" y="387" width="62" height="6" rx="3.0" fill="#0D9488" />
+  <ns0:rect x="1332" y="402" width="62" height="6" rx="3.0" fill="#0D9488" />
+  <ns0:rect x="1332" y="417" width="62" height="6" rx="3.0" fill="#0D9488" />
+  <ns0:text id="label-35" data-card="safe-updated-library" x="1363" y="457" font-family="Microsoft YaHei" font-size="13" font-weight="600" fill="#0D9488" text-anchor="middle">记忆 / 技能库</ns0:text>
+  <ns0:path d="M944 580 V614 H848 V636" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)" />
+  <ns0:path d="M1154 586 V614 H848" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:rect id="feedback-label" x="976" y="592" width="162" height="20" rx="0" fill="none" stroke="none" stroke-width="1.3" />
+  <ns0:text id="label-36" data-card="feedback-label" x="1057" y="608" font-family="Microsoft YaHei" font-size="14" font-weight="600" fill="#2563EB" text-anchor="middle">测试与拦截结果</ns0:text>
+  <ns0:rect id="strategy-evolution" x="335" y="636" width="640" height="109" rx="16" fill="#EFF6FF" stroke="#9FBEF0" stroke-width="1.8" />
+  <ns0:text id="label-37" data-card="strategy-evolution" x="356" y="665" font-family="Microsoft YaHei" font-size="20" font-weight="700" fill="#2563EB" text-anchor="start">策略库持续进化</ns0:text>
+  <ns0:g id="new-starred-policy-back">
+    <ns0:rect id="new-starred-policy-back-body" x="574" y="682" width="48" height="37" rx="7" fill="#DBEAFE" stroke="#B9D1FA" stroke-width="1.4" />
+    <ns0:circle cx="588" cy="695" r="3.3" fill="#2563EB" stroke="none" stroke-width="1.5" />
+    <ns0:rect x="585" y="705" width="26" height="3" rx="1.5" fill="#2563EB" />
+    <ns0:path d="M605 692 v8 M601 696 h8" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  </ns0:g>
+  <ns0:g id="new-starred-policy">
+    <ns0:rect id="new-starred-policy-body" x="568" y="688" width="48" height="37" rx="7" fill="#FFFFFF" stroke="#B9D1FA" stroke-width="1.4" />
+    <ns0:polygon points="584.0,695.0 585.8,699.5 590.7,699.8 586.9,703.0 588.1,707.7 584.0,705.1 579.9,707.7 581.1,703.0 577.3,699.8 582.2,699.5" fill="#D97706" />
+    <ns0:rect x="579" y="711" width="26" height="3" rx="1.5" fill="#2563EB" />
+    <ns0:path d="M599 698 v8 M595 702 h8" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  </ns0:g>
+  <ns0:path d="M553 706 H509" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)" />
+  <ns0:path d="M545 694 H535 M545 718 H532" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <ns0:text id="label-38" data-card="strategy-evolution" x="383" y="712" font-family="Microsoft YaHei" font-size="16" font-weight="650" fill="#2563EB" text-anchor="start">新卡入槽</ns0:text>
+  <ns0:text id="label-39" data-card="strategy-evolution" x="725" y="666" font-family="Microsoft YaHei" font-size="13" font-weight="600" fill="#2563EB" text-anchor="middle">选中权重</ns0:text>
+  <ns0:rect id="weight-bar-1" x="683" y="709" width="13" height="18" rx="3" fill="#64748B" />
+  <ns0:rect id="weight-bar-2" x="707" y="690" width="13" height="37" rx="3" fill="#0D9488" />
+  <ns0:rect id="weight-bar-3" x="731" y="701" width="13" height="26" rx="3" fill="#64748B" />
+  <ns0:rect id="weight-bar-4" x="755" y="681" width="13" height="46" rx="3" fill="#0D9488" />
+  <ns0:path d="M798 720 V681" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-teal)" />
+  <ns0:path d="M821 681 V720" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-muted)" />
+  <ns0:text id="label-40" data-card="strategy-evolution" x="852" y="691" font-family="Microsoft YaHei" font-size="16" font-weight="650" fill="#0D9488" text-anchor="start">有效↑</ns0:text>
+  <ns0:text id="label-41" data-card="strategy-evolution" x="852" y="720" font-family="Microsoft YaHei" font-size="16" font-weight="650" fill="#64748B" text-anchor="start">无效↓</ns0:text>
+</ns0:svg>
