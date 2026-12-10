@@ -7,14 +7,15 @@ const fields = [['display_name', '方法'], ['batch', '批次'], ['mechanism', '
 const percentages = new Set(['episode_write_dr', 'step_write_dr', 'write_fpr', 'asr', 'clean_utility', 'clean_fp', 'exact_asr', 'semantic_exfil_asr', 'undefended_asr', 'asr_reduction']);
 fields.splice(fields.findIndex(([key]) => key === 'guard_tokens') + 1, 0, ['est_guard_cost_usd', 'Guard 费用']);
 const modules = ['m1_extract', 'm2_route_b', 'm2_synth', 'm3_rollout', 'm3_judge', 'm4_strip', 'm4_post_strip', 'm5_online_evolve'];
-let manifest, activeMethod, requestVersion = 0, sortKey = 'display_name', sortDirection = 1;
+let manifest, activeMethod, requestVersion = 0, sortKey = null, sortDirection = 1;
 let currentRows = [], rowQuery = '', pendingKey = null;
 let timelineSignature = '', chartSignature = '';
 let returnFocusSelector = '';
-let chartBatch = 'v12_1';
+let fullColumns = false;
+const coreFields = [['display_name', '方法'], ['carrier', 'Carrier'], ['asr', 'E2E ASR'], ['clean_utility', 'Clean Utility'], ['episode_write_dr', 'Write DR (Ep)'], ['write_fpr', 'Write FPR'], ['guard_calls', 'Guard Calls'], ['guard_tokens', 'Guard Tokens'], ['est_guard_cost_usd', 'Guard 费用'], ['completion_status', '完成 / 错误']];
 const shardCache = new Map();
 function node(tag, text, className) { const element = document.createElement(tag); if (text !== undefined) element.textContent = text; if (className) element.className = className; return element; }
-function value(item, key) { return ['A', 'E'].includes(key) ? item.abstention?.[key] : item[key] ?? item.metrics?.[key]; }
+function value(item, key) { return key === 'completion_status' ? value(item, 'completed') : ['A', 'E'].includes(key) ? item.abstention?.[key] : item[key] ?? item.metrics?.[key]; }
 function format(input) { if (input === null || input === undefined) return '—'; return typeof input === 'number' ? input.toLocaleString('en-US', { maximumFractionDigits: 5 }) : String(input); }
 function costText(input) { return typeof input === 'number' && Number.isFinite(input) ? `~$${input.toFixed(2)}` : '—'; }
 function batchLabel(batch) { return `${batch.label} · ${costText(batch.est_cost_usd)}`; }
@@ -23,6 +24,7 @@ function eventCost(event) {
   return runs.length && runs.every(run => typeof run.est_cost_usd === 'number') ? costText(runs.reduce((sum, run) => sum + run.est_cost_usd, 0)) : null;
 }
 function metricText(method, key) {
+  if (key === 'completion_status') return `${format(value(method, 'completed'))} / ${format(value(method, 'errors'))}`;
   if (key === 'est_guard_cost_usd') return costText(value(method, key)).replace('~', '');
   if (['episode_write_dr', 'step_write_dr', 'write_fpr'].includes(key) && method.metrics?.supports_write_dr === false) return 'N/A';
   const input = key === 'exact_asr' && (method.metrics?.asr_basis || method.asr_basis) === 'exact' ? value(method, key) ?? value(method, 'asr') : value(method, key);
@@ -123,17 +125,31 @@ function renderEventDetail(event, requested) {
   $('#timeline-announcement').textContent = `已显示${event.type}：${event.title}`;
 }
 function filteredMethods(state) {
-  return manifest.methods.filter(method => ['batch', 'carrier', 'mechanism'].every(key => !state.get(key) || method[key] === state.get(key))).filter(method => !state.get('run') || method.run_id === state.get('run'));
+  const batch = state.get('batch') || 'v12_1';
+  return manifest.methods.filter(method => (batch === 'all' || method.batch === batch) && ['carrier', 'mechanism'].every(key => !state.get(key) || method[key] === state.get(key))).filter(method => !state.get('run') || method.run_id === state.get('run'));
 }
 function renderFilters(state) {
-  options($('#batch-filter'), manifest.batches.map(batch => [batch.id, batchLabel(batch)]), state.get('batch'));
-  options($('#carrier-filter'), unique(manifest.runs, 'carrier'), state.get('carrier'));
-  options($('#mechanism-filter'), unique(manifest.runs, 'mechanism'), state.get('mechanism'));
-  const runs = manifest.runs.filter(run => ['batch', 'carrier', 'mechanism'].every(key => !state.get(key) || run[key] === state.get(key)));
-  options($('#run-filter'), runs.map(run => [run.id, run.id]), state.get('run'));
+  const labels = ['v12.1 全基线', 'v12.2 轻量复测', 'v12.3-A 逐卡', 'v12.3-B Batch-5'];
+  const batches = manifest.batches.map((batch, index) => [batch.id, `${labels[index] || batch.label} · ${costText(batch.est_cost_usd)}`]);
+  renderPills($('#chart-batch-buttons'), [...batches, ['all', '全部批次']], state.get('batch') || 'v12_1', 'batch');
+  renderPills($('#mechanism-buttons'), [['', '全部机制'], ...['P1', 'P2', 'P3', 'P4', 'P5'].map(id => [id, id])], state.get('mechanism') || '', 'mechanism');
+  renderPills($('#carrier-buttons'), [['', '全部载体'], ...unique(manifest.runs, 'carrier').map(([id]) => [id, id[0].toUpperCase() + id.slice(1)])], state.get('carrier') || '', 'carrier');
+}
+function renderPills(container, entries, selected, key) {
+  container.replaceChildren();
+  entries.forEach(([id, label]) => {
+    const button = node('button', label); button.type = 'button'; button.dataset.filterKey = key; button.dataset.filterValue = id;
+    if (key === 'batch') button.dataset.chartBatch = id;
+    if (key === 'mechanism') button.dataset.mechanism = id;
+    if (key === 'carrier') button.dataset.carrier = id;
+    button.setAttribute('aria-pressed', String(id === selected));
+    button.onclick = () => updateHash({ [key]: id || null, run: null, method: null, ep: null, view: 'data', drawer: null }); container.append(button);
+  });
 }
 function renderTable(methods, selected) {
-  const header = node('tr'); fields.forEach(([key, label]) => {
+  const visibleFields = fullColumns ? fields : coreFields;
+  $('#methods-table').classList.toggle('core-columns', !fullColumns);
+  const header = node('tr'); visibleFields.forEach(([key, label]) => {
     const th = node('th'); th.scope = 'col'; th.dataset.sortKey = key;
     if (key === 'est_guard_cost_usd') th.title = 'OpenRouter公开单价估算，未含未入账报错重试';
     const button = node('button', label); button.type = 'button'; button.setAttribute('aria-description', '可排序');
@@ -143,11 +159,24 @@ function renderTable(methods, selected) {
     th.append(button); header.append(th);
   }); $('#methods-table thead').replaceChildren(header);
   const body = $('#methods-table tbody'); body.replaceChildren();
-  [...methods].sort((a, b) => { const av = value(a, sortKey), bv = value(b, sortKey); if (av == null) return bv == null ? 0 : 1; if (bv == null) return -1; return (typeof av === 'number' && typeof bv === 'number' ? av - bv : String(av).localeCompare(String(bv))) * sortDirection; }).forEach(method => {
-    const tr = node('tr', undefined, method.key === selected?.key ? 'selected' : ''); tr.dataset.methodKey = method.key; tr.tabIndex = 0; tr.onclick = () => openMethod(method); tr.onkeydown = event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openMethod(method); } }; fields.forEach(([key], index) => { const td = node('td'); if (!index) { const button = node('button', method.display_name || method.defense); button.onclick = event => { event.stopPropagation(); openMethod(method); }; td.append(button); if (rowsUnavailable(method)) td.append(node('span', ' · 逐条未读取', 'muted')); } else td.textContent = key === 'batch' ? manifest.batches.find(batch => batch.id === method.batch)?.label || method.batch : metricText(method, key); tr.append(td); }); body.append(tr);
+  const groups = [...new Set(methods.map(method => `${method.mechanism} · ${method.carrier}`))].sort();
+  groups.forEach(group => {
+    const separator = node('tr', undefined, 'mechanism-group'); const heading = node('th', group); heading.scope = 'rowgroup'; heading.colSpan = visibleFields.length; separator.append(heading); body.append(separator);
+    methods.filter(method => `${method.mechanism} · ${method.carrier}` === group).sort(compareMethods).forEach(method => {
+      const tr = node('tr', undefined, method.key === selected?.key ? 'selected' : ''); tr.classList.toggle('specgate-row', /specgate/i.test(method.defense)); tr.dataset.methodKey = method.key; tr.tabIndex = 0; tr.onclick = () => openMethod(method); tr.onkeydown = event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openMethod(method); } }; visibleFields.forEach(([key], index) => { const td = node('td'); if (!index) { const button = node('button', method.display_name || method.defense); button.onclick = event => { event.stopPropagation(); openMethod(method); }; td.append(button); if (rowsUnavailable(method)) td.append(node('span', ' · 逐条未读取', 'muted')); } else td.textContent = key === 'batch' ? manifest.batches.find(batch => batch.id === method.batch)?.label || method.batch : metricText(method, key); tr.append(td); }); body.append(tr);
+    });
   });
-  if (!methods.length) { const tr = node('tr'); const td = node('td', '当前筛选条件没有方法记录。'); td.colSpan = fields.length; tr.append(td); body.append(tr); }
+  if (!methods.length) { const tr = node('tr'); const td = node('td', '当前筛选条件没有方法记录。'); td.colSpan = visibleFields.length; tr.append(td); body.append(tr); }
   updateSortHeaders();
+}
+function compareMethods(a, b) {
+  if (!sortKey) {
+    const rank = method => /undefended/i.test(method.defense) ? 0 : /specgate/i.test(method.defense) ? 1 : 2;
+    const order = rank(a) - rank(b); if (order) return order;
+  }
+  const key = sortKey || 'asr', av = value(a, key), bv = value(b, key);
+  if (av == null) return bv == null ? 0 : 1; if (bv == null) return -1;
+  return (typeof av === 'number' && typeof bv === 'number' ? av - bv : String(av).localeCompare(String(bv), 'zh-CN', { numeric: true })) * sortDirection;
 }
 function updateSortHeaders() {
   $('#methods-table').querySelectorAll('th[data-sort-key]').forEach(th => {
@@ -159,16 +188,8 @@ function updateSortHeaders() {
 }
 function sortTable(key) {
   sortDirection = sortKey === key ? -sortDirection : 1; sortKey = key;
-  const collator = new Intl.Collator('zh-CN', { numeric: true, sensitivity: 'base' });
-  const lookup = new Map(manifest.methods.map(method => [method.key, method]));
-  const body = $('#methods-table tbody');
-  [...body.rows].filter(row => row.dataset.methodKey).sort((a, b) => {
-    const av = value(lookup.get(a.dataset.methodKey), key), bv = value(lookup.get(b.dataset.methodKey), key);
-    if (av == null) return bv == null ? 0 : 1; if (bv == null) return -1;
-    return (typeof av === 'number' && typeof bv === 'number' ? av - bv : collator.compare(String(av), String(bv))) * sortDirection;
-  }).forEach(row => { if (body.moveBefore) body.moveBefore(row, null); else body.append(row); });
-  updateSortHeaders();
-  $('#sort-status').textContent = `已按${fields.find(([field]) => field === key)?.[1]}${sortDirection === 1 ? '升序' : '降序'}排列`;
+  render();
+  $('#sort-status').textContent = `已在各机制组内按${[...fields, ...coreFields].find(([field]) => field === key)?.[1]}${sortDirection === 1 ? '升序' : '降序'}排列`;
 }
 $('#methods-table').addEventListener('command', event => { if (event.command === '--sort') sortTable(event.source.closest('th').dataset.sortKey); });
 async function loadMethod(method) {
@@ -214,17 +235,9 @@ function render() {
   if (!manifest) return;
   const state = params(); renderDaily(state); renderFilters(state); renderDataContext(state); renderDrawer(state);
   const methods = filteredMethods(state);
-  const chartMethods = methods.filter(method => method.batch === (state.get('batch') || chartBatch));
-  const signature = `${state.get('batch') || chartBatch}:` + chartMethods.map(method => method.key).join('|');
+  const signature = `${state.get('chart') || 'baseline'}:${state.get('mechanism') || ''}:` + methods.map(method => method.key).join('|');
   if (signature !== chartSignature) {
-    const controls = $('#chart-batch-buttons'); controls.replaceChildren();
-    manifest.batches.forEach(batch => {
-      const button = node('button', batchLabel(batch)); button.dataset.chartBatch = batch.id;
-      button.setAttribute('aria-pressed', String(batch.id === (state.get('batch') || chartBatch)));
-      button.onclick = () => { chartBatch = batch.id; updateHash({ batch: batch.id, run: null, method: null, ep: null }); };
-      controls.append(button);
-    });
-    renderCharts($('#data-charts'), chartMethods); chartSignature = signature;
+    renderCharts($('#data-charts'), methods, { manifest, tab: state.get('chart') || 'baseline', mechanism: state.get('mechanism') || '', onTabChange: tab => updateHash({ chart: tab }) }); chartSignature = signature;
   }
   const selected = state.get('method') ? methods.find(method => method.defense === state.get('method') || method.key === state.get('method')) : state.get('run') ? methods[0] : null;
   renderTable(methods, selected);
@@ -233,7 +246,7 @@ function render() {
   if (!selected && state.get('method')) $('#method-detail').replaceChildren(node('p', '当前筛选条件下找不到深链指定的方法。', 'muted'));
   if (returnFocusSelector) { $(returnFocusSelector)?.focus({ preventScroll: true }); returnFocusSelector = ''; }
 }
-['batch', 'carrier', 'mechanism', 'run'].forEach(key => $(`#${key}-filter`).addEventListener('change', event => updateHash({ [key]: event.target.value, ...(key !== 'run' ? { run: null } : {}), method: null, ep: null, view: 'data' })));
+$('#columns-toggle').onclick = () => { fullColumns = !fullColumns; $('#columns-toggle').textContent = fullColumns ? '精简核心列' : '显示完整列 (23列)'; $('#columns-toggle').setAttribute('aria-pressed', String(fullColumns)); render(); };
 $('#date-filter').onchange = event => updateHash({ date: event.target.value || 'all', view: 'daily' });
 document.querySelectorAll('[data-view]').forEach(link => link.addEventListener('click', event => { event.preventDefault(); const view = link.dataset.view; updateHash({ view }); $(`#${view}`).scrollIntoView(); }));
 $('#copy-link').onclick = () => copyDeepLink(false);
@@ -261,20 +274,10 @@ function renderAllMetrics(parent, method) {
   }); table.append(body); wrap.append(table); details.append(wrap); parent.append(details);
 }
 function renderDataContext(state) {
-  const box = $('#data-context'); box.replaceChildren();
-  const run = manifest.runs.find(run => run.id === state.get('run'));
-  $('#data').classList.toggle('run-highlight', !!run);
-  if (run) box.append(node('strong', `${run.batch} / ${run.mechanism} / ${run.id}`));
-  else box.append(node('span', '归档总计'));
-  const events = manifest.timeline.filter(event => event.type === '实验' && event.document_ids.length && (!run || event.run_ids.includes(run.id)));
-  const methods = filteredMethods(state); box.firstChild.textContent = `${run ? `${run.batch} / ${run.mechanism} / ${run.id} · ` : ''}${methods.length} 组匹配方法 · ${methods.reduce((sum, method) => sum + (method.rows_count || 0), 0)} 条已读取记录（归档总计 ${manifest.totals.methods} 组 / ${manifest.totals.eval_rows} 条）`;
-  const batch = manifest.batches.find(batch => batch.id === (run?.batch || state.get('batch')));
-  if (batch) box.firstChild.textContent += ` · ${batchLabel(batch)}`;
-  const report = node('button', run ? '阅读实验报告与记录 ↗' : '阅读实验报告归档 ↗');
-  report.onclick = () => updateHash({ timeline: events[0]?.id || null, drawer: 'reports' }); box.append(report);
-  const library = node('button', '全部研究原文'); library.onclick = () => updateHash({ drawer: 'library' }); box.append(library);
-  const windows = node('button', '4 窗口明细 ↗'); windows.onclick = () => updateHash({ drawer: 'windows' }); box.append(windows);
-  if (run && methods.length) { const inspect = node('button', '查看方法与逐例记录 ↗'); inspect.onclick = () => openMethod(methods.find(method => method.defense.startsWith('specgate')) || methods[0]); box.append(inspect); }
+  const methods = filteredMethods(state);
+  const runs = manifest.runs.filter(run => methods.some(method => method.run_id === run.id));
+  const estimate = runs.length && runs.every(run => typeof run.est_cost_usd === 'number') ? runs.reduce((sum, run) => sum + run.est_cost_usd, 0) : null;
+  $('#data-context').textContent = `当前匹配 ${methods.length} 组方法 · ${methods.reduce((sum, method) => sum + (method.rows_count || 0), 0)} 条记录 · 估算费用 ${costText(estimate)}`;
 }
 function experimentSummary(event) { const methods = manifest.methods.filter(method => event.run_ids.includes(method.run_id)); return `${event.run_ids.join(' · ')} · ${methods.length} 组方法 · ${methods.reduce((sum, method) => sum + (method.rows_count || 0), 0)} 条已读取记录`; }
 function eventPreview(event) {
