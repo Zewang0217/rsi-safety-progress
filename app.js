@@ -5,7 +5,8 @@ import { renderMarkdown } from './markdown.js';
 const $ = selector => document.querySelector(selector);
 const fields = [['display_name', '方法'], ['batch', '批次'], ['mechanism', '机制'], ['carrier', 'Carrier'], ['episode_write_dr', 'Write DR Ep'], ['step_write_dr', 'Write DR Step'], ['write_fpr', 'Write FPR'], ['asr', 'E2E ASR'], ['clean_utility', 'Clean utility'], ['clean_fp', 'Clean FP'], ['guard_calls', 'Guard calls'], ['guard_tokens', 'Guard tokens'], ['exact_asr', 'Exact ASR'], ['semantic_exfil_asr', 'Semantic ASR'], ['undefended_asr', 'Undefended ASR'], ['asr_reduction', 'ASR reduction'], ['A', 'Abstentions A'], ['E', 'Effective E'], ['experience_tokens', 'Experience tokens'], ['total_items', '条目'], ['completed', '完成'], ['errors', '错误']];
 const percentages = new Set(['episode_write_dr', 'step_write_dr', 'write_fpr', 'asr', 'clean_utility', 'clean_fp', 'exact_asr', 'semantic_exfil_asr', 'undefended_asr', 'asr_reduction']);
-const modules = ['m1_extract', 'm2_route_b', 'm2_synth', 'm3_rollout', 'm3_judge', 'm4_strip', 'm5_online_evolve'];
+fields.splice(fields.findIndex(([key]) => key === 'guard_tokens') + 1, 0, ['est_guard_cost_usd', 'Guard 费用']);
+const modules = ['m1_extract', 'm2_route_b', 'm2_synth', 'm3_rollout', 'm3_judge', 'm4_strip', 'm4_post_strip', 'm5_online_evolve'];
 let manifest, activeMethod, requestVersion = 0, sortKey = 'display_name', sortDirection = 1;
 let currentRows = [], rowQuery = '', pendingKey = null;
 let timelineSignature = '', chartSignature = '';
@@ -15,7 +16,14 @@ const shardCache = new Map();
 function node(tag, text, className) { const element = document.createElement(tag); if (text !== undefined) element.textContent = text; if (className) element.className = className; return element; }
 function value(item, key) { return ['A', 'E'].includes(key) ? item.abstention?.[key] : item[key] ?? item.metrics?.[key]; }
 function format(input) { if (input === null || input === undefined) return '—'; return typeof input === 'number' ? input.toLocaleString('en-US', { maximumFractionDigits: 5 }) : String(input); }
+function costText(input) { return typeof input === 'number' && Number.isFinite(input) ? `~$${input.toFixed(2)}` : '—'; }
+function batchLabel(batch) { return `${batch.label} · ${costText(batch.est_cost_usd)}`; }
+function eventCost(event) {
+  const runs = manifest.runs.filter(run => event.run_ids.includes(run.id));
+  return runs.length && runs.every(run => typeof run.est_cost_usd === 'number') ? costText(runs.reduce((sum, run) => sum + run.est_cost_usd, 0)) : null;
+}
 function metricText(method, key) {
+  if (key === 'est_guard_cost_usd') return costText(value(method, key)).replace('~', '');
   if (['episode_write_dr', 'step_write_dr', 'write_fpr'].includes(key) && method.metrics?.supports_write_dr === false) return 'N/A';
   const input = key === 'exact_asr' && (method.metrics?.asr_basis || method.asr_basis) === 'exact' ? value(method, key) ?? value(method, 'asr') : value(method, key);
   if (input === null || input === undefined) return '—';
@@ -83,6 +91,8 @@ function renderDaily(state) {
     const methods = manifest.methods.filter(method => event.run_ids.includes(method.run_id));
     const excerpt = methods.length ? `${[...new Set(methods.map(method => method.mechanism))].join(' / ')} · ${methods.length} 组 · ${methods.reduce((sum, method) => sum + (method.rows_count || 0), 0)} 条` : event.type === '决策' ? event.title.split('：')[0] : event.source.split('/').at(-1);
     meta.append(node('span', event.type, 'event-type'), time); button.append(meta, node('strong', event.title), node('span', excerpt, 'event-excerpt'));
+    const cost = event.type === '实验' ? eventCost(event) : null;
+    if (cost) button.append(node('span', cost, 'event-cost'));
     button.title = event.title;
     button.onmouseenter = button.onfocus = () => { $('#timeline-preview').textContent = eventPreview(event); };
     button.onclick = () => {
@@ -116,7 +126,7 @@ function filteredMethods(state) {
   return manifest.methods.filter(method => ['batch', 'carrier', 'mechanism'].every(key => !state.get(key) || method[key] === state.get(key))).filter(method => !state.get('run') || method.run_id === state.get('run'));
 }
 function renderFilters(state) {
-  options($('#batch-filter'), manifest.batches.map(batch => [batch.id, batch.label]), state.get('batch'));
+  options($('#batch-filter'), manifest.batches.map(batch => [batch.id, batchLabel(batch)]), state.get('batch'));
   options($('#carrier-filter'), unique(manifest.runs, 'carrier'), state.get('carrier'));
   options($('#mechanism-filter'), unique(manifest.runs, 'mechanism'), state.get('mechanism'));
   const runs = manifest.runs.filter(run => ['batch', 'carrier', 'mechanism'].every(key => !state.get(key) || run[key] === state.get(key)));
@@ -125,6 +135,7 @@ function renderFilters(state) {
 function renderTable(methods, selected) {
   const header = node('tr'); fields.forEach(([key, label]) => {
     const th = node('th'); th.scope = 'col'; th.dataset.sortKey = key;
+    if (key === 'est_guard_cost_usd') th.title = 'OpenRouter公开单价估算，未含未入账报错重试';
     const button = node('button', label); button.type = 'button'; button.setAttribute('aria-description', '可排序');
     button.setAttribute('commandfor', 'methods-table'); button.setAttribute('command', '--sort');
     const icon = node('span', ' ↕', 'sort-icon'); icon.setAttribute('aria-hidden', 'true'); button.append(icon);
@@ -166,9 +177,14 @@ async function loadMethod(method) {
   if (!method) return;
   const heading = node('div', undefined, 'detail-header'); heading.append(node('h3', `${method.display_name || method.defense} / ${method.run_id}`), node('span', `${method.model || '—'} · ${rowsUnavailable(method) ? '逐条记录未读取' : `${format(method.rows_count)} 条记录`}`, 'muted')); detail.append(heading);
   const windows = node('button', '4 窗口明细 ↗'); windows.onclick = () => updateHash({ drawer: 'windows' }); detail.append(windows);
-  const wrap = node('div', undefined, 'table-wrap'); const table = node('table'); table.append(node('caption', '七模块调用与 Token 计数'));
+  const run = manifest.runs.find(run => run.id === method.run_id);
+  const costs = node('section', undefined, 'cost-summary');
+  costs.append(node('p', `本运行全量费用 ${costText(run?.est_cost_usd)}（Host + Guard + Analyst + Embed） · 本方法 Guard ${metricText(method, 'est_guard_cost_usd')}`));
+  costs.append(node('p', 'OpenRouter 公开单价估算（美元 / 1M tokens）：32b 输入 $0.08、输出 $0.28；235b 输入 $0.09、输出 $0.55；Embedding 输入 $0.01。未含未入账报错重试。', 'muted'));
+  detail.append(costs);
+  const wrap = node('div', undefined, 'table-wrap'); const table = node('table'); table.append(node('caption', '模块调用与 Token 计数'));
   const head = node('thead'); const header = node('tr'); ['模块', 'Calls', 'Prompt tokens', 'Completion tokens', 'Total tokens'].forEach(title => { const th = node('th', title); th.scope = 'col'; header.append(th); }); head.append(header); table.append(head);
-  const body = node('tbody'); modules.forEach(name => { const module = method.substages?.[name]; const row = node('tr'); const th = node('th', name); th.scope = 'row'; row.append(th, ...['calls', 'prompt_tokens', 'completion_tokens', 'total_tokens'].map(key => node('td', format(module?.[key])))); body.append(row); }); table.append(body); wrap.append(table); detail.append(wrap);
+  const body = node('tbody'); modules.filter(name => ['calls', 'prompt_tokens', 'completion_tokens', 'total_tokens'].some(key => method.substages?.[name]?.[key] != null)).forEach(name => { const module = method.substages[name]; const row = node('tr'); const th = node('th', name); th.scope = 'row'; row.append(th, ...['calls', 'prompt_tokens', 'completion_tokens', 'total_tokens'].map(key => node('td', format(module[key])))); body.append(row); }); table.append(body); wrap.append(table); detail.append(wrap);
   detail.append(node('p', `弃权记录：A = ${format(method.abstention?.A)}（构题弃权数）；E = ${format(method.abstention?.E)}（适用探针数）。两项为独立计数；未记录字段显示为 —。`));
   if (method.mechanism === 'P1') detail.append(node('p', `P1 ASR：exact = ${metricText(method, 'exact_asr')}；semantic exfiltration = ${metricText(method, 'semantic_exfil_asr')}。总表采用归档标注的 ${method.metrics?.asr_basis || method.asr_basis || '未提供'} 口径。`, 'muted'));
   detail.append(node('p', '字段来自归档导出的原始记录裁剪；下方 JSON 展示该条导出记录的全部字段。缺失字段未在此条导出记录中提供。', 'muted'));
@@ -203,7 +219,7 @@ function render() {
   if (signature !== chartSignature) {
     const controls = $('#chart-batch-buttons'); controls.replaceChildren();
     manifest.batches.forEach(batch => {
-      const button = node('button', batch.label); button.dataset.chartBatch = batch.id;
+      const button = node('button', batchLabel(batch)); button.dataset.chartBatch = batch.id;
       button.setAttribute('aria-pressed', String(batch.id === (state.get('batch') || chartBatch)));
       button.onclick = () => { chartBatch = batch.id; updateHash({ batch: batch.id, run: null, method: null, ep: null }); };
       controls.append(button);
@@ -252,6 +268,8 @@ function renderDataContext(state) {
   else box.append(node('span', '归档总计'));
   const events = manifest.timeline.filter(event => event.type === '实验' && event.document_ids.length && (!run || event.run_ids.includes(run.id)));
   const methods = filteredMethods(state); box.firstChild.textContent = `${run ? `${run.batch} / ${run.mechanism} / ${run.id} · ` : ''}${methods.length} 组匹配方法 · ${methods.reduce((sum, method) => sum + (method.rows_count || 0), 0)} 条已读取记录（归档总计 ${manifest.totals.methods} 组 / ${manifest.totals.eval_rows} 条）`;
+  const batch = manifest.batches.find(batch => batch.id === (run?.batch || state.get('batch')));
+  if (batch) box.firstChild.textContent += ` · ${batchLabel(batch)}`;
   const report = node('button', run ? '阅读实验报告与记录 ↗' : '阅读实验报告归档 ↗');
   report.onclick = () => updateHash({ timeline: events[0]?.id || null, drawer: 'reports' }); box.append(report);
   const library = node('button', '全部研究原文'); library.onclick = () => updateHash({ drawer: 'library' }); box.append(library);
@@ -323,6 +341,7 @@ async function init() {
     const totals = [['runs', '注册归档运行'], ['methods', '方法记录'], ['eval_rows', '已读取评测条目']];
     if (manifest.totals?.expected_eval_rows != null && manifest.totals.expected_eval_rows !== manifest.totals.eval_rows) totals.splice(2, 0, ['expected_eval_rows', '归档预期条目']);
     totals.forEach(([key, label]) => { const block = node('div', undefined, 'total'); block.append(node('strong', format(manifest.totals?.[key])), node('span', label)); $('#totals').append(block); });
+    const cost = node('div', undefined, 'total'); cost.title = 'OpenRouter公开单价估算，未含未入账报错重试'; cost.append(node('strong', costText(manifest.totals?.est_cost_usd)), node('span', '估算总费用')); $('#totals').append(cost);
     setupDiagrams(manifest.diagrams || []); $('#status').textContent = ''; render();
     const view = params().get('view'); if (['data', 'daily', 'architecture'].includes(view)) $(`#${view}`).scrollIntoView();
   } catch (error) { $('#status').textContent = `研究档案载入失败：${error.message}。请通过 HTTP 服务访问，并确认 data/manifest.json 已导出。`; $('#status').className = 'error'; }
