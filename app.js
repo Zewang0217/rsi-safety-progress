@@ -136,7 +136,7 @@ function filteredMethods(state) {
   return manifest.methods.filter(method => (batch === 'all' || method.batch === batch) && ['carrier', 'mechanism'].every(key => !state.get(key) || method[key] === state.get(key))).filter(method => !state.get('run') || method.run_id === state.get('run'));
 }
 function renderFilters(state) {
-  const labels = ['v12.1 全基线', 'v12.2 轻量复测', 'v12.3-A 逐卡', 'v12.3-B Batch-5'];
+  const labels = ['v12.1 全基线', 'v12.2 轻量复测', 'v12.3-A 逐卡', 'v12.3-B Batch-5', 'v12.3.1'];
   const batches = manifest.batches.map((batch, index) => [batch.id, `${labels[index] || batch.label} · ${costText(batch.est_cost_usd)}`]);
   renderPills($('#chart-batch-buttons'), [...batches, ['all', '全部批次']], state.get('batch') || manifest.runs.find(run => run.id === state.get('run'))?.batch || 'v12_1', 'batch');
   renderPills($('#mechanism-buttons'), [['', '全部机制'], ...['P1', 'P2', 'P3', 'P4', 'P5'].map(id => [id, id])], state.get('mechanism') || '', 'mechanism');
