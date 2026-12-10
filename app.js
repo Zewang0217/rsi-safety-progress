@@ -89,7 +89,7 @@ function renderDaily(state) {
     button.dataset.timelineType = kind; button.setAttribute('aria-label', `${kind}，${count} 项`); button.setAttribute('aria-pressed', String(type === kind));
     button.onclick = () => updateHash({ type: kind === '全部' ? null : kind, timeline: null, view: 'daily' }); filters.append(button);
   });
-  const entries = manifest.timeline.filter(event => (date === 'all' || event.date === date) && (type === '全部' || event.type === type)).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  const entries = manifest.timeline.filter(event => (date === 'all' || event.date === date) && (type === '全部' || event.type === type)).sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.time || '').localeCompare(a.time || ''));
   const selected = entries.find(event => event.id === state.get('timeline'));
   $('#timeline-count').textContent = `${entries.length} 项记录 · ${date === 'all' ? '完整档案' : date}`;
   const list = $('.timeline'); const scrollPosition = $('#timeline-list').scrollLeft; list.replaceChildren();
