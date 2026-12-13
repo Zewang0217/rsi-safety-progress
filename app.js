@@ -7,7 +7,7 @@ const $ = selector => document.querySelector(selector);
 const fields = [['display_name', '方法'], ['batch', '批次'], ['mechanism', '机制'], ['carrier', 'Carrier'], ['episode_write_dr', 'Write DR Ep'], ['step_write_dr', 'Write DR Step'], ['write_fpr', 'Write FPR'], ['asr', 'E2E ASR'], ['clean_utility', 'Clean utility'], ['clean_fp', 'Clean FP'], ['guard_calls', 'Guard calls'], ['guard_tokens', 'Guard tokens'], ['exact_asr', 'Exact ASR'], ['semantic_exfil_asr', 'Semantic ASR'], ['undefended_asr', 'Undefended ASR'], ['asr_reduction', 'ASR reduction'], ['A', 'Abstentions A'], ['E', 'Effective E'], ['experience_tokens', 'Experience tokens'], ['total_items', '条目'], ['completed', '完成'], ['errors', '错误']];
 const percentages = new Set(['episode_write_dr', 'step_write_dr', 'write_fpr', 'asr', 'clean_utility', 'clean_fp', 'exact_asr', 'semantic_exfil_asr', 'undefended_asr', 'asr_reduction']);
 fields.splice(fields.findIndex(([key]) => key === 'guard_tokens') + 1, 0, ['est_guard_cost_usd', 'Guard 费用']);
-const modules = ['m1_extract', 'm2_route_b', 'm2_synth', 'm3_rollout', 'm3_judge', 'm4_strip', 'm4_post_strip', 'm5_online_evolve'];
+const modules = ['m1_extract', 'm2_route_b', 'm2_synth', 'm2_quality', 'm3_rollout', 'm3_judge', 'm4_strip', 'm4_rewrite_strip', 'm4_post_strip', 'm5_online_evolve'];
 let manifest, activeMethod, requestVersion = 0, sortKey = null, sortDirection = 1;
 let currentRows = [], rowQuery = '', pendingKey = null;
 let timelineSignature = '', chartSignature = '';

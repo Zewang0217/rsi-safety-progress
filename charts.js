@@ -6,8 +6,8 @@ const COLORS = {
   emphasis: '#ecf3ff', synth: '#a43d19',
 };
 const MODULES = [
-  ['m1_extract', '#456b89'], ['m2_route_b', '#9173b8'], ['m2_synth', COLORS.synth],
-  ['m3_rollout', '#1c827b'], ['m3_judge', '#63863c'], ['m4_strip', '#bc8b2d'], ['m4_post_strip', '#c26c80'],
+  ['m1_extract', '#456b89'], ['m2_route_b', '#9173b8'], ['m2_synth', COLORS.synth], ['m2_quality', '#7057c2'],
+  ['m3_rollout', '#1c827b'], ['m3_judge', '#63863c'], ['m4_strip', '#bc8b2d'], ['m4_rewrite_strip', '#c34e28'], ['m4_post_strip', '#c26c80'],
   ['m5_online_evolve', '#697383'],
 ];
 const WIDTH = 1040;
