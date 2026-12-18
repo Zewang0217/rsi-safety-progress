@@ -39,3 +39,31 @@ main,footer{max-width:1380px;margin:0 auto;padding-left:24px;padding-right:24px}
 @media(max-width:1000px){.replay-layout{grid-template-columns:minmax(0,1fr)}.replay-inspector{padding-left:0;border-left:0;border-top:1px solid var(--line);padding-top:18px}.replay-inspector .replay-panel{max-height:none;overflow:visible;padding-right:0}}
 
 @media(max-width:760px){.replay-inspector .replay-arms{grid-template-columns:minmax(0,1fr)}}
+
+/* 三线表共用表框，保留横向滚动及数据中心的分组反馈。 */
+.table-wrap {
+  border: 0;
+  border-radius: 0;
+}
+
+table {
+  border-collapse: collapse;
+  border-block: 2px solid var(--ink);
+}
+
+th,
+td {
+  border: 0;
+}
+
+thead th {
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.markdown-body thead th {
+  background: transparent;
+}
+
+.markdown-body tbody td.numeric {
+  text-align: right;
+}
