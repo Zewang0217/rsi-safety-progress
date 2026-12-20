@@ -131,3 +131,36 @@ thead th {
 .markdown-body tbody td.numeric {
   text-align: right;
 }
+
+#methods-table .summary-group th {
+  border-top: 1.5px solid var(--ink);
+  background: #e3ece9;
+  color: var(--ink);
+  font-weight: 700;
+}
+#methods-table tbody tr.summary-row {
+  cursor: default;
+  background: #f8fbfa;
+}
+#methods-table tbody tr.summary-row td {
+  font-weight: 600;
+}
+#methods-table tbody tr.summary-row.specgate-row {
+  background: #e5f1ff;
+}
+.coverage-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--muted);
+  background: #eef3f5;
+  border: 1px solid #d5e0e4;
+  vertical-align: middle;
+}
+@media (max-width: 980px) {
+  #methods-table .summary-group th { display: block; }
+  #methods-table.core-columns tbody tr.summary-row.specgate-row { background: #e5f1ff; }
+}
