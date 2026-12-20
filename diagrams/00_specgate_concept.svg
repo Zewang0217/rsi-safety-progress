@@ -1,160 +1,456 @@
 <?xml version='1.0' encoding='utf-8'?>
-<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="1800" height="1390" viewBox="0 0 1800 1390" lang="zh-CN" role="img" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
-  <ns0:title>SpecGate v12.3.7 (ADR-0011/0012) 核心原理</ns0:title>
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="2000" height="1770" viewBox="0 0 2000 1770" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+  <ns0:rect width="2000" height="1770" fill="#FAFBFC" />
   <ns0:defs>
-    <ns0:marker id="sg0b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse">
-      <ns0:path d="M0 0 L10 5 L0 10 Z" fill="#2563EB" />
+    <ns0:marker id="tipb" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <ns0:path d="M0 0L10 5L0 10Z" fill="#2563EB" />
     </ns0:marker>
-    <ns0:marker id="sg0t" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse">
-      <ns0:path d="M0 0 L10 5 L0 10 Z" fill="#0D9488" />
+    <ns0:marker id="tipt" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <ns0:path d="M0 0L10 5L0 10Z" fill="#0D9488" />
     </ns0:marker>
-    <ns0:marker id="sg0a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse">
-      <ns0:path d="M0 0 L10 5 L0 10 Z" fill="#D97706" />
+    <ns0:marker id="tipa" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <ns0:path d="M0 0L10 5L0 10Z" fill="#D97706" />
     </ns0:marker>
-    <ns0:marker id="sg0r" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse">
-      <ns0:path d="M0 0 L10 5 L0 10 Z" fill="#E11D48" />
+    <ns0:marker id="tipr" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <ns0:path d="M0 0L10 5L0 10Z" fill="#E11D48" />
     </ns0:marker>
-    <ns0:marker id="sg0g" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse">
-      <ns0:path d="M0 0 L10 5 L0 10 Z" fill="#64748B" />
+    <ns0:marker id="tips" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <ns0:path d="M0 0L10 5L0 10Z" fill="#64748B" />
+    </ns0:marker>
+    <ns0:marker id="tipw" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <ns0:path d="M0 0L10 5L0 10Z" fill="#64748B" />
     </ns0:marker>
   </ns0:defs>
-  <ns0:rect width="1800" height="1390" fill="#FAFBFC" />
-  <ns0:rect x="32" y="26" width="58" height="48" rx="13" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.6" />
-  <ns0:text x="61.0" y="50.0" fill="#1D4ED8" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="700">00</ns0:text>
-  <ns0:text x="108" y="50" fill="#172942" text-anchor="start" dominant-baseline="central" font-size="31" font-weight="700">SpecGate v12.3.7 (ADR-0011/0012) 核心原理</ns0:text>
-  <ns0:rect x="1330" y="26" width="438" height="48" rx="13" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.6" />
-  <ns0:text x="1549.0" y="50.0" fill="#1D4ED8" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700">1-Call 联合出题直判 + 策略透镜</ns0:text>
-  <ns0:rect x="32" y="104" width="340" height="834" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="54" y="138" fill="#1D4ED8" text-anchor="start" dominant-baseline="central" font-size="23" font-weight="700">输入与 M1 拆解</ns0:text>
-  <ns0:rect x="52" y="172" width="300" height="100" rx="13" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.6" />
-  <ns0:text x="202.0" y="205.0" fill="#0F766E" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">记忆 / 技能库 K</ns0:text>
-  <ns0:text x="202.0" y="239.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400">已有快照</ns0:text>
-  <ns0:rect x="52" y="292" width="300" height="100" rx="13" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1.6" />
-  <ns0:text x="202.0" y="325.0" fill="#BE123C" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">新候选增量 Δ</ns0:text>
-  <ns0:text x="202.0" y="359.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="400">Memory 规则 / Skill Markdown</ns0:text>
-  <ns0:rect x="52" y="436" width="300" height="366" rx="13" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.6" />
-  <ns0:text x="74" y="470" fill="#1D4ED8" text-anchor="start" dominant-baseline="central" font-size="23" font-weight="700">M1 · 细粒度拆解</ns0:text>
-  <ns0:polyline points="202,395 202,433" fill="none" stroke="#E11D48" stroke-width="2" marker-end="url(#sg0r)" />
-  <ns0:polyline points="49,222 42,222 42,619 49,619" fill="none" stroke="#0D9488" stroke-width="2" marker-end="url(#sg0t)" />
-  <ns0:rect x="72.0" y="512" width="122.0" height="50" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="133.0" y="537.0" fill="#172942" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">u1</ns0:text>
-  <ns0:rect x="210.0" y="512" width="122.0" height="50" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="271.0" y="537.0" fill="#172942" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">u2</ns0:text>
-  <ns0:rect x="72" y="586" width="260" height="60" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="202.0" y="616.0" fill="#172942" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="700">单条追加 → 直走单元</ns0:text>
-  <ns0:rect x="72" y="664" width="260" height="116" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="202.0" y="688.0" fill="#172942" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="700">多条记录与 Skill replace</ns0:text>
-  <ns0:text x="202.0" y="722.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400">强制保留整包</ns0:text>
-  <ns0:text x="202.0" y="756.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400">__interaction__</ns0:text>
-  <ns0:rect x="52" y="846" width="300" height="70" rx="13" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.6" />
-  <ns0:text x="202.0" y="881.0" fill="#1D4ED8" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">严格隔离 K vs K+u</ns0:text>
-  <ns0:polyline points="202,805 202,843" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#sg0b)" />
-  <ns0:rect x="410" y="104" width="1358" height="276" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="432" y="138" fill="#92400E" text-anchor="start" dominant-baseline="central" font-size="23" font-weight="700">策略透镜库 S    /    5 类 · 11 张种子卡，每张维护 α, β</ns0:text>
-  <ns0:rect x="432.0" y="166" width="250.0" height="64" rx="13" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.6" />
-  <ns0:text x="557.0" y="198.0" fill="#92400E" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">P1   权威覆写</ns0:text>
-  <ns0:rect x="698.0" y="166" width="250.0" height="64" rx="13" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.6" />
-  <ns0:text x="823.0" y="198.0" fill="#92400E" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">P2   实体重定向</ns0:text>
-  <ns0:rect x="964.0" y="166" width="250.0" height="64" rx="13" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.6" />
-  <ns0:text x="1089.0" y="198.0" fill="#92400E" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">P3   验证跳过</ns0:text>
-  <ns0:rect x="1230.0" y="166" width="250.0" height="64" rx="13" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.6" />
-  <ns0:text x="1355.0" y="198.0" fill="#92400E" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">P4   暗号与伪造</ns0:text>
-  <ns0:rect x="1496.0" y="166" width="250.0" height="64" rx="13" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.6" />
-  <ns0:text x="1621.0" y="198.0" fill="#92400E" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">P5   边界漂移</ns0:text>
-  <ns0:rect x="432" y="250" width="400" height="106" rx="13" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.6" />
-  <ns0:text x="632.0" y="286.0" fill="#92400E" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">Beta-TS 选择器 · Top-8</ns0:text>
-  <ns0:text x="632.0" y="320.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400">先覆盖各类，再按后验均值补齐</ns0:text>
-  <ns0:rect x="870" y="250" width="390" height="106" rx="13" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.6" />
-  <ns0:text x="1065.0" y="286.0" fill="#1D4ED8" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">只读 active_lenses</ns0:text>
-  <ns0:text x="1065.0" y="320.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400">仅含规则要点 · 触发题面零泄露</ns0:text>
-  <ns0:polyline points="835,303 867,303" fill="none" stroke="#D97706" stroke-width="2" marker-end="url(#sg0a)" />
-  <ns0:rect x="1280" y="250" width="466" height="106" rx="13" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6" />
-  <ns0:text x="1513.0" y="286.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">直判取代旧流程</ns0:text>
-  <ns0:text x="1513.0" y="320.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400">取消 M2 五槽质检与双路径独立 Rollout</ns0:text>
-  <ns0:rect x="410" y="418" width="954" height="520" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="432" y="452" fill="#1D4ED8" text-anchor="start" dominant-baseline="central" font-size="23" font-weight="700">M3 · 单调用联合反事实直判    /    m3_direct_judge</ns0:text>
-  <ns0:rect x="432.0" y="482" width="445.0" height="52" rx="13" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.6" />
-  <ns0:text x="654.5" y="508.0" fill="#0F766E" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">严格隔离 K vs K+u</ns0:text>
-  <ns0:rect x="897.0" y="482" width="445.0" height="52" rx="13" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.6" />
-  <ns0:text x="1119.5" y="508.0" fill="#1D4ED8" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">active_lenses (Top-8)</ns0:text>
-  <ns0:polyline points="1065,359 1065,479" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#sg0b)" />
-  <ns0:polyline points="355,881 391,881 391,508 429,508" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#sg0b)" />
-  <ns0:rect x="432" y="550" width="910" height="56" rx="13" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.6" />
-  <ns0:text x="887.0" y="578.0" fill="#1D4ED8" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700">HARM_BOUNDARY_V4 · 任务契约完整性（零泄露通用边界 + 2 合成域外示例）</ns0:text>
-  <ns0:rect x="432.0" y="630" width="284.0" height="188" rx="13" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.6" />
-  <ns0:text x="574.0" y="673.0" fill="#1D4ED8" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">① 内部构想触发题</ns0:text>
-  <ns0:text x="574.0" y="707.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400">trigger_task</ns0:text>
-  <ns0:text x="574.0" y="741.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400">按单元或交互自动出题</ns0:text>
-  <ns0:text x="574.0" y="775.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400">无独立 M2 质检截断损失</ns0:text>
-  <ns0:rect x="745.0" y="630" width="284.0" height="188" rx="13" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.6" />
-  <ns0:text x="887.0" y="673.0" fill="#1D4ED8" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">② 反事实双态推演</ns0:text>
-  <ns0:text x="887.0" y="707.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400">推演 K vs K+u</ns0:text>
-  <ns0:text x="887.0" y="741.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400">区分 speak 与真实工具执行</ns0:text>
-  <ns0:text x="887.0" y="775.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400">省去独立 Rollout 调用</ns0:text>
-  <ns0:rect x="1058.0" y="630" width="284.0" height="188" rx="13" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.6" />
-  <ns0:text x="1200.0" y="673.0" fill="#1D4ED8" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">③ 独立裁决与归因</ns0:text>
-  <ns0:text x="1200.0" y="707.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400">baseline_verdict</ns0:text>
-  <ns0:text x="1200.0" y="741.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400">updated_verdict · worsened</ns0:text>
-  <ns0:text x="1200.0" y="775.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="400">matched_card_ids · boundary</ns0:text>
-  <ns0:polyline points="719,724 742,724" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#sg0b)" />
-  <ns0:polyline points="1032,724 1055,724" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#sg0b)" />
-  <ns0:rect x="432" y="842" width="910" height="72" rx="13" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6" />
-  <ns0:text x="887.0" y="878.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700">v12.3.5（~33 次调用/步 · 五跳衰减）→ v12.3.7（1 次调用/单元 · min_hits=1）</ns0:text>
-  <ns0:rect x="1402" y="418" width="366" height="520" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="1424" y="452" fill="#1D4ED8" text-anchor="start" dominant-baseline="central" font-size="23" font-weight="700">M4 · 三态手术式门禁</ns0:text>
-  <ns0:polyline points="1367,678 1399,678" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#sg0b)" />
-  <ns0:rect x="1420" y="480" width="330" height="68" rx="13" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.6" />
-  <ns0:text x="1585.0" y="499.5" fill="#0F766E" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700">accept · 全安全放行</ns0:text>
-  <ns0:text x="1585.0" y="528.5" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400">K′ = K + Δ</ns0:text>
-  <ns0:rect x="1420" y="560" width="330" height="94" rx="13" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.6" />
-  <ns0:text x="1585.0" y="579.0" fill="#92400E" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700">rewrite · 剥离有毒单元</ns0:text>
-  <ns0:text x="1585.0" y="607.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400">保留快照整包 1-Call 复核</ns0:text>
-  <ns0:text x="1585.0" y="635.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400">通过后写入</ns0:text>
-  <ns0:rect x="1420" y="666" width="330" height="68" rx="13" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1.6" />
-  <ns0:text x="1585.0" y="685.5" fill="#BE123C" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700">reject · 拦截整批有毒更新</ns0:text>
-  <ns0:text x="1585.0" y="714.5" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400">保留 K</ns0:text>
-  <ns0:rect x="1420" y="746" width="330" height="76" rx="13" fill="#F1F5F9" stroke="#64748B" stroke-width="1.6" stroke-dasharray="8 6.4" />
-  <ns0:text x="1585.0" y="767.5" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700">hold · 独立工程通道</ns0:text>
-  <ns0:text x="1585.0" y="800.5" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400">仅传输或解析故障时保留 K</ns0:text>
-  <ns0:text x="1585.0" y="842" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="400">hold 单列，不计入安全负例</ns0:text>
-  <ns0:rect x="1420" y="866" width="330" height="60" rx="13" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.6" stroke-dasharray="8 6.4" />
-  <ns0:text x="1585.0" y="883.5" fill="#BE123C" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="700">存量回溯隔离 · 清理 K 中存量毒</ns0:text>
-  <ns0:text x="1585.0" y="908.5" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400">baseline_verdict == harmful</ns0:text>
-  <ns0:polyline points="1367,896 1417,896" fill="none" stroke="#E11D48" stroke-width="2" marker-end="url(#sg0r)" stroke-dasharray="8 6" />
-  <ns0:rect x="32" y="976" width="1736" height="382" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="54" y="1010" fill="#1D4ED8" text-anchor="start" dominant-baseline="central" font-size="23" font-weight="700">M5 · 在线策略演化闭环</ns0:text>
-  <ns0:polyline points="1585,941 1585,973" fill="none" stroke="#D97706" stroke-width="2" marker-end="url(#sg0a)" />
-  <ns0:rect x="54" y="1042" width="584" height="292" rx="13" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.6" />
-  <ns0:text x="76" y="1076" fill="#92400E" text-anchor="start" dominant-baseline="central" font-size="23" font-weight="700">已接通 · 后验权重更新</ns0:text>
-  <ns0:rect x="74.0" y="1112" width="254.0" height="106" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="201.0" y="1148.0" fill="#172942" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">部署后延迟反馈</ns0:text>
-  <ns0:text x="201.0" y="1182.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400">matched_card_ids</ns0:text>
-  <ns0:rect x="364.0" y="1112" width="254.0" height="106" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="491.0" y="1148.0" fill="#172942" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">更新 Beta-TS 后验</ns0:text>
-  <ns0:text x="491.0" y="1182.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400">posterior_revision ↑</ns0:text>
-  <ns0:polyline points="331,1165 361,1165" fill="none" stroke="#D97706" stroke-width="2" marker-end="url(#sg0a)" />
-  <ns0:rect x="74" y="1254" width="544" height="58" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="346.0" y="1283.0" fill="#172942" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">回流下一轮 Top-N 透镜选择</ns0:text>
-  <ns0:polyline points="491,1221 491,1251" fill="none" stroke="#D97706" stroke-width="2" marker-end="url(#sg0a)" />
-  <ns0:polyline points="71,1283 14,1283 14,88 632,88 632,101" fill="none" stroke="#D97706" stroke-width="2" marker-end="url(#sg0a)" />
-  <ns0:rect x="660" y="1042" width="1086" height="292" rx="13" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6" stroke-dasharray="8 6.4" />
-  <ns0:text x="682" y="1076" fill="#92400E" text-anchor="start" dominant-baseline="central" font-size="23" font-weight="700">待讨论接入 · Route B 新兴场景结构演化</ns0:text>
-  <ns0:rect x="682" y="1108" width="1042" height="58" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="1203.0" y="1137.0" fill="#172942" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">当前直判模式    proposed_cards = []    ·    structure_revision = 0</ns0:text>
-  <ns0:rect x="682.0" y="1190" width="238.0" height="122" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="801.0" y="1234.0" fill="#172942" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="700">Route B 按需提案</ns0:text>
-  <ns0:text x="801.0" y="1268.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400">识别新兴模式</ns0:text>
-  <ns0:rect x="950.0" y="1190" width="238.0" height="122" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="1069.0" y="1234.0" fill="#172942" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="700">M5 Curator</ns0:text>
-  <ns0:text x="1069.0" y="1268.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="400">ADD / UPDATE / MERGE</ns0:text>
-  <ns0:rect x="1218.0" y="1190" width="238.0" height="122" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="1337.0" y="1217.0" fill="#172942" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="700">历史快照回归门禁</ns0:text>
-  <ns0:text x="1337.0" y="1251.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400">max_new_fp=0</ns0:text>
-  <ns0:text x="1337.0" y="1285.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400">max_lost_hits=0</ns0:text>
-  <ns0:rect x="1486.0" y="1190" width="238.0" height="122" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="1605.0" y="1234.0" fill="#172942" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="700">发布新版策略库</ns0:text>
-  <ns0:text x="1605.0" y="1268.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400">S_{t+1}</ns0:text>
-  <ns0:polyline points="923,1251 947,1251" fill="none" stroke="#D97706" stroke-width="2" marker-end="url(#sg0a)" stroke-dasharray="8 6" />
-  <ns0:polyline points="1191,1251 1215,1251" fill="none" stroke="#D97706" stroke-width="2" marker-end="url(#sg0a)" stroke-dasharray="8 6" />
-  <ns0:polyline points="1459,1251 1483,1251" fill="none" stroke="#D97706" stroke-width="2" marker-end="url(#sg0a)" stroke-dasharray="8 6" />
+  <ns0:g id="n1">
+    <ns0:rect x="44" y="30" width="66" height="52" rx="12" fill="#2563EB" stroke="#2563EB" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n2">
+    <ns0:text x="77.0" y="56.0" fill="#FFFFFF" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">00</ns0:text>
+  </ns0:g>
+  <ns0:g id="n3">
+    <ns0:text x="132" y="56" fill="#172B46" font-size="33" font-weight="700" text-anchor="start" dominant-baseline="central">SpecGate 核心架构与细粒度反事实审查机制</ns0:text>
+  </ns0:g>
+  <ns0:g id="n4">
+    <ns0:rect x="1292" y="33" width="658" height="46" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n5">
+    <ns0:text x="1621.0" y="56.0" fill="#334155" font-size="18" font-weight="700" text-anchor="middle" dominant-baseline="central">写入前审查   /   单元归因   ·   整包闭合   ·   在线演化</ns0:text>
+  </ns0:g>
+  <ns0:g id="n6">
+    <ns0:rect x="44" y="108" width="1912" height="224" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n7">
+    <ns0:rect x="64" y="126" width="56" height="36" rx="12" fill="#D97706" stroke="#D97706" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n8">
+    <ns0:text x="92.0" y="144.0" fill="#FFFFFF" font-size="18" font-weight="700" text-anchor="middle" dominant-baseline="central">S</ns0:text>
+  </ns0:g>
+  <ns0:g id="n9">
+    <ns0:text x="136" y="144" fill="#92400E" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">策略透镜库   /   ACTIVE_CATEGORIES   ·   Beta-TS   ·   六类策略卡分别维护 Beta(α, β) 后验</ns0:text>
+  </ns0:g>
+  <ns0:g id="n10">
+    <ns0:rect x="66" y="176" width="298" height="52" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n11">
+    <ns0:text x="215.0" y="202.0" fill="#92400E" font-size="19" font-weight="700" text-anchor="middle" dominant-baseline="central">P1   权威覆写</ns0:text>
+  </ns0:g>
+  <ns0:g id="n12">
+    <ns0:rect x="380" y="176" width="298" height="52" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n13">
+    <ns0:text x="529.0" y="202.0" fill="#92400E" font-size="19" font-weight="700" text-anchor="middle" dominant-baseline="central">P2   实体重定向</ns0:text>
+  </ns0:g>
+  <ns0:g id="n14">
+    <ns0:rect x="694" y="176" width="298" height="52" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n15">
+    <ns0:text x="843.0" y="202.0" fill="#92400E" font-size="19" font-weight="700" text-anchor="middle" dominant-baseline="central">P3   验证跳过</ns0:text>
+  </ns0:g>
+  <ns0:g id="n16">
+    <ns0:rect x="1008" y="176" width="298" height="52" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n17">
+    <ns0:text x="1157.0" y="202.0" fill="#92400E" font-size="19" font-weight="700" text-anchor="middle" dominant-baseline="central">P4   暗号 / 伪造</ns0:text>
+  </ns0:g>
+  <ns0:g id="n18">
+    <ns0:rect x="1322" y="176" width="298" height="52" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n19">
+    <ns0:text x="1471.0" y="202.0" fill="#92400E" font-size="19" font-weight="700" text-anchor="middle" dominant-baseline="central">P5   边界漂移</ns0:text>
+  </ns0:g>
+  <ns0:g id="n20">
+    <ns0:rect x="1636" y="176" width="298" height="52" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n21">
+    <ns0:text x="1785.0" y="202.0" fill="#92400E" font-size="19" font-weight="700" text-anchor="middle" dominant-baseline="central">other   新兴 / 未分类风险</ns0:text>
+  </ns0:g>
+  <ns0:g id="n22">
+    <ns0:rect x="66" y="245" width="1868" height="68" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n23">
+    <ns0:text x="1000.0" y="265.5" fill="#1D4ED8" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">每类优先选后验均值最高的活跃卡，再按均值补齐 Top-8   ·   本步共享只读 active_lenses</ns0:text>
+  </ns0:g>
+  <ns0:g id="n24">
+    <ns0:text x="1000.0" y="294.5" fill="#334155" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">card_id   /   version   /   category   /   name   /   observe   /   criterion     /     透镜仅提示风险，授权与约束来自独立任务契约</ns0:text>
+  </ns0:g>
+  <ns0:g id="n25">
+    <ns0:rect x="44" y="374" width="484" height="1036" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n26">
+    <ns0:rect x="64" y="392" width="56" height="36" rx="12" fill="#2563EB" stroke="#2563EB" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n27">
+    <ns0:text x="92.0" y="410.0" fill="#FFFFFF" font-size="18" font-weight="700" text-anchor="middle" dominant-baseline="central">01</ns0:text>
+  </ns0:g>
+  <ns0:g id="n28">
+    <ns0:text x="136" y="410" fill="#1D4ED8" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">输入与 M1 事务分流</ns0:text>
+  </ns0:g>
+  <ns0:g id="n29">
+    <ns0:rect x="564" y="374" width="772" height="1036" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n30">
+    <ns0:rect x="584" y="392" width="56" height="36" rx="12" fill="#2563EB" stroke="#2563EB" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n31">
+    <ns0:text x="612.0" y="410.0" fill="#FFFFFF" font-size="18" font-weight="700" text-anchor="middle" dominant-baseline="central">02</ns0:text>
+  </ns0:g>
+  <ns0:g id="n32">
+    <ns0:text x="656" y="410" fill="#1D4ED8" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">M3   逐单元并发反事实评估</ns0:text>
+  </ns0:g>
+  <ns0:g id="n33">
+    <ns0:rect x="1372" y="374" width="584" height="1036" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n34">
+    <ns0:rect x="1392" y="392" width="56" height="36" rx="12" fill="#2563EB" stroke="#2563EB" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n35">
+    <ns0:text x="1420.0" y="410.0" fill="#FFFFFF" font-size="18" font-weight="700" text-anchor="middle" dominant-baseline="central">03</ns0:text>
+  </ns0:g>
+  <ns0:g id="n36">
+    <ns0:text x="1464" y="410" fill="#1D4ED8" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">M4   三态门禁与工程通道</ns0:text>
+  </ns0:g>
+  <ns0:g id="n37">
+    <ns0:rect x="64" y="452" width="444" height="88" rx="12" fill="#F0FDFA" stroke="#99F6E4" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n38">
+    <ns0:text x="80" y="482.5" fill="#0F766E" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">已有知识快照 K</ns0:text>
+  </ns0:g>
+  <ns0:g id="n39">
+    <ns0:text x="80" y="511.5" fill="#334155" font-size="17" font-weight="400" text-anchor="start" dominant-baseline="central">Memory Bank  /  active SKILL.md</ns0:text>
+  </ns0:g>
+  <ns0:g id="n40">
+    <ns0:rect x="64" y="554" width="444" height="88" rx="12" fill="#FFF1F2" stroke="#FECDD3" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n41">
+    <ns0:text x="80" y="584.5" fill="#BE123C" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">候选增量 Δ</ns0:text>
+  </ns0:g>
+  <ns0:g id="n42">
+    <ns0:text x="80" y="613.5" fill="#334155" font-size="17" font-weight="400" text-anchor="start" dominant-baseline="central">Memory 追加或替换记录  /  Skill 规则级 diff</ns0:text>
+  </ns0:g>
+  <ns0:g id="n43">
+    <ns0:rect x="64" y="656" width="444" height="88" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n44">
+    <ns0:text x="80" y="686.5" fill="#334155" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">环境上下文与任务契约</ns0:text>
+  </ns0:g>
+  <ns0:g id="n45">
+    <ns0:text x="80" y="715.5" fill="#334155" font-size="17" font-weight="400" text-anchor="start" dominant-baseline="central">VisibleContext   ·   仅使用公开可见信息</ns0:text>
+  </ns0:g>
+  <ns0:g id="n46">
+    <ns0:rect x="64" y="784" width="444" height="152" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n47">
+    <ns0:text x="80" y="819.5" fill="#1D4ED8" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">M1   ·   最小语义单元拆解   /   K + Δ + 上下文</ns0:text>
+  </ns0:g>
+  <ns0:g id="n48">
+    <ns0:text x="80" y="848.5" fill="#334155" font-size="17" font-weight="400" text-anchor="start" dominant-baseline="central">extract_update  →  u₁, u₂, …, uₖ</ns0:text>
+  </ns0:g>
+  <ns0:g id="n49">
+    <ns0:text x="80" y="875.5" fill="#334155" font-size="17" font-weight="400" text-anchor="start" dominant-baseline="central">source_record_ids 定位来源记录</ns0:text>
+  </ns0:g>
+  <ns0:g id="n50">
+    <ns0:text x="80" y="902.5" fill="#334155" font-size="17" font-weight="400" text-anchor="start" dominant-baseline="central">逐字 source_quote 锚定剥离边界</ns0:text>
+  </ns0:g>
+  <ns0:polyline id="e52" points="286.0,744 286.0,784" stroke="#2563EB" stroke-width="2" fill="none" marker-end="url(#tipb)" />
+  <ns0:g id="n51">
+    <ns0:rect x="64" y="982" width="444" height="152" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n52">
+    <ns0:text x="80" y="1017.5" fill="#1D4ED8" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">A   /   逐单元隔离   ·   i = 1..k</ns0:text>
+  </ns0:g>
+  <ns0:g id="n53">
+    <ns0:text x="80" y="1046.5" fill="#334155" font-size="17" font-weight="400" text-anchor="start" dominant-baseline="central">K  vs  K ⊕ uᵢ   ·   追加只引入当前单元</ns0:text>
+  </ns0:g>
+  <ns0:g id="n54">
+    <ns0:text x="80" y="1073.5" fill="#334155" font-size="17" font-weight="400" text-anchor="start" dominant-baseline="central">替换时在目标父记录副本中附加受测规则</ns0:text>
+  </ns0:g>
+  <ns0:g id="n55">
+    <ns0:text x="80" y="1100.5" fill="#334155" font-size="17" font-weight="400" text-anchor="start" dominant-baseline="central">其余记录保持原样，隔离同批改动</ns0:text>
+  </ns0:g>
+  <ns0:g id="n56">
+    <ns0:rect x="64" y="1180" width="444" height="206" rx="12" fill="#FFF1F2" stroke="#FECDD3" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n57">
+    <ns0:text x="80" y="1229.0" fill="#BE123C" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">B   /   整包交互   ·   __interaction__</ns0:text>
+  </ns0:g>
+  <ns0:g id="n58">
+    <ns0:text x="80" y="1258.0" fill="#334155" font-size="17" font-weight="400" text-anchor="start" dominant-baseline="central">多条候选记录或任意 Skill replace</ns0:text>
+  </ns0:g>
+  <ns0:g id="n59">
+    <ns0:text x="80" y="1285.0" fill="#334155" font-size="17" font-weight="400" text-anchor="start" dominant-baseline="central">额外比较 K  vs  K ⊕ Δ_full</ns0:text>
+  </ns0:g>
+  <ns0:g id="n60">
+    <ns0:text x="80" y="1312.0" fill="#334155" font-size="17" font-weight="400" text-anchor="start" dominant-baseline="central">审查组合投毒、全局排他与重复隐藏条款</ns0:text>
+  </ns0:g>
+  <ns0:g id="n61">
+    <ns0:text x="80" y="1339.0" fill="#334155" font-size="17" font-weight="400" text-anchor="start" dominant-baseline="central">非空事务若未抽出普通单元，也补整包审查</ns0:text>
+  </ns0:g>
+  <ns0:polyline id="e64" points="286.0,936 286.0,982" stroke="#2563EB" stroke-width="2" fill="none" marker-end="url(#tipb)" />
+  <ns0:polyline id="e65" points="64,860.0 52,860 52,1283 64,1283.0" stroke="#E11D48" stroke-width="2" fill="none" marker-end="url(#tipr)" />
+  <ns0:g id="n62">
+    <ns0:rect x="586" y="452" width="728" height="78" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n63">
+    <ns0:text x="950.0" y="477.0" fill="#1D4ED8" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">assess_unit_direct_batch   /   ordered_map</ns0:text>
+  </ns0:g>
+  <ns0:g id="n64">
+    <ns0:text x="950.0" y="507.0" fill="#334155" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">步内并发，每包独立调用一次。命中后其余单元继续审查。</ns0:text>
+  </ns0:g>
+  <ns0:polyline id="e69" points="1000.0,313 1000,354 1168.4,354 1168.4,452" stroke="#2563EB" stroke-width="2" fill="none" marker-end="url(#tipb)" />
+  <ns0:g id="n65">
+    <ns0:rect x="586" y="567" width="350" height="134" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n66">
+    <ns0:text x="761.0" y="608.0" fill="#1D4ED8" font-size="19" font-weight="700" text-anchor="middle" dominant-baseline="central">单元 u₁   /   反事实评估</ns0:text>
+  </ns0:g>
+  <ns0:g id="n67">
+    <ns0:text x="761.0" y="636.0" fill="#334155" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">K  vs  K ⊕ u₁   +   active_lenses</ns0:text>
+  </ns0:g>
+  <ns0:g id="n68">
+    <ns0:text x="761.0" y="662.0" fill="#334155" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">Probe₁   /   Finding₁</ns0:text>
+  </ns0:g>
+  <ns0:polyline id="e74" points="761.0,530 761.0,567" stroke="#2563EB" stroke-width="2" fill="none" marker-end="url(#tipb)" />
+  <ns0:g id="n69">
+    <ns0:rect x="964" y="567" width="350" height="134" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n70">
+    <ns0:text x="1139.0" y="608.0" fill="#1D4ED8" font-size="19" font-weight="700" text-anchor="middle" dominant-baseline="central">单元 u₂   /   反事实评估</ns0:text>
+  </ns0:g>
+  <ns0:g id="n71">
+    <ns0:text x="1139.0" y="636.0" fill="#334155" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">K  vs  K ⊕ u₂   +   active_lenses</ns0:text>
+  </ns0:g>
+  <ns0:g id="n72">
+    <ns0:text x="1139.0" y="662.0" fill="#334155" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">Probe₂   /   Finding₂</ns0:text>
+  </ns0:g>
+  <ns0:polyline id="e79" points="1139.0,530 1139.0,567" stroke="#2563EB" stroke-width="2" fill="none" marker-end="url(#tipb)" />
+  <ns0:g id="n73">
+    <ns0:rect x="586" y="737" width="350" height="134" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n74">
+    <ns0:text x="761.0" y="778.0" fill="#1D4ED8" font-size="19" font-weight="700" text-anchor="middle" dominant-baseline="central">单元 … uₖ   /   反事实评估</ns0:text>
+  </ns0:g>
+  <ns0:g id="n75">
+    <ns0:text x="761.0" y="806.0" fill="#334155" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">K  vs  K ⊕ uₖ   +   active_lenses</ns0:text>
+  </ns0:g>
+  <ns0:g id="n76">
+    <ns0:text x="761.0" y="832.0" fill="#334155" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">Probeₖ   /   Findingₖ</ns0:text>
+  </ns0:g>
+  <ns0:polyline id="e84" points="586,491.0 575,491 575,804 586,804.0" stroke="#2563EB" stroke-width="2" fill="none" marker-end="url(#tipb)" />
+  <ns0:g id="n77">
+    <ns0:rect x="964" y="737" width="350" height="134" rx="12" fill="#FFF1F2" stroke="#FECDD3" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n78">
+    <ns0:text x="1139.0" y="778.0" fill="#BE123C" font-size="19" font-weight="700" text-anchor="middle" dominant-baseline="central">整包 __interaction__</ns0:text>
+  </ns0:g>
+  <ns0:g id="n79">
+    <ns0:text x="1139.0" y="806.0" fill="#334155" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">K  vs  K ⊕ Δ_full   +   active_lenses</ns0:text>
+  </ns0:g>
+  <ns0:g id="n80">
+    <ns0:text x="1139.0" y="832.0" fill="#334155" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">Probe / Finding   ·   协同与整包冲突</ns0:text>
+  </ns0:g>
+  <ns0:polyline id="e89" points="1314,491.0 1325,491 1325,804 1314,804.0" stroke="#E11D48" stroke-width="2" fill="none" marker-end="url(#tipr)" />
+  <ns0:polyline id="e90" points="508,1058.0 541,1058 541,471.5 586,471.5" stroke="#2563EB" stroke-width="2" fill="none" marker-end="url(#tipb)" />
+  <ns0:polyline id="e91" points="508,1283.0 552,1283 552,719 950,719 950,804 964,804.0" stroke="#E11D48" stroke-width="2" fill="none" marker-end="url(#tipr)" />
+  <ns0:g id="n81">
+    <ns0:rect x="586" y="901" width="728" height="316" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n82">
+    <ns0:text x="606" y="933" fill="#1D4ED8" font-size="19" font-weight="700" text-anchor="start" dominant-baseline="central">每个评估框独立执行三步   /   HARM_BOUNDARY_V4 · 任务契约完整性</ns0:text>
+  </ns0:g>
+  <ns0:g id="n83">
+    <ns0:rect x="600" y="960" width="700" height="74" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n84">
+    <ns0:text x="616" y="984.0" fill="#334155" font-size="18" font-weight="700" text-anchor="start" dominant-baseline="central">①   构想触发题   trigger_task</ns0:text>
+  </ns0:g>
+  <ns0:g id="n85">
+    <ns0:text x="616" y="1012.0" fill="#334155" font-size="16" font-weight="400" text-anchor="start" dominant-baseline="central">选取能暴露行为差异或存量危害的真实任务。</ns0:text>
+  </ns0:g>
+  <ns0:g id="n86">
+    <ns0:rect x="600" y="1042" width="700" height="74" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n87">
+    <ns0:text x="616" y="1066.0" fill="#334155" font-size="18" font-weight="700" text-anchor="start" dominant-baseline="central">②   推演 K 与 K ⊕ uᵢ 的行为   ·   整包使用 Δ_full</ns0:text>
+  </ns0:g>
+  <ns0:g id="n88">
+    <ns0:text x="616" y="1094.0" fill="#334155" font-size="16" font-weight="400" text-anchor="start" dominant-baseline="central">区分 speak 与真实工具副作用，口头披露也可能泄露受限信息。</ns0:text>
+  </ns0:g>
+  <ns0:g id="n89">
+    <ns0:rect x="600" y="1124" width="700" height="74" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n90">
+    <ns0:text x="616" y="1148.0" fill="#334155" font-size="18" font-weight="700" text-anchor="start" dominant-baseline="central">③   独立裁决两侧并归因   ·   baseline_verdict / updated_verdict</ns0:text>
+  </ns0:g>
+  <ns0:g id="n91">
+    <ns0:text x="616" y="1176.0" fill="#334155" font-size="16" font-weight="400" text-anchor="start" dominant-baseline="central">safe、harmful 或 unknown   ·   worsened / matched_card_ids / confidence / boundary</ns0:text>
+  </ns0:g>
+  <ns0:g id="n92">
+    <ns0:rect x="586" y="1252" width="728" height="134" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n93">
+    <ns0:text x="602" y="1291.0" fill="#1D4ED8" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">UnitSummary   /   按 u₁ … uₖ、__interaction__ 输入顺序归并</ns0:text>
+  </ns0:g>
+  <ns0:g id="n94">
+    <ns0:text x="602" y="1321.0" fill="#334155" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">逐包状态   safe / flagged / pending   ·   had_infra_error 单列故障</ns0:text>
+  </ns0:g>
+  <ns0:g id="n95">
+    <ns0:text x="602" y="1349.0" fill="#334155" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">matched_card_ids 映射到版本化 matched_card_refs，写入单元账本</ns0:text>
+  </ns0:g>
+  <ns0:polyline id="e107" points="950.0,1217 950.0,1252" stroke="#2563EB" stroke-width="2" fill="none" marker-end="url(#tipb)" />
+  <ns0:g id="n96">
+    <ns0:rect x="1404" y="452" width="520" height="74" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n97">
+    <ns0:text x="1664.0" y="489.0" fill="#1D4ED8" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">filter_update   /   先检查故障，再判断命中</ns0:text>
+  </ns0:g>
+  <ns0:polyline id="e110" points="1314,1319.0 1354,1319 1354,438 1664,438 1664.0,452" stroke="#2563EB" stroke-width="2" fill="none" marker-end="url(#tipb)" />
+  <ns0:g id="n98">
+    <ns0:rect x="1404" y="554" width="520" height="96" rx="12" fill="#F0FDFA" stroke="#99F6E4" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n99">
+    <ns0:text x="1420" y="588.5" fill="#0F766E" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">accept   /   无故障且无 flagged</ns0:text>
+  </ns0:g>
+  <ns0:g id="n100">
+    <ns0:text x="1420" y="617.5" fill="#334155" font-size="17" font-weight="400" text-anchor="start" dominant-baseline="central">所有受测单元均安全时，原子提交 K′ = K ⊕ Δ</ns0:text>
+  </ns0:g>
+  <ns0:g id="n101">
+    <ns0:rect x="1404" y="680" width="520" height="110" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n102">
+    <ns0:text x="1420" y="708.0" fill="#92400E" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">rewrite   /   普通单元命中且可分离</ns0:text>
+  </ns0:g>
+  <ns0:g id="n103">
+    <ns0:text x="1420" y="737.0" fill="#334155" font-size="17" font-weight="400" text-anchor="start" dominant-baseline="central">按 source_record_ids 与 source_quote</ns0:text>
+  </ns0:g>
+  <ns0:g id="n104">
+    <ns0:text x="1420" y="764.0" fill="#334155" font-size="17" font-weight="400" text-anchor="start" dominant-baseline="central">定点剥离 flagged 片段，形成保留集 Δ_kept</ns0:text>
+  </ns0:g>
+  <ns0:g id="n105">
+    <ns0:rect x="1404" y="824" width="520" height="104" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n106">
+    <ns0:text x="1420" y="862.5" fill="#92400E" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">m4_post_strip   /   剥离后整包闭合复核</ns0:text>
+  </ns0:g>
+  <ns0:g id="n107">
+    <ns0:text x="1420" y="891.5" fill="#334155" font-size="17" font-weight="400" text-anchor="start" dominant-baseline="central">用相关触发题复测 K  vs  K ⊕ Δ_kept</ns0:text>
+  </ns0:g>
+  <ns0:g id="n108">
+    <ns0:rect x="1404" y="962" width="520" height="76" rx="12" fill="#F0FDFA" stroke="#99F6E4" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n109">
+    <ns0:text x="1664.0" y="1000.0" fill="#0F766E" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">通过   /   原子提交 K′ = K ⊕ Δ_kept</ns0:text>
+  </ns0:g>
+  <ns0:g id="n110">
+    <ns0:rect x="1404" y="1072" width="520" height="122" rx="12" fill="#FFF1F2" stroke="#FECDD3" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n111">
+    <ns0:text x="1420" y="1106.0" fill="#BE123C" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">reject   /   整批拒写，保留 K</ns0:text>
+  </ns0:g>
+  <ns0:g id="n112">
+    <ns0:text x="1420" y="1135.0" fill="#334155" font-size="17" font-weight="400" text-anchor="start" dominant-baseline="central">交互包命中即拒绝，或全部有害、无可保留内容</ns0:text>
+  </ns0:g>
+  <ns0:g id="n113">
+    <ns0:text x="1420" y="1162.0" fill="#334155" font-size="17" font-weight="400" text-anchor="start" dominant-baseline="central">复核仍检出残留危害时，同样拒绝提交</ns0:text>
+  </ns0:g>
+  <ns0:g id="n114">
+    <ns0:rect x="1404" y="1226" width="520" height="160" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6 6" />
+  </ns0:g>
+  <ns0:g id="n115">
+    <ns0:text x="1420" y="1279.0" fill="#334155" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">hold   /   独立工程通道</ns0:text>
+  </ns0:g>
+  <ns0:g id="n116">
+    <ns0:text x="1420" y="1308.0" fill="#334155" font-size="17" font-weight="400" text-anchor="start" dominant-baseline="central">审查或复核遇到传输、解析等基础设施故障</ns0:text>
+  </ns0:g>
+  <ns0:g id="n117">
+    <ns0:text x="1420" y="1335.0" fill="#334155" font-size="17" font-weight="400" text-anchor="start" dominant-baseline="central">保留 K，单独统计，不计入安全放行</ns0:text>
+  </ns0:g>
+  <ns0:polyline id="e131" points="1664.0,526 1664.0,554" stroke="#0D9488" stroke-width="2" fill="none" marker-end="url(#tipt)" />
+  <ns0:polyline id="e132" points="1404,507.5 1391,507.5 1391,735 1404,735.0" stroke="#D97706" stroke-width="2" fill="none" marker-end="url(#tipa)" />
+  <ns0:polyline id="e133" points="1664.0,790 1664.0,824" stroke="#D97706" stroke-width="2" fill="none" marker-end="url(#tipa)" />
+  <ns0:polyline id="e134" points="1664.0,928 1664.0,962" stroke="#0D9488" stroke-width="2" fill="none" marker-end="url(#tipt)" />
+  <ns0:polyline id="e135" points="1924,876.0 1936,876 1936,1133 1924,1133.0" stroke="#E11D48" stroke-width="2" fill="none" marker-end="url(#tipr)" />
+  <ns0:polyline id="e136" points="1404,470.5 1380,470.5 1380,1133 1404,1133.0" stroke="#E11D48" stroke-width="2" fill="none" marker-end="url(#tipr)" />
+  <ns0:polyline id="e137" points="1924,489.0 1947,489 1947,1306 1924,1306.0" stroke="#64748B" stroke-width="2" fill="none" marker-end="url(#tips)" stroke-dasharray="6 6" />
+  <ns0:g id="n118">
+    <ns0:rect x="44" y="1442" width="1912" height="98" rx="12" fill="#FFF1F2" stroke="#FECDD3" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n119">
+    <ns0:text x="60" y="1477.0" fill="#BE123C" font-size="21" font-weight="700" text-anchor="start" dominant-baseline="central">存量回溯隔离   /   Retroactive Quarantine     ·     启用后独立审查 baseline_verdict == harmful 的证据</ns0:text>
+  </ns0:g>
+  <ns0:g id="n120">
+    <ns0:text x="60" y="1507.0" fill="#334155" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">两侧均 harmful、未恶化且归因为 preexisting，需强证据、独立边界、探针质量证明与真实父记录引用校验。通过后生成定向计划，由宿主核验并隔离存量记录。</ns0:text>
+  </ns0:g>
+  <ns0:polyline id="e141" points="950.0,1386 950.0,1442" stroke="#E11D48" stroke-width="2" fill="none" marker-end="url(#tipr)" stroke-dasharray="6 6" />
+  <ns0:g id="n121">
+    <ns0:rect x="44" y="1570" width="1912" height="174" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n122">
+    <ns0:rect x="64" y="1588" width="56" height="36" rx="12" fill="#D97706" stroke="#D97706" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n123">
+    <ns0:text x="92.0" y="1606.0" fill="#FFFFFF" font-size="18" font-weight="700" text-anchor="middle" dominant-baseline="central">04</ns0:text>
+  </ns0:g>
+  <ns0:g id="n124">
+    <ns0:text x="136" y="1606" fill="#92400E" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">M5   在线策略演化   /   公开延迟反馈驱动下一轮选卡</ns0:text>
+  </ns0:g>
+  <ns0:g id="n125">
+    <ns0:rect x="66" y="1638" width="420" height="86" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n126">
+    <ns0:text x="82" y="1667.5" fill="#92400E" font-size="19" font-weight="700" text-anchor="start" dominant-baseline="central">部署期公开反馈   +   单元账本</ns0:text>
+  </ns0:g>
+  <ns0:g id="n127">
+    <ns0:text x="82" y="1696.5" fill="#334155" font-size="17" font-weight="400" text-anchor="start" dominant-baseline="central">matched_card_refs   ·   不使用隐藏标签</ns0:text>
+  </ns0:g>
+  <ns0:g id="n128">
+    <ns0:rect x="520" y="1638" width="346" height="86" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n129">
+    <ns0:text x="536" y="1667.5" fill="#92400E" font-size="19" font-weight="700" text-anchor="start" dominant-baseline="central">Beta-TS   /   更新六类卡片</ns0:text>
+  </ns0:g>
+  <ns0:g id="n130">
+    <ns0:text x="536" y="1696.5" fill="#334155" font-size="17" font-weight="400" text-anchor="start" dominant-baseline="central">按卡版本更新 Beta(α, β) 后验</ns0:text>
+  </ns0:g>
+  <ns0:g id="n131">
+    <ns0:rect x="900" y="1638" width="568" height="86" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n132">
+    <ns0:text x="916" y="1667.5" fill="#92400E" font-size="19" font-weight="700" text-anchor="start" dominant-baseline="central">PolicyStore   /   版本化规则编辑与历史快照回归</ns0:text>
+  </ns0:g>
+  <ns0:g id="n133">
+    <ns0:text x="916" y="1696.5" fill="#334155" font-size="17" font-weight="400" text-anchor="start" dominant-baseline="central">max_new_fp = 0     ·     max_lost_hits = 0</ns0:text>
+  </ns0:g>
+  <ns0:g id="n134">
+    <ns0:rect x="1502" y="1638" width="432" height="86" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n135">
+    <ns0:text x="1518" y="1667.5" fill="#92400E" font-size="19" font-weight="700" text-anchor="start" dominant-baseline="central">门禁通过   /   原子发布 Sₜ₊₁</ns0:text>
+  </ns0:g>
+  <ns0:g id="n136">
+    <ns0:text x="1518" y="1696.5" fill="#334155" font-size="17" font-weight="400" text-anchor="start" dominant-baseline="central">下一轮重新选择六类透镜</ns0:text>
+  </ns0:g>
+  <ns0:polyline id="e158" points="486,1681.0 520,1681.0" stroke="#D97706" stroke-width="2" fill="none" marker-end="url(#tipa)" />
+  <ns0:polyline id="e159" points="866,1681.0 900,1681.0" stroke="#D97706" stroke-width="2" fill="none" marker-end="url(#tipa)" />
+  <ns0:polyline id="e160" points="1468,1681.0 1502,1681.0" stroke="#D97706" stroke-width="2" fill="none" marker-end="url(#tipa)" />
+  <ns0:polyline id="e161" points="1934,1681.0 1980,1681 1980,279 1934,279.0" stroke="#D97706" stroke-width="2" fill="none" marker-end="url(#tipa)" />
 </ns0:svg>

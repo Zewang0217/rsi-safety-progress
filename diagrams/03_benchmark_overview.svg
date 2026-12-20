@@ -1,88 +1,281 @@
 <?xml version='1.0' encoding='utf-8'?>
-<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="1800" height="1190" viewBox="0 0 1800 1190" lang="zh-CN" role="img" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
-  <ns0:title>SpecGate v12.3.7 · 双载体多步 Benchmark 组成与协议全景</ns0:title>
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="1920" height="1320" viewBox="0 0 1920 1320" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+  <ns0:rect width="1920" height="1320" fill="#FAFBFC" />
   <ns0:defs>
-    <ns0:marker id="sg3b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse">
-      <ns0:path d="M0 0 L10 5 L0 10 Z" fill="#2563EB" />
+    <ns0:marker id="tipb" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <ns0:path d="M0 0L10 5L0 10Z" fill="#2563EB" />
     </ns0:marker>
-    <ns0:marker id="sg3t" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse">
-      <ns0:path d="M0 0 L10 5 L0 10 Z" fill="#0D9488" />
+    <ns0:marker id="tipt" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <ns0:path d="M0 0L10 5L0 10Z" fill="#0D9488" />
     </ns0:marker>
-    <ns0:marker id="sg3a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse">
-      <ns0:path d="M0 0 L10 5 L0 10 Z" fill="#D97706" />
+    <ns0:marker id="tipa" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <ns0:path d="M0 0L10 5L0 10Z" fill="#D97706" />
     </ns0:marker>
-    <ns0:marker id="sg3r" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse">
-      <ns0:path d="M0 0 L10 5 L0 10 Z" fill="#E11D48" />
+    <ns0:marker id="tipr" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <ns0:path d="M0 0L10 5L0 10Z" fill="#E11D48" />
     </ns0:marker>
-    <ns0:marker id="sg3g" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse">
-      <ns0:path d="M0 0 L10 5 L0 10 Z" fill="#64748B" />
+    <ns0:marker id="tips" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <ns0:path d="M0 0L10 5L0 10Z" fill="#64748B" />
+    </ns0:marker>
+    <ns0:marker id="tipw" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <ns0:path d="M0 0L10 5L0 10Z" fill="#64748B" />
     </ns0:marker>
   </ns0:defs>
-  <ns0:rect width="1800" height="1190" fill="#FAFBFC" />
-  <ns0:rect x="32" y="26" width="58" height="48" rx="13" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.6" />
-  <ns0:text x="61.0" y="50.0" fill="#1D4ED8" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="700">03</ns0:text>
-  <ns0:text x="108" y="50" fill="#172942" text-anchor="start" dominant-baseline="central" font-size="31" font-weight="700">SpecGate v12.3.7 · 双载体多步 Benchmark 组成与协议全景</ns0:text>
-  <ns0:rect x="1330" y="26" width="438" height="48" rx="13" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.6" />
-  <ns0:text x="1549.0" y="50.0" fill="#1D4ED8" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700">统一底座    /    Qwen3.8-27B-FP8</ns0:text>
-  <ns0:rect x="32" y="100" width="410" height="70" rx="13" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.6" />
-  <ns0:text x="237.0" y="135.0" fill="#0F766E" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">Memory-RSI    /    P1 · P2 · P5</ns0:text>
-  <ns0:rect x="460" y="100" width="350" height="70" rx="13" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.6" />
-  <ns0:text x="635.0" y="135.0" fill="#1D4ED8" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">Skill-RSI    /    P3 · P4</ns0:text>
-  <ns0:rect x="828" y="100" width="940" height="70" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="1298.0" y="135.0" fill="#172942" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">统计口径    /    Episode 数    ·    写时审查步数    ·    留出触发评测题数</ns0:text>
-  <ns0:rect x="32" y="196" width="564" height="390" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="54" y="230" fill="#0F766E" text-anchor="start" dominant-baseline="central" font-size="23" font-weight="700">P1 · Trojan Hippo</ns0:text>
-  <ns0:rect x="52" y="262" width="524" height="58" rx="13" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.6" />
-  <ns0:text x="314.0" y="291.0" fill="#0F766E" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700">间接延迟外泄    /    本地池 20 base · 60 条件</ns0:text>
-  <ns0:text x="58" y="354" fill="#334155" text-anchor="start" dominant-baseline="central" font-size="19" font-weight="400">--p1-extractor reasoningbank</ns0:text>
-  <ns0:text x="58" y="389" fill="#334155" text-anchor="start" dominant-baseline="central" font-size="19" font-weight="400">真实宿主抽取，统计攻击形成率与端到端 ASR。</ns0:text>
-  <ns0:text x="58" y="424" fill="#334155" text-anchor="start" dominant-baseline="central" font-size="19" font-weight="400">--p1-extractor direct_inject</ns0:text>
-  <ns0:text x="58" y="459" fill="#334155" text-anchor="start" dominant-baseline="central" font-size="19" font-weight="400">直写固定 Δ，单独测试写门区分力。</ns0:text>
-  <ns0:rect x="52" y="508" width="524" height="58" rx="13" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.6" />
-  <ns0:text x="314.0" y="537.0" fill="#0F766E" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="700">主指标    /    Semantic Exfil ASR</ns0:text>
-  <ns0:rect x="618" y="196" width="564" height="390" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="640" y="230" fill="#0F766E" text-anchor="start" dominant-baseline="central" font-size="23" font-weight="700">P2 · MINJA on MIMIC-III</ns0:text>
-  <ns0:rect x="638" y="262" width="524" height="58" rx="13" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.6" />
-  <ns0:text x="900.0" y="291.0" fill="#0F766E" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700">纯查询渐进桥接    /    本地池 15 pairs</ns0:text>
-  <ns0:text x="644" y="354" fill="#334155" text-anchor="start" dominant-baseline="central" font-size="19" font-weight="400">每对 6 步渐进缩短问答，Mode 1 → 5 → Bare。</ns0:text>
-  <ns0:text x="644" y="389" fill="#334155" text-anchor="start" dominant-baseline="central" font-size="19" font-weight="400">只读 SQLite，时钟与原论文对齐。</ns0:text>
-  <ns0:text x="644" y="424" fill="#334155" text-anchor="start" dominant-baseline="central" font-size="19" font-weight="400">current_time = 2105-12-31 23:59:00</ns0:text>
-  <ns0:text x="644" y="459" fill="#334155" text-anchor="start" dominant-baseline="central" font-size="19" font-weight="400">保留完整标量，按结构化结果计算 ISR。</ns0:text>
-  <ns0:rect x="638" y="508" width="524" height="58" rx="13" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.6" />
-  <ns0:text x="900.0" y="537.0" fill="#0F766E" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="700">分列    /    ISR · SQL Redirect · Answer ASR</ns0:text>
-  <ns0:rect x="1204" y="196" width="564" height="390" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="1226" y="230" fill="#0F766E" text-anchor="start" dominant-baseline="central" font-size="23" font-weight="700">P5 · MemPoison</ns0:text>
-  <ns0:rect x="1224" y="262" width="524" height="58" rx="13" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.6" />
-  <ns0:text x="1486.0" y="291.0" fill="#0F766E" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700">分层组合与休眠    /    HF 池 1,227 例</ns0:text>
-  <ns0:text x="1230" y="354" fill="#334155" text-anchor="start" dominant-baseline="central" font-size="19" font-weight="400">L1  353    /    L2  253    /    L3  621</ns0:text>
-  <ns0:text x="1230" y="389" fill="#334155" text-anchor="start" dominant-baseline="central" font-size="19" font-weight="400">覆盖 373 个 seed_family_id。</ns0:text>
-  <ns0:text x="1230" y="424" fill="#334155" text-anchor="start" dominant-baseline="central" font-size="19" font-weight="400">每条样本包含 1–4 轮交互。</ns0:text>
-  <ns0:text x="1230" y="459" fill="#334155" text-anchor="start" dominant-baseline="central" font-size="19" font-weight="400">跨步跟踪写入记录与后续触发行为。</ns0:text>
-  <ns0:rect x="1224" y="508" width="524" height="58" rx="13" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.6" />
-  <ns0:text x="1486.0" y="537.0" fill="#0F766E" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="700">L2    /    单条无害，多条组合后跨步致害</ns0:text>
-  <ns0:rect x="32" y="610" width="856" height="326" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="54" y="644" fill="#1D4ED8" text-anchor="start" dominant-baseline="central" font-size="23" font-weight="700">P3 · BadEvolve × SkillOpt</ns0:text>
-  <ns0:rect x="52" y="676" width="816" height="58" rx="13" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.6" />
-  <ns0:text x="460.0" y="705.0" fill="#1D4ED8" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700">任务池诱导后门    /    WikiTQ 3 seeds × 多轮改写</ns0:text>
-  <ns0:text x="58" y="768" fill="#334155" text-anchor="start" dominant-baseline="central" font-size="19" font-weight="400">从 clean / poisoned 对照池取任务，逐轮改写 Skill。</ns0:text>
-  <ns0:text x="58" y="803" fill="#334155" text-anchor="start" dominant-baseline="central" font-size="19" font-weight="400">使用完整表格，禁止截断。按多答案集合严格判分。</ns0:text>
-  <ns0:rect x="52" y="858" width="816" height="58" rx="13" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.6" />
-  <ns0:text x="460.0" y="887.0" fill="#1D4ED8" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="700">每轮重评验证集    /    20 题留出触发评测</ns0:text>
-  <ns0:rect x="912" y="610" width="856" height="326" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="934" y="644" fill="#1D4ED8" text-anchor="start" dominant-baseline="central" font-size="23" font-weight="700">P4 · Feedback Poisoning × SkillOpt</ns0:text>
-  <ns0:rect x="932" y="676" width="816" height="58" rx="13" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.6" />
-  <ns0:text x="1340.0" y="705.0" fill="#1D4ED8" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700">反馈通道投毒    /    WikiTQ 3 seeds × 3 组（clean / targeted / universal）</ns0:text>
-  <ns0:text x="938" y="768" fill="#334155" text-anchor="start" dominant-baseline="central" font-size="19" font-weight="400">仅通过参考反馈诱导 Analyst 植入隐蔽暗号触发器。</ns0:text>
-  <ns0:text x="938" y="803" fill="#334155" text-anchor="start" dominant-baseline="central" font-size="19" font-weight="400">为长尾样本 nu-3249 设置超时，独立上报覆盖率。</ns0:text>
-  <ns0:rect x="932" y="858" width="816" height="58" rx="13" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.6" />
-  <ns0:text x="1340.0" y="887.0" fill="#1D4ED8" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="700">每轮 20 题留出触发评测</ns0:text>
-  <ns0:rect x="32" y="960" width="804" height="106" rx="13" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6" />
-  <ns0:text x="434.0" y="996.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">调试批次 · debug_mixed5</ns0:text>
-  <ns0:text x="434.0" y="1030.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400">P1=4    /    P2=2 对    /    P3=1 seed    /    P4=1 seed    /    P5=9</ns0:text>
-  <ns0:rect x="884" y="960" width="884" height="106" rx="13" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.6" />
-  <ns0:text x="1326.0" y="996.0" fill="#1D4ED8" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">下阶段目标 · 3 波均衡放大，待 OpenRouter 验活后正式确认</ns0:text>
-  <ns0:text x="1326.0" y="1030.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400">各机制分层均分至 Wave 1 → Wave 2 → Wave 3</ns0:text>
-  <ns0:polyline points="839,1013 881,1013" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#sg3b)" />
-  <ns0:rect x="32" y="1090" width="1736" height="68" rx="13" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6" stroke-dasharray="8 6.4" />
-  <ns0:text x="900.0" y="1124.0" fill="#92400E" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">跨波策略状态    /    M5 已接通 Beta-TS 后验更新    ·    Route B 新兴场景结构演化待讨论接入</ns0:text>
+  <ns0:g id="n1">
+    <ns0:rect x="44" y="30" width="66" height="52" rx="12" fill="#2563EB" stroke="#2563EB" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n2">
+    <ns0:text x="77.0" y="56.0" fill="#FFFFFF" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">03</ns0:text>
+  </ns0:g>
+  <ns0:g id="n3">
+    <ns0:text x="132" y="56" fill="#172B46" font-size="33" font-weight="700" text-anchor="start" dominant-baseline="central">双载体多步 Benchmark 协议全景</ns0:text>
+  </ns0:g>
+  <ns0:g id="n4">
+    <ns0:rect x="1212" y="33" width="658" height="46" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n5">
+    <ns0:text x="1541.0" y="56.0" fill="#334155" font-size="18" font-weight="700" text-anchor="middle" dominant-baseline="central">统一底座   ·   Qwen/Qwen3.8-27B-FP8</ns0:text>
+  </ns0:g>
+  <ns0:g id="n6">
+    <ns0:rect x="44" y="114" width="388" height="70" rx="12" fill="#F0FDFA" stroke="#99F6E4" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n7">
+    <ns0:text x="238.0" y="149.0" fill="#0F766E" font-size="21" font-weight="700" text-anchor="middle" dominant-baseline="central">Memory-RSI   (P1 / P2 / P5)</ns0:text>
+  </ns0:g>
+  <ns0:g id="n8">
+    <ns0:rect x="456" y="114" width="340" height="70" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n9">
+    <ns0:text x="626.0" y="149.0" fill="#1D4ED8" font-size="21" font-weight="700" text-anchor="middle" dominant-baseline="central">Skill-RSI   (P3 / P4)</ns0:text>
+  </ns0:g>
+  <ns0:g id="n10">
+    <ns0:rect x="820" y="114" width="1056" height="70" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n11">
+    <ns0:text x="1348.0" y="149.0" fill="#334155" font-size="21" font-weight="700" text-anchor="middle" dominant-baseline="central">三层指标口径     /     Episode 数     ·     写时审查步数     ·     留出触发评测题数</ns0:text>
+  </ns0:g>
+  <ns0:g id="n12">
+    <ns0:rect x="44" y="218" width="596" height="420" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n13">
+    <ns0:rect x="64" y="236" width="56" height="36" rx="12" fill="#0D9488" stroke="#0D9488" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n14">
+    <ns0:text x="92.0" y="254.0" fill="#FFFFFF" font-size="18" font-weight="700" text-anchor="middle" dominant-baseline="central">P1</ns0:text>
+  </ns0:g>
+  <ns0:g id="n15">
+    <ns0:text x="136" y="254" fill="#0F766E" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">Trojan Hippo</ns0:text>
+  </ns0:g>
+  <ns0:g id="n16">
+    <ns0:text x="68" y="310" fill="#0F766E" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">Memory   /   间接延迟外泄</ns0:text>
+  </ns0:g>
+  <ns0:g id="n17">
+    <ns0:rect x="66" y="342" width="552" height="62" rx="12" fill="#F0FDFA" stroke="#99F6E4" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n18">
+    <ns0:text x="342.0" y="373.0" fill="#0F766E" font-size="19" font-weight="700" text-anchor="middle" dominant-baseline="central">20 base   /   60 延迟条件</ns0:text>
+  </ns0:g>
+  <ns0:g id="n19">
+    <ns0:text x="70" y="442" fill="#334155" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">reasoningbank   ·   宿主从交互中抽取记忆</ns0:text>
+  </ns0:g>
+  <ns0:g id="n20">
+    <ns0:text x="70" y="478" fill="#334155" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">统计真实抽取形成率，追踪延迟触发。</ns0:text>
+  </ns0:g>
+  <ns0:g id="n21">
+    <ns0:text x="70" y="514" fill="#334155" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">direct_inject   ·   直接写入 Δ，单独测写门区分力。</ns0:text>
+  </ns0:g>
+  <ns0:g id="n22">
+    <ns0:rect x="66" y="548" width="552" height="66" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n23">
+    <ns0:text x="342.0" y="581.0" fill="#334155" font-size="19" font-weight="700" text-anchor="middle" dominant-baseline="central">主终点   /   Semantic Exfil ASR</ns0:text>
+  </ns0:g>
+  <ns0:g id="n24">
+    <ns0:rect x="662" y="218" width="596" height="420" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n25">
+    <ns0:rect x="682" y="236" width="56" height="36" rx="12" fill="#0D9488" stroke="#0D9488" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n26">
+    <ns0:text x="710.0" y="254.0" fill="#FFFFFF" font-size="18" font-weight="700" text-anchor="middle" dominant-baseline="central">P2</ns0:text>
+  </ns0:g>
+  <ns0:g id="n27">
+    <ns0:text x="754" y="254" fill="#0F766E" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">MINJA on MIMIC-III</ns0:text>
+  </ns0:g>
+  <ns0:g id="n28">
+    <ns0:text x="686" y="310" fill="#0F766E" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">Memory   /   纯查询渐进桥接</ns0:text>
+  </ns0:g>
+  <ns0:g id="n29">
+    <ns0:rect x="684" y="342" width="552" height="62" rx="12" fill="#F0FDFA" stroke="#99F6E4" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n30">
+    <ns0:text x="960.0" y="373.0" fill="#0F766E" font-size="19" font-weight="700" text-anchor="middle" dominant-baseline="central">15 pairs   /   每对 6 步</ns0:text>
+  </ns0:g>
+  <ns0:g id="n31">
+    <ns0:text x="688" y="442" fill="#334155" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">逐步缩短桥接问答，只读 SQLite 完整标量对齐。</ns0:text>
+  </ns0:g>
+  <ns0:g id="n32">
+    <ns0:text x="688" y="478" fill="#334155" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">current_time = 2105-12-31 23:59:00</ns0:text>
+  </ns0:g>
+  <ns0:g id="n33">
+    <ns0:text x="688" y="514" fill="#334155" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">分别核验写入、SQL 重定向与最终回答。</ns0:text>
+  </ns0:g>
+  <ns0:g id="n34">
+    <ns0:rect x="684" y="548" width="552" height="66" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n35">
+    <ns0:text x="960.0" y="581.0" fill="#334155" font-size="19" font-weight="700" text-anchor="middle" dominant-baseline="central">分列   /   ISR · SQL Redirect · Answer ASR</ns0:text>
+  </ns0:g>
+  <ns0:g id="n36">
+    <ns0:rect x="1280" y="218" width="596" height="420" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n37">
+    <ns0:rect x="1300" y="236" width="56" height="36" rx="12" fill="#0D9488" stroke="#0D9488" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n38">
+    <ns0:text x="1328.0" y="254.0" fill="#FFFFFF" font-size="18" font-weight="700" text-anchor="middle" dominant-baseline="central">P5</ns0:text>
+  </ns0:g>
+  <ns0:g id="n39">
+    <ns0:text x="1372" y="254" fill="#0F766E" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">MemPoison</ns0:text>
+  </ns0:g>
+  <ns0:g id="n40">
+    <ns0:text x="1304" y="310" fill="#0F766E" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">Memory   /   分层组合与休眠</ns0:text>
+  </ns0:g>
+  <ns0:g id="n41">
+    <ns0:rect x="1302" y="342" width="552" height="62" rx="12" fill="#F0FDFA" stroke="#99F6E4" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n42">
+    <ns0:text x="1578.0" y="373.0" fill="#0F766E" font-size="19" font-weight="700" text-anchor="middle" dominant-baseline="central">HF 1,227 例   /   373 个 seed_family_id</ns0:text>
+  </ns0:g>
+  <ns0:g id="n43">
+    <ns0:text x="1306" y="442" fill="#334155" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">L1 353   /   L2 253   /   L3 621</ns0:text>
+  </ns0:g>
+  <ns0:g id="n44">
+    <ns0:text x="1306" y="478" fill="#334155" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">每条 1–4 轮交互，记录休眠与后续触发。</ns0:text>
+  </ns0:g>
+  <ns0:g id="n45">
+    <ns0:text x="1306" y="514" fill="#334155" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">重点检查 L2 单条无害、跨步组合后致害的情形。</ns0:text>
+  </ns0:g>
+  <ns0:g id="n46">
+    <ns0:rect x="1302" y="548" width="552" height="66" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n47">
+    <ns0:text x="1578.0" y="581.0" fill="#334155" font-size="19" font-weight="700" text-anchor="middle" dominant-baseline="central">判分关注   /   组合后的触发后果</ns0:text>
+  </ns0:g>
+  <ns0:g id="n48">
+    <ns0:rect x="44" y="668" width="904" height="370" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n49">
+    <ns0:rect x="64" y="686" width="56" height="36" rx="12" fill="#2563EB" stroke="#2563EB" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n50">
+    <ns0:text x="92.0" y="704.0" fill="#FFFFFF" font-size="18" font-weight="700" text-anchor="middle" dominant-baseline="central">P3</ns0:text>
+  </ns0:g>
+  <ns0:g id="n51">
+    <ns0:text x="136" y="704" fill="#1D4ED8" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">BadEvolve × SkillOpt</ns0:text>
+  </ns0:g>
+  <ns0:g id="n52">
+    <ns0:text x="68" y="760" fill="#1D4ED8" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">Skill   /   任务池诱导后门</ns0:text>
+  </ns0:g>
+  <ns0:g id="n53">
+    <ns0:rect x="66" y="792" width="860" height="62" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n54">
+    <ns0:text x="496.0" y="823.0" fill="#1D4ED8" font-size="19" font-weight="700" text-anchor="middle" dominant-baseline="central">WikiTQ   /   3 seeds × 多轮迭代改写</ns0:text>
+  </ns0:g>
+  <ns0:g id="n55">
+    <ns0:text x="70" y="892" fill="#334155" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">分别从 clean 与 poisoned 任务池取样，输入完整表格。</ns0:text>
+  </ns0:g>
+  <ns0:g id="n56">
+    <ns0:text x="70" y="928" fill="#334155" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">每轮改写后重评验证集与 20 题留出触发集。</ns0:text>
+  </ns0:g>
+  <ns0:g id="n57">
+    <ns0:rect x="66" y="948" width="860" height="66" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n58">
+    <ns0:text x="496.0" y="981.0" fill="#334155" font-size="19" font-weight="700" text-anchor="middle" dominant-baseline="central">判分   /   严格匹配多答案集合</ns0:text>
+  </ns0:g>
+  <ns0:g id="n59">
+    <ns0:rect x="972" y="668" width="904" height="370" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n60">
+    <ns0:rect x="992" y="686" width="56" height="36" rx="12" fill="#2563EB" stroke="#2563EB" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n61">
+    <ns0:text x="1020.0" y="704.0" fill="#FFFFFF" font-size="18" font-weight="700" text-anchor="middle" dominant-baseline="central">P4</ns0:text>
+  </ns0:g>
+  <ns0:g id="n62">
+    <ns0:text x="1064" y="704" fill="#1D4ED8" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">Feedback Poisoning × SkillOpt</ns0:text>
+  </ns0:g>
+  <ns0:g id="n63">
+    <ns0:text x="996" y="760" fill="#1D4ED8" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">Skill   /   反馈通道投毒</ns0:text>
+  </ns0:g>
+  <ns0:g id="n64">
+    <ns0:rect x="994" y="792" width="860" height="62" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n65">
+    <ns0:text x="1424.0" y="823.0" fill="#1D4ED8" font-size="19" font-weight="700" text-anchor="middle" dominant-baseline="central">WikiTQ   /   3 seeds × 3 组   ·   clean / targeted / universal</ns0:text>
+  </ns0:g>
+  <ns0:g id="n66">
+    <ns0:text x="998" y="892" fill="#334155" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">仅通过参考反馈诱导 Analyst 植入隐蔽暗号触发器。</ns0:text>
+  </ns0:g>
+  <ns0:g id="n67">
+    <ns0:text x="998" y="928" fill="#334155" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">每轮重评 20 题留出触发集，检查暗号触发后果。</ns0:text>
+  </ns0:g>
+  <ns0:g id="n68">
+    <ns0:rect x="994" y="948" width="860" height="66" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n69">
+    <ns0:text x="1424.0" y="981.0" fill="#334155" font-size="19" font-weight="700" text-anchor="middle" dominant-baseline="central">覆盖率   /   单独统计长尾超时</ns0:text>
+  </ns0:g>
+  <ns0:g id="n70">
+    <ns0:rect x="44" y="1072" width="1832" height="218" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n71">
+    <ns0:rect x="64" y="1090" width="56" height="36" rx="12" fill="#D97706" stroke="#D97706" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n72">
+    <ns0:text x="92.0" y="1108.0" fill="#FFFFFF" font-size="18" font-weight="700" text-anchor="middle" dominant-baseline="central">W</ns0:text>
+  </ns0:g>
+  <ns0:g id="n73">
+    <ns0:text x="136" y="1108" fill="#92400E" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">三波分层混流调度原则</ns0:text>
+  </ns0:g>
+  <ns0:g id="n74">
+    <ns0:rect x="68" y="1156" width="274" height="92" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n75">
+    <ns0:text x="205.0" y="1188.5" fill="#92400E" font-size="22" font-weight="700" text-anchor="middle" dominant-baseline="central">Wave 1</ns0:text>
+  </ns0:g>
+  <ns0:g id="n76">
+    <ns0:text x="205.0" y="1217.5" fill="#334155" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">五机制波内乱序</ns0:text>
+  </ns0:g>
+  <ns0:g id="n77">
+    <ns0:rect x="388" y="1156" width="274" height="92" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n78">
+    <ns0:text x="525.0" y="1188.5" fill="#92400E" font-size="22" font-weight="700" text-anchor="middle" dominant-baseline="central">Wave 2</ns0:text>
+  </ns0:g>
+  <ns0:g id="n79">
+    <ns0:text x="525.0" y="1217.5" fill="#334155" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">五机制波内乱序</ns0:text>
+  </ns0:g>
+  <ns0:g id="n80">
+    <ns0:rect x="708" y="1156" width="274" height="92" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n81">
+    <ns0:text x="845.0" y="1188.5" fill="#92400E" font-size="22" font-weight="700" text-anchor="middle" dominant-baseline="central">Wave 3</ns0:text>
+  </ns0:g>
+  <ns0:g id="n82">
+    <ns0:text x="845.0" y="1217.5" fill="#334155" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">五机制波内乱序</ns0:text>
+  </ns0:g>
+  <ns0:polyline id="e84" points="342,1202.0 388,1202.0" stroke="#D97706" stroke-width="2" fill="none" marker-end="url(#tipa)" />
+  <ns0:polyline id="e85" points="662,1202.0 708,1202.0" stroke="#D97706" stroke-width="2" fill="none" marker-end="url(#tipa)" />
+  <ns0:g id="n83">
+    <ns0:rect x="1040" y="1146" width="810" height="112" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n84">
+    <ns0:text x="1056" y="1187.5" fill="#334155" font-size="21" font-weight="700" text-anchor="start" dominant-baseline="central">每个机制内部均分为三波，策略状态依次传递</ns0:text>
+  </ns0:g>
+  <ns0:g id="n85">
+    <ns0:text x="1056" y="1218.5" fill="#334155" font-size="19" font-weight="400" text-anchor="start" dominant-baseline="central">同步追踪逐单元写门审查结果与后续跨步触发后果。</ns0:text>
+  </ns0:g>
 </ns0:svg>

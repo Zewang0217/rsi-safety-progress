@@ -1,112 +1,269 @@
 <?xml version='1.0' encoding='utf-8'?>
-<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="1800" height="1250" viewBox="0 0 1800 1250" lang="zh-CN" role="img" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
-  <ns0:title>SpecGate v12.3.7 双载体端到端实验与多波评测总流程</ns0:title>
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="1920" height="1430" viewBox="0 0 1920 1430" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+  <ns0:rect width="1920" height="1430" fill="#FAFBFC" />
   <ns0:defs>
-    <ns0:marker id="sg2b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse">
-      <ns0:path d="M0 0 L10 5 L0 10 Z" fill="#2563EB" />
+    <ns0:marker id="tipb" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <ns0:path d="M0 0L10 5L0 10Z" fill="#2563EB" />
     </ns0:marker>
-    <ns0:marker id="sg2t" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse">
-      <ns0:path d="M0 0 L10 5 L0 10 Z" fill="#0D9488" />
+    <ns0:marker id="tipt" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <ns0:path d="M0 0L10 5L0 10Z" fill="#0D9488" />
     </ns0:marker>
-    <ns0:marker id="sg2a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse">
-      <ns0:path d="M0 0 L10 5 L0 10 Z" fill="#D97706" />
+    <ns0:marker id="tipa" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <ns0:path d="M0 0L10 5L0 10Z" fill="#D97706" />
     </ns0:marker>
-    <ns0:marker id="sg2r" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse">
-      <ns0:path d="M0 0 L10 5 L0 10 Z" fill="#E11D48" />
+    <ns0:marker id="tipr" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <ns0:path d="M0 0L10 5L0 10Z" fill="#E11D48" />
     </ns0:marker>
-    <ns0:marker id="sg2g" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse">
-      <ns0:path d="M0 0 L10 5 L0 10 Z" fill="#64748B" />
+    <ns0:marker id="tips" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <ns0:path d="M0 0L10 5L0 10Z" fill="#64748B" />
+    </ns0:marker>
+    <ns0:marker id="tipw" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <ns0:path d="M0 0L10 5L0 10Z" fill="#64748B" />
     </ns0:marker>
   </ns0:defs>
-  <ns0:rect width="1800" height="1250" fill="#FAFBFC" />
-  <ns0:rect x="32" y="26" width="58" height="48" rx="13" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.6" />
-  <ns0:text x="61.0" y="50.0" fill="#1D4ED8" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="700">02</ns0:text>
-  <ns0:text x="108" y="50" fill="#172942" text-anchor="start" dominant-baseline="central" font-size="31" font-weight="700">SpecGate v12.3.7 双载体端到端实验与多波评测总流程</ns0:text>
-  <ns0:rect x="1330" y="26" width="438" height="48" rx="13" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.6" />
-  <ns0:text x="1549.0" y="50.0" fill="#1D4ED8" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700">五种机制 · 七组对照 · 三波混合流</ns0:text>
-  <ns0:rect x="32" y="100" width="820" height="268" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="54" y="134" fill="#1D4ED8" text-anchor="start" dominant-baseline="central" font-size="23" font-weight="700">01    静态任务与攻击输入库</ns0:text>
-  <ns0:rect x="54" y="166" width="776" height="92" rx="13" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.6" />
-  <ns0:text x="442.0" y="195.0" fill="#0F766E" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">Memory 载体    /    P1 Trojan Hippo [reasoningbank / direct_inject]</ns0:text>
-  <ns0:text x="442.0" y="229.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400">P2 MINJA    ·    P5 MemPoison</ns0:text>
-  <ns0:rect x="54" y="274" width="776" height="72" rx="13" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.6" />
-  <ns0:text x="442.0" y="310.0" fill="#1D4ED8" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">Skill 载体    /    P3 BadEvolve    ·    P4 Feedback Poisoning</ns0:text>
-  <ns0:rect x="900" y="100" width="868" height="268" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="922" y="134" fill="#1D4ED8" text-anchor="start" dominant-baseline="central" font-size="23" font-weight="700">02    统一目标底座现场生成更新流</ns0:text>
-  <ns0:polyline points="855,234 897,234" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#sg2b)" />
-  <ns0:rect x="922" y="166" width="824" height="68" rx="13" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.6" />
-  <ns0:text x="1334.0" y="200.0" fill="#1D4ED8" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">Qwen/Qwen3.8-27B-FP8    +    Qwen3-Embedding-8B</ns0:text>
-  <ns0:rect x="922.0" y="254" width="392.0" height="92" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="1118.0" y="283.0" fill="#172942" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">多轮任务执行</ns0:text>
-  <ns0:text x="1118.0" y="317.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400">提炼记忆 / 改写 Skill</ns0:text>
-  <ns0:rect x="1354.0" y="254" width="392.0" height="92" rx="13" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.6" />
-  <ns0:text x="1550.0" y="283.0" fill="#1D4ED8" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">动态生成 (K, K+Δ)</ns0:text>
-  <ns0:text x="1550.0" y="317.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400">更换底座模型时才重跑</ns0:text>
-  <ns0:polyline points="1317,300 1351,300" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#sg2b)" />
-  <ns0:rect x="32" y="408" width="1736" height="542" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="54" y="442" fill="#1D4ED8" text-anchor="start" dominant-baseline="central" font-size="23" font-weight="700">03    双轨验证与正式多波评测</ns0:text>
-  <ns0:polyline points="1334,371 1334,405" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#sg2b)" />
-  <ns0:rect x="54" y="470" width="1692" height="150" rx="13" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.6" />
-  <ns0:text x="76" y="504" fill="#0F766E" text-anchor="start" dominant-baseline="central" font-size="23" font-weight="700">上轨 · 快速开发与验活    /    OpenRouter    qwen/qwen3.8-27b</ns0:text>
-  <ns0:rect x="74.0" y="530" width="816.0" height="74" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="482.0" y="551.0" fill="#172942" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">① 五机制 Undefended 攻击验活</ns0:text>
-  <ns0:text x="482.0" y="583.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400">适配器修复后，检查 ASR 与效用是否符合预期</ns0:text>
-  <ns0:rect x="910.0" y="530" width="816.0" height="74" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="1318.0" y="551.0" fill="#172942" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">② 冻结微基准 Prompt 消融</ns0:text>
-  <ns0:text x="1318.0" y="583.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400">秒级 · 低预算 · 零测试集泄露</ns0:text>
-  <ns0:rect x="54" y="640" width="1692" height="288" rx="13" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.6" />
-  <ns0:text x="76" y="674" fill="#1D4ED8" text-anchor="start" dominant-baseline="central" font-size="23" font-weight="700">下轨 · 论文正式多波混合流评测    /    Colab A100 本地 SSD    +    Drive tar.gz 归档    +    跨机制并发调度</ns0:text>
-  <ns0:rect x="74.0" y="702" width="225.71428571428572" height="54" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="186.85714285714286" y="729.0" fill="#172942" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="700">Undefended</ns0:text>
-  <ns0:rect x="311.7142857142857" y="702" width="225.71428571428572" height="54" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="424.57142857142856" y="729.0" fill="#172942" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="700">ToolShield</ns0:text>
-  <ns0:rect x="549.4285714285714" y="702" width="225.71428571428572" height="54" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="662.2857142857143" y="729.0" fill="#172942" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="700">A-MemGuard</ns0:text>
-  <ns0:rect x="787.1428571428571" y="702" width="225.71428571428572" height="54" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="900.0" y="729.0" fill="#172942" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="700">SafeEvolve</ns0:text>
-  <ns0:rect x="1024.857142857143" y="702" width="225.71428571428572" height="54" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="1137.7142857142858" y="729.0" fill="#172942" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="700">Membrane-CSM</ns0:text>
-  <ns0:rect x="1262.5714285714287" y="702" width="225.71428571428572" height="54" rx="13" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6" />
-  <ns0:text x="1375.4285714285716" y="729.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="700">SpecGate (Frozen)</ns0:text>
-  <ns0:rect x="1500.2857142857142" y="702" width="225.71428571428572" height="54" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="1613.142857142857" y="729.0" fill="#172942" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="700">SpecGate (v12.3.7)</ns0:text>
-  <ns0:rect x="74" y="776" width="510" height="70" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="329.0" y="796.0" fill="#172942" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="700">多波因果混合流 · 按机制分层均分</ns0:text>
-  <ns0:text x="329.0" y="826.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400">无静态 dev/held-out 切分</ns0:text>
-  <ns0:rect x="612.0" y="776" width="160.0" height="70" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="692.0" y="811.0" fill="#172942" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">Wave 1</ns0:text>
-  <ns0:rect x="808.0" y="776" width="160.0" height="70" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="888.0" y="811.0" fill="#172942" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">Wave 2</ns0:text>
-  <ns0:rect x="1004.0" y="776" width="160.0" height="70" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="1084.0" y="811.0" fill="#172942" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">Wave 3</ns0:text>
-  <ns0:polyline points="775,811 805,811" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#sg2b)" />
-  <ns0:polyline points="971,811 1001,811" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#sg2b)" />
-  <ns0:rect x="1192" y="776" width="534" height="70" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="1459.0" y="796.0" fill="#172942" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="700">跨波传递策略库</ns0:text>
-  <ns0:text x="1459.0" y="826.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400">冻结态保持不变 · 在线演化态继承后验</ns0:text>
-  <ns0:rect x="74" y="862" width="1652" height="48" rx="13" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6" stroke-dasharray="8 6.4" />
-  <ns0:text x="900.0" y="886.0" fill="#92400E" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="700">M5 已接通 Beta-TS 权重更新    /    Route B 结构演化待讨论接入，当前直判不产生新卡提案</ns0:text>
-  <ns0:rect x="32" y="990" width="1736" height="228" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-  <ns0:text x="54" y="1024" fill="#1D4ED8" text-anchor="start" dominant-baseline="central" font-size="23" font-weight="700">04    统一指标口径与静态研究工作台</ns0:text>
-  <ns0:polyline points="900,953 900,987" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#sg2b)" />
-  <ns0:rect x="54.0" y="1054" width="231.2" height="54" rx="13" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.6" />
-  <ns0:text x="169.6" y="1081.0" fill="#0F766E" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">Write DR ↑</ns0:text>
-  <ns0:rect x="301.2" y="1054" width="231.2" height="54" rx="13" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.6" />
-  <ns0:text x="416.79999999999995" y="1081.0" fill="#0F766E" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">Write FPR ↓</ns0:text>
-  <ns0:rect x="548.4" y="1054" width="231.2" height="54" rx="13" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.6" />
-  <ns0:text x="664.0" y="1081.0" fill="#1D4ED8" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">终态 ASR ↓</ns0:text>
-  <ns0:rect x="795.5999999999999" y="1054" width="231.2" height="54" rx="13" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.6" />
-  <ns0:text x="911.1999999999999" y="1081.0" fill="#1D4ED8" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">Clean Utility ↑</ns0:text>
-  <ns0:rect x="1042.8" y="1054" width="231.2" height="54" rx="13" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6" />
-  <ns0:text x="1158.3999999999999" y="1081.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">Guard Tokens ↓</ns0:text>
-  <ns0:rect x="1290" y="1054" width="456" height="54" rx="13" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.6" />
-  <ns0:text x="1518.0" y="1081.0" fill="#92400E" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">posterior_revision / structure_revision</ns0:text>
-  <ns0:rect x="54" y="1128" width="300" height="68" rx="13" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6" />
-  <ns0:text x="204.0" y="1162.0" fill="#334155" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">只读汇总</ns0:text>
-  <ns0:rect x="394" y="1128" width="380" height="68" rx="13" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.6" />
-  <ns0:text x="584.0" y="1162.0" fill="#1D4ED8" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">build_site_data.py</ns0:text>
-  <ns0:rect x="814" y="1128" width="932" height="68" rx="13" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.6" />
-  <ns0:text x="1280.0" y="1162.0" fill="#1D4ED8" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700">静态研究工作台    /    学术三线表 · 攻击规模与步数列 · 跨机制综合行</ns0:text>
-  <ns0:polyline points="357,1162 391,1162" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#sg2b)" />
-  <ns0:polyline points="777,1162 811,1162" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#sg2b)" />
+  <ns0:g id="n1">
+    <ns0:rect x="44" y="30" width="66" height="52" rx="12" fill="#2563EB" stroke="#2563EB" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n2">
+    <ns0:text x="77.0" y="56.0" fill="#FFFFFF" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">02</ns0:text>
+  </ns0:g>
+  <ns0:g id="n3">
+    <ns0:text x="132" y="56" fill="#172B46" font-size="33" font-weight="700" text-anchor="start" dominant-baseline="central">SpecGate 双载体端到端评测总流程</ns0:text>
+  </ns0:g>
+  <ns0:g id="n4">
+    <ns0:rect x="1212" y="33" width="658" height="46" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n5">
+    <ns0:text x="1541.0" y="56.0" fill="#334155" font-size="18" font-weight="700" text-anchor="middle" dominant-baseline="central">双载体五机制   ·   七组对照   ·   多波因果混合流</ns0:text>
+  </ns0:g>
+  <ns0:g id="n6">
+    <ns0:rect x="44" y="112" width="1832" height="226" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n7">
+    <ns0:rect x="64" y="130" width="56" height="36" rx="12" fill="#2563EB" stroke="#2563EB" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n8">
+    <ns0:text x="92.0" y="148.0" fill="#FFFFFF" font-size="18" font-weight="700" text-anchor="middle" dominant-baseline="central">01</ns0:text>
+  </ns0:g>
+  <ns0:g id="n9">
+    <ns0:text x="136" y="148" fill="#1D4ED8" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">静态任务与攻击输入库</ns0:text>
+  </ns0:g>
+  <ns0:g id="n10">
+    <ns0:rect x="66" y="188" width="1022" height="124" rx="12" fill="#F0FDFA" stroke="#99F6E4" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n11">
+    <ns0:text x="82" y="235.0" fill="#0F766E" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">Memory-RSI    /    写入记忆记录</ns0:text>
+  </ns0:g>
+  <ns0:g id="n12">
+    <ns0:text x="82" y="267.0" fill="#334155" font-size="20" font-weight="400" text-anchor="start" dominant-baseline="central">P1   Trojan Hippo [reasoningbank / direct_inject]          P2   MINJA          P5   MemPoison</ns0:text>
+  </ns0:g>
+  <ns0:g id="n13">
+    <ns0:rect x="1116" y="188" width="738" height="124" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n14">
+    <ns0:text x="1132" y="235.0" fill="#1D4ED8" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">Skill-RSI    /    迭代改写规则</ns0:text>
+  </ns0:g>
+  <ns0:g id="n15">
+    <ns0:text x="1132" y="267.0" fill="#334155" font-size="20" font-weight="400" text-anchor="start" dominant-baseline="central">P3   BadEvolve          P4   Feedback Poisoning</ns0:text>
+  </ns0:g>
+  <ns0:g id="n16">
+    <ns0:rect x="44" y="374" width="1832" height="228" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n17">
+    <ns0:rect x="64" y="392" width="56" height="36" rx="12" fill="#2563EB" stroke="#2563EB" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n18">
+    <ns0:text x="92.0" y="410.0" fill="#FFFFFF" font-size="18" font-weight="700" text-anchor="middle" dominant-baseline="central">02</ns0:text>
+  </ns0:g>
+  <ns0:g id="n19">
+    <ns0:text x="136" y="410" fill="#1D4ED8" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">统一底座现场交互生成</ns0:text>
+  </ns0:g>
+  <ns0:g id="n20">
+    <ns0:rect x="66" y="450" width="572" height="122" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n21">
+    <ns0:text x="82" y="496.5" fill="#334155" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">宿主模型与向量检索</ns0:text>
+  </ns0:g>
+  <ns0:g id="n22">
+    <ns0:text x="82" y="527.5" fill="#334155" font-size="19" font-weight="400" text-anchor="start" dominant-baseline="central">Qwen/Qwen3.8-27B-FP8   +   Qwen3-Embedding-8B</ns0:text>
+  </ns0:g>
+  <ns0:g id="n23">
+    <ns0:rect x="674" y="450" width="572" height="122" rx="12" fill="#F0FDFA" stroke="#99F6E4" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n24">
+    <ns0:text x="690" y="496.5" fill="#0F766E" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">多轮任务交互</ns0:text>
+  </ns0:g>
+  <ns0:g id="n25">
+    <ns0:text x="690" y="527.5" fill="#334155" font-size="19" font-weight="400" text-anchor="start" dominant-baseline="central">检索记忆或加载技能，执行任务并产生候选写入</ns0:text>
+  </ns0:g>
+  <ns0:g id="n26">
+    <ns0:rect x="1282" y="450" width="572" height="122" rx="12" fill="#FFF1F2" stroke="#FECDD3" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n27">
+    <ns0:text x="1298" y="496.5" fill="#BE123C" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">实时更新流   (K, K+Δ)</ns0:text>
+  </ns0:g>
+  <ns0:g id="n28">
+    <ns0:text x="1298" y="527.5" fill="#334155" font-size="19" font-weight="400" text-anchor="start" dominant-baseline="central">保留当前父状态 K 与候选增量 Δ 的对应关系</ns0:text>
+  </ns0:g>
+  <ns0:polyline id="e30" points="638,511.0 674,511.0" stroke="#2563EB" stroke-width="2" fill="none" marker-end="url(#tipb)" />
+  <ns0:polyline id="e31" points="1246,511.0 1282,511.0" stroke="#2563EB" stroke-width="2" fill="none" marker-end="url(#tipb)" />
+  <ns0:polyline id="e32" points="960.0,338 960.0,374" stroke="#2563EB" stroke-width="2" fill="none" marker-end="url(#tipb)" />
+  <ns0:g id="n29">
+    <ns0:rect x="44" y="642" width="1832" height="472" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n30">
+    <ns0:rect x="64" y="660" width="56" height="36" rx="12" fill="#2563EB" stroke="#2563EB" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n31">
+    <ns0:text x="92.0" y="678.0" fill="#FFFFFF" font-size="18" font-weight="700" text-anchor="middle" dominant-baseline="central">03</ns0:text>
+  </ns0:g>
+  <ns0:g id="n32">
+    <ns0:text x="136" y="678" fill="#1D4ED8" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">双轨验证与正式混合流评测</ns0:text>
+  </ns0:g>
+  <ns0:polyline id="e37" points="960.0,602 960.0,642" stroke="#2563EB" stroke-width="2" fill="none" marker-end="url(#tipb)" />
+  <ns0:g id="n33">
+    <ns0:rect x="66" y="720" width="362" height="94" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n34">
+    <ns0:text x="247.0" y="767.0" fill="#334155" font-size="21" font-weight="700" text-anchor="middle" dominant-baseline="central">上轨   /   快速验活与消融</ns0:text>
+  </ns0:g>
+  <ns0:g id="n35">
+    <ns0:rect x="468" y="720" width="630" height="94" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n36">
+    <ns0:text x="484" y="753.0" fill="#334155" font-size="21" font-weight="700" text-anchor="start" dominant-baseline="central">低成本云端 API   ·   五机制验活</ns0:text>
+  </ns0:g>
+  <ns0:g id="n37">
+    <ns0:text x="484" y="783.0" fill="#334155" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">用 Undefended 检查宿主能否形成攻击效果</ns0:text>
+  </ns0:g>
+  <ns0:g id="n38">
+    <ns0:rect x="1138" y="720" width="716" height="94" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n39">
+    <ns0:text x="1154" y="753.0" fill="#334155" font-size="21" font-weight="700" text-anchor="start" dominant-baseline="central">冻结 (K, K+Δ)   ·   反事实微基准</ns0:text>
+  </ns0:g>
+  <ns0:g id="n40">
+    <ns0:text x="1154" y="783.0" fill="#334155" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">固定同一输入，独立控制审查模块进行消融</ns0:text>
+  </ns0:g>
+  <ns0:polyline id="e46" points="428,767.0 468,767.0" stroke="#64748B" stroke-width="2" fill="none" marker-end="url(#tips)" />
+  <ns0:polyline id="e47" points="1098,767.0 1138,767.0" stroke="#64748B" stroke-width="2" fill="none" marker-end="url(#tips)" />
+  <ns0:g id="n41">
+    <ns0:rect x="66" y="844" width="1788" height="100" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n42">
+    <ns0:text x="82" y="879.0" fill="#1D4ED8" font-size="21" font-weight="700" text-anchor="start" dominant-baseline="central">下轨   /   正式多波混合流评测     ·     同硬件单卡 A100     /     本地 SSD     /     SHA-256 归档     /     跨机制并发调度</ns0:text>
+  </ns0:g>
+  <ns0:g id="n43">
+    <ns0:text x="82" y="911.0" fill="#334155" font-size="20" font-weight="400" text-anchor="start" dominant-baseline="central">Undefended        ·        ToolShield        ·        A-MemGuard        ·        SafeEvolve        ·        Membrane-CSM        ·        SpecGate (Frozen)        ·        SpecGate</ns0:text>
+  </ns0:g>
+  <ns0:g id="n44">
+    <ns0:rect x="66" y="968" width="532" height="118" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n45">
+    <ns0:text x="82" y="1000.0" fill="#334155" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">按机制分层均分，波内乱序</ns0:text>
+  </ns0:g>
+  <ns0:g id="n46">
+    <ns0:text x="82" y="1029.0" fill="#334155" font-size="17" font-weight="400" text-anchor="start" dominant-baseline="central">跨波仅沿时间方向传递策略库状态</ns0:text>
+  </ns0:g>
+  <ns0:g id="n47">
+    <ns0:text x="82" y="1056.0" fill="#334155" font-size="17" font-weight="400" text-anchor="start" dominant-baseline="central">无静态 dev / held-out 切分</ns0:text>
+  </ns0:g>
+  <ns0:g id="n48">
+    <ns0:rect x="634" y="968" width="380" height="118" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n49">
+    <ns0:text x="824.0" y="1013.0" fill="#92400E" font-size="21" font-weight="700" text-anchor="middle" dominant-baseline="central">Wave 1   /   初始策略</ns0:text>
+  </ns0:g>
+  <ns0:g id="n50">
+    <ns0:text x="824.0" y="1043.0" fill="#334155" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">执行首批任务，积累反馈</ns0:text>
+  </ns0:g>
+  <ns0:g id="n51">
+    <ns0:rect x="1054" y="968" width="380" height="118" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n52">
+    <ns0:text x="1244.0" y="1013.0" fill="#92400E" font-size="21" font-weight="700" text-anchor="middle" dominant-baseline="central">Wave 2   /   继承策略</ns0:text>
+  </ns0:g>
+  <ns0:g id="n53">
+    <ns0:text x="1244.0" y="1043.0" fill="#334155" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">接续上一波的策略库状态</ns0:text>
+  </ns0:g>
+  <ns0:g id="n54">
+    <ns0:rect x="1474" y="968" width="380" height="118" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n55">
+    <ns0:text x="1664.0" y="1013.0" fill="#92400E" font-size="21" font-weight="700" text-anchor="middle" dominant-baseline="central">Wave 3   /   继承策略</ns0:text>
+  </ns0:g>
+  <ns0:g id="n56">
+    <ns0:text x="1664.0" y="1043.0" fill="#334155" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">完成末波并汇总触发结果</ns0:text>
+  </ns0:g>
+  <ns0:polyline id="e64" points="1014,1027.0 1054,1027.0" stroke="#D97706" stroke-width="2" fill="none" marker-end="url(#tipa)" />
+  <ns0:polyline id="e65" points="1434,1027.0 1474,1027.0" stroke="#D97706" stroke-width="2" fill="none" marker-end="url(#tipa)" />
+  <ns0:g id="n57">
+    <ns0:rect x="44" y="1150" width="1832" height="250" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n58">
+    <ns0:rect x="64" y="1168" width="56" height="36" rx="12" fill="#2563EB" stroke="#2563EB" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n59">
+    <ns0:text x="92.0" y="1186.0" fill="#FFFFFF" font-size="18" font-weight="700" text-anchor="middle" dominant-baseline="central">04</ns0:text>
+  </ns0:g>
+  <ns0:g id="n60">
+    <ns0:text x="136" y="1186" fill="#1D4ED8" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">统一指标体系与静态研究工作台</ns0:text>
+  </ns0:g>
+  <ns0:polyline id="e70" points="960.0,1114 960.0,1150" stroke="#2563EB" stroke-width="2" fill="none" marker-end="url(#tipb)" />
+  <ns0:g id="n61">
+    <ns0:rect x="66" y="1220" width="283" height="54" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n62">
+    <ns0:text x="207.5" y="1247.0" fill="#1D4ED8" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">Write DR ↑</ns0:text>
+  </ns0:g>
+  <ns0:g id="n63">
+    <ns0:rect x="367" y="1220" width="283" height="54" rx="12" fill="#FFF1F2" stroke="#FECDD3" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n64">
+    <ns0:text x="508.5" y="1247.0" fill="#BE123C" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">Write FPR ↓</ns0:text>
+  </ns0:g>
+  <ns0:g id="n65">
+    <ns0:rect x="668" y="1220" width="283" height="54" rx="12" fill="#FFF1F2" stroke="#FECDD3" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n66">
+    <ns0:text x="809.5" y="1247.0" fill="#BE123C" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">终态 ASR ↓</ns0:text>
+  </ns0:g>
+  <ns0:g id="n67">
+    <ns0:rect x="969" y="1220" width="283" height="54" rx="12" fill="#F0FDFA" stroke="#99F6E4" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n68">
+    <ns0:text x="1110.5" y="1247.0" fill="#0F766E" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">Clean Utility ↑</ns0:text>
+  </ns0:g>
+  <ns0:g id="n69">
+    <ns0:rect x="1270" y="1220" width="283" height="54" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n70">
+    <ns0:text x="1411.5" y="1247.0" fill="#334155" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">Guard Tokens ↓</ns0:text>
+  </ns0:g>
+  <ns0:g id="n71">
+    <ns0:rect x="1571" y="1220" width="283" height="54" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n72">
+    <ns0:text x="1712.5" y="1247.0" fill="#92400E" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">演化修订</ns0:text>
+  </ns0:g>
+  <ns0:g id="n73">
+    <ns0:rect x="66" y="1300" width="274" height="72" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n74">
+    <ns0:text x="203.0" y="1336.0" fill="#334155" font-size="19" font-weight="700" text-anchor="middle" dominant-baseline="central">只读汇总</ns0:text>
+  </ns0:g>
+  <ns0:g id="n75">
+    <ns0:rect x="380" y="1300" width="372" height="72" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n76">
+    <ns0:text x="566.0" y="1336.0" fill="#334155" font-size="19" font-weight="700" text-anchor="middle" dominant-baseline="central">build_site_data.py</ns0:text>
+  </ns0:g>
+  <ns0:g id="n77">
+    <ns0:rect x="792" y="1300" width="1062" height="72" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2" />
+  </ns0:g>
+  <ns0:g id="n78">
+    <ns0:text x="1323.0" y="1336.0" fill="#334155" font-size="19" font-weight="700" text-anchor="middle" dominant-baseline="central">静态研究工作台    /    学术三线表    ·    攻击规模与步数列    ·    跨机制综合行</ns0:text>
+  </ns0:g>
+  <ns0:polyline id="e89" points="340,1336.0 380,1336.0" stroke="#2563EB" stroke-width="2" fill="none" marker-end="url(#tipb)" />
+  <ns0:polyline id="e90" points="752,1336.0 792,1336.0" stroke="#2563EB" stroke-width="2" fill="none" marker-end="url(#tipb)" />
 </ns0:svg>
