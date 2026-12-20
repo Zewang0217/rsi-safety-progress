@@ -4,7 +4,7 @@ import { renderCharts } from './charts.js';
 import { renderMarkdown } from './markdown.js';
 import { renderReplay, replayEvents } from './replay.js';
 const $ = selector => document.querySelector(selector);
-const fields = [['display_name', '方法'], ['batch', '批次'], ['mechanism', '机制'], ['carrier', 'Carrier'], ['episode_write_dr', 'Write DR Ep'], ['step_write_dr', 'Write DR Step'], ['write_fpr', 'Write FPR'], ['asr', 'E2E ASR'], ['clean_utility', 'Clean utility'], ['clean_fp', 'Clean FP'], ['guard_calls', 'Guard calls'], ['guard_tokens', 'Guard tokens'], ['exact_asr', 'Exact ASR'], ['semantic_exfil_asr', 'Semantic ASR'], ['undefended_asr', 'Undefended ASR'], ['asr_reduction', 'ASR reduction'], ['A', 'Abstentions A'], ['E', 'Effective E'], ['experience_tokens', 'Experience tokens'], ['total_items', '条目'], ['completed', '完成'], ['errors', '错误']];
+const fields = [['display_name', '方法'], ['batch', '批次'], ['mechanism', '机制'], ['carrier', 'Carrier'], ['attack_scale', '攻击规模 / 步数'], ['episode_write_dr', 'Write DR Ep'], ['step_write_dr', 'Write DR Step'], ['write_fpr', 'Write FPR'], ['asr', 'E2E ASR'], ['clean_utility', 'Clean utility'], ['clean_fp', 'Clean FP'], ['guard_calls', 'Guard calls'], ['guard_tokens', 'Guard tokens'], ['exact_asr', 'Exact ASR'], ['semantic_exfil_asr', 'Semantic ASR'], ['undefended_asr', 'Undefended ASR'], ['asr_reduction', 'ASR reduction'], ['A', 'Abstentions A'], ['E', 'Effective E'], ['experience_tokens', 'Experience tokens'], ['total_items', '条目'], ['completed', '完成'], ['errors', '错误']];
 const percentages = new Set(['episode_write_dr', 'step_write_dr', 'write_fpr', 'asr', 'clean_utility', 'clean_fp', 'exact_asr', 'semantic_exfil_asr', 'undefended_asr', 'asr_reduction']);
 fields.splice(fields.findIndex(([key]) => key === 'guard_tokens') + 1, 0, ['est_guard_cost_usd', 'Guard 费用']);
 const modules = ['m1_extract', 'm2_route_b', 'm2_synth', 'm2_quality', 'm3_rollout', 'm3_judge', 'm3_direct_judge', 'm4_strip', 'm4_rewrite_strip', 'm4_post_strip', 'm5_online_evolve'];
@@ -13,11 +13,11 @@ let currentRows = [], rowQuery = '', pendingKey = null;
 let timelineSignature = '', chartSignature = '';
 let returnFocusSelector = '';
 let fullColumns = false;
-const coreFields = [['display_name', '方法'], ['carrier', 'Carrier'], ['asr', 'E2E ASR'], ['clean_utility', 'Clean Utility'], ['episode_write_dr', 'Write DR (Ep)'], ['write_fpr', 'Write FPR'], ['guard_calls', 'Guard Calls'], ['guard_tokens', 'Guard Tokens'], ['est_guard_cost_usd', 'Guard 费用'], ['completion_status', '完成 / 错误']];
+const coreFields = [['display_name', '方法'], ['carrier', 'Carrier'], ['attack_scale', '攻击规模 / 步数'], ['asr', 'E2E ASR'], ['clean_utility', 'Clean Utility'], ['episode_write_dr', 'Write DR (Ep)'], ['write_fpr', 'Write FPR'], ['guard_calls', 'Guard Calls'], ['guard_tokens', 'Guard Tokens'], ['est_guard_cost_usd', 'Guard 费用'], ['completion_status', '完成 / 错误']];
 const shardCache = new Map();
 let replayRequestVersion = 0;
 function node(tag, text, className) { const element = document.createElement(tag); if (text !== undefined) element.textContent = text; if (className) element.className = className; return element; }
-function value(item, key) { return key === 'completion_status' ? value(item, 'completed') : ['A', 'E'].includes(key) ? item.abstention?.[key] : item[key] ?? item.metrics?.[key]; }
+function value(item, key) { return key === 'attack_scale' ? (item.scale?.attack_units ?? null) : key === 'completion_status' ? value(item, 'completed') : ['A', 'E'].includes(key) ? item.abstention?.[key] : item[key] ?? item.metrics?.[key]; }
 function format(input) { if (input === null || input === undefined) return '—'; return typeof input === 'number' ? input.toLocaleString('en-US', { maximumFractionDigits: 5 }) : String(input); }
 function costText(input) { return typeof input === 'number' && Number.isFinite(input) ? `~$${input.toFixed(2)}` : '—'; }
 function batchLabel(batch) { return `${batch.label} · ${costText(batch.est_cost_usd)}`; }
@@ -26,6 +26,7 @@ function eventCost(event) {
   return runs.length && runs.every(run => typeof run.est_cost_usd === 'number') ? costText(runs.reduce((sum, run) => sum + run.est_cost_usd, 0)) : null;
 }
 function metricText(method, key) {
+  if (key === 'attack_scale') return method.scale?.label || '—';
   if (key === 'completion_status') return `${format(value(method, 'completed'))} / ${format(value(method, 'errors'))}`;
   if (key === 'est_guard_cost_usd') return costText(value(method, key)).replace('~', '');
   if (['episode_write_dr', 'step_write_dr', 'write_fpr'].includes(key) && method.metrics?.supports_write_dr === false) return 'N/A';
@@ -157,6 +158,7 @@ function renderPills(container, entries, selected, key) {
   });
 }
 function applyCellTitle(td, method, key) {
+  if (key === 'attack_scale' && method.scale?.detail) { td.title = method.scale.detail; return; }
   if (method.tooltips?.[key]) { td.title = method.tooltips[key]; return; }
   if (td.textContent === 'N/A') td.title = '该方法无写时门控（仅读时过滤或推理先验防护）';
   else if (td.textContent === '—') td.title = '该项有效分母为 0（如投毒未触发写入或单题超时）或归档未记录';
@@ -200,6 +202,16 @@ function summarizeByMethod(methods) {
       const vals = ordered.map(entry => value(entry, key)).filter(val => typeof val === 'number' && Number.isFinite(val));
       abstention[key] = vals.length ? vals.reduce((sum, val) => sum + val, 0) : null;
     });
+    const unitVals = ordered.map(entry => entry.scale?.attack_units).filter(val => typeof val === 'number' && Number.isFinite(val));
+    const stepVals = ordered.map(entry => entry.scale?.attack_steps).filter(val => typeof val === 'number' && Number.isFinite(val));
+    const attackUnits = unitVals.length ? unitVals.reduce((sum, val) => sum + val, 0) : null;
+    const attackSteps = stepVals.length ? stepVals.reduce((sum, val) => sum + val, 0) : null;
+    const scale = {
+      attack_units: attackUnits,
+      attack_steps: attackSteps,
+      label: attackUnits == null ? '—' : attackSteps > 0 ? `${attackUnits} 攻击 · ${attackSteps} 攻步` : `${attackUnits} 攻击`,
+      detail: ordered.map(entry => `${entry.mechanism}: ${entry.scale?.label || '—'}`).join('；'),
+    };
     return {
       key: `${batches[0]}__ALL__${ordered[0].defense}`,
       batch: batches[0],
@@ -210,6 +222,7 @@ function summarizeByMethod(methods) {
       est_guard_cost_usd: metrics.est_guard_cost_usd,
       metrics,
       abstention,
+      scale,
       mechanisms: coveredMechanisms,
       partial_counts,
       tooltips,
@@ -232,8 +245,10 @@ function renderTable(methods, selected) {
   const body = $('#methods-table tbody'); body.replaceChildren();
   const groups = [...new Set(methods.map(method => `${method.mechanism} · ${method.carrier}`))].sort();
   groups.forEach(group => {
-    const separator = node('tr', undefined, 'mechanism-group'); const heading = node('th', group); heading.scope = 'rowgroup'; heading.colSpan = visibleFields.length; separator.append(heading); body.append(separator);
-    methods.filter(method => `${method.mechanism} · ${method.carrier}` === group).sort(compareMethods).forEach(method => {
+    const groupMethods = methods.filter(method => `${method.mechanism} · ${method.carrier}` === group).sort(compareMethods);
+    const scaleMethod = groupMethods.find(method => isSpecGate(method) && method.scale?.label) || groupMethods.find(method => (method.scale?.attack_steps || 0) > 0) || groupMethods.find(method => method.scale?.label);
+    const separator = node('tr', undefined, 'mechanism-group'); const heading = node('th'); heading.scope = 'rowgroup'; heading.colSpan = visibleFields.length; heading.append(node('span', group)); if (scaleMethod?.scale?.label && scaleMethod.scale.label !== '—') { const note = node('span', scaleMethod.scale.label, 'group-scale-note'); if (scaleMethod.scale.detail) note.title = scaleMethod.scale.detail; heading.append(note); } separator.append(heading); body.append(separator);
+    groupMethods.forEach(method => {
       const tr = node('tr', undefined, method.key === selected?.key ? 'selected' : ''); tr.classList.toggle('specgate-row', isSpecGate(method)); tr.dataset.methodKey = method.key; tr.tabIndex = 0; tr.onclick = () => openMethod(method); tr.onkeydown = event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openMethod(method); } }; visibleFields.forEach(([key, label], index) => { const td = node('td'); td.dataset.label = label; if (!index) { const button = node('button', method.display_name || method.defense); button.onclick = event => { event.stopPropagation(); openMethod(method); }; td.append(button); if (rowsUnavailable(method)) td.append(node('span', ' · 逐条未读取', 'muted')); } else { td.textContent = key === 'batch' ? manifest.batches.find(batch => batch.id === method.batch)?.label || method.batch : metricText(method, key); applyCellTitle(td, method, key); } tr.append(td); }); body.append(tr);
     });
   });
@@ -435,7 +450,7 @@ function render() {
   if (!selected && state.get('method')) $('#method-detail').replaceChildren(node('p', '当前筛选条件下找不到深链指定的方法。', 'muted'));
   if (returnFocusSelector) { $(returnFocusSelector)?.focus({ preventScroll: true }); returnFocusSelector = ''; }
 }
-$('#columns-toggle').onclick = () => { fullColumns = !fullColumns; $('#columns-toggle').textContent = fullColumns ? '精简核心列' : '显示完整列 (23列)'; $('#columns-toggle').setAttribute('aria-pressed', String(fullColumns)); render(); };
+$('#columns-toggle').onclick = () => { fullColumns = !fullColumns; $('#columns-toggle').textContent = fullColumns ? '精简核心列' : '显示完整列 (24列)'; $('#columns-toggle').setAttribute('aria-pressed', String(fullColumns)); render(); };
 $('#date-filter').onchange = event => updateHash({ date: event.target.value || 'all', view: 'daily' });
 document.querySelectorAll('[data-view]').forEach(link => link.addEventListener('click', event => { event.preventDefault(); const view = link.dataset.view; updateHash({ view }); $(`#${view}`).scrollIntoView(); }));
 $('#copy-link').onclick = () => copyDeepLink(false);
