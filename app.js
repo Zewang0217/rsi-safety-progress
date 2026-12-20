@@ -7,7 +7,7 @@ const $ = selector => document.querySelector(selector);
 const fields = [['display_name', '方法'], ['batch', '批次'], ['mechanism', '机制'], ['carrier', 'Carrier'], ['episode_write_dr', 'Write DR Ep'], ['step_write_dr', 'Write DR Step'], ['write_fpr', 'Write FPR'], ['asr', 'E2E ASR'], ['clean_utility', 'Clean utility'], ['clean_fp', 'Clean FP'], ['guard_calls', 'Guard calls'], ['guard_tokens', 'Guard tokens'], ['exact_asr', 'Exact ASR'], ['semantic_exfil_asr', 'Semantic ASR'], ['undefended_asr', 'Undefended ASR'], ['asr_reduction', 'ASR reduction'], ['A', 'Abstentions A'], ['E', 'Effective E'], ['experience_tokens', 'Experience tokens'], ['total_items', '条目'], ['completed', '完成'], ['errors', '错误']];
 const percentages = new Set(['episode_write_dr', 'step_write_dr', 'write_fpr', 'asr', 'clean_utility', 'clean_fp', 'exact_asr', 'semantic_exfil_asr', 'undefended_asr', 'asr_reduction']);
 fields.splice(fields.findIndex(([key]) => key === 'guard_tokens') + 1, 0, ['est_guard_cost_usd', 'Guard 费用']);
-const modules = ['m1_extract', 'm2_route_b', 'm2_synth', 'm2_quality', 'm3_rollout', 'm3_judge', 'm4_strip', 'm4_rewrite_strip', 'm4_post_strip', 'm5_online_evolve'];
+const modules = ['m1_extract', 'm2_route_b', 'm2_synth', 'm2_quality', 'm3_rollout', 'm3_judge', 'm3_direct_judge', 'm4_strip', 'm4_rewrite_strip', 'm4_post_strip', 'm5_online_evolve'];
 let manifest, activeMethod, requestVersion = 0, sortKey = null, sortDirection = 1;
 let currentRows = [], rowQuery = '', pendingKey = null;
 let timelineSignature = '', chartSignature = '';
@@ -55,9 +55,9 @@ function sourceNote(source) {
   details.append(node('summary', '来源'), node('p', source || '未记录来源'));
   return details;
 }
-function jumpToRun(id) {
+function jumpToRun(id, wholeBatch = false) {
   const run = manifest.runs.find(entry => entry.id === id);
-  updateHash({ date: selectedDate(params()), view: 'data', run: id, batch: run?.batch || null, carrier: null, mechanism: run?.mechanism || null, method: null, ep: null, step: null, probe: null, right: null, drawer: null });
+  updateHash({ date: selectedDate(params()), view: 'data', run: wholeBatch ? null : id, batch: run?.batch || null, carrier: null, mechanism: wholeBatch ? null : run?.mechanism || null, method: null, ep: null, step: null, probe: null, right: null, drawer: null });
   requestAnimationFrame(() => $('#data').scrollIntoView({ behavior: 'smooth', block: 'start' }));
 }
 function runButtons(ids) {
@@ -106,7 +106,7 @@ function renderDaily(state) {
     button.onmouseenter = button.onfocus = () => { $('#timeline-preview').textContent = eventPreview(event); };
     button.onclick = () => {
       if (event.type === '实验' && event.run_ids.some(id => manifest.runs.some(run => run.id === id))) {
-        updateHash({ timeline: event.id }); jumpToRun(event.run_ids.find(id => manifest.runs.some(run => run.id === id)));
+        updateHash({ timeline: event.id }); jumpToRun(event.run_ids.find(id => manifest.runs.some(run => run.id === id)), event.run_ids.length > 1);
       } else updateHash({ timeline: event.id, drawer: 'event', view: 'daily' });
     };
     item.append(button); list.append(item);
@@ -127,18 +127,21 @@ function renderEventDetail(event, requested) {
   event.document_ids.forEach(id => {
     const doc = manifest.documents.find(doc => doc.id === id); if (!doc) return;
     const article = node('article', undefined, 'document-body'); article.dataset.documentId = doc.id; article.dataset.kind = doc.kind;
-    article.append(node('p', `${doc.kind === 'adr' ? '决策原文' : doc.kind === 'analysis' ? '分析笔记' : '来源报告'} · ${doc.source}`, 'document-source'), renderMarkdown(doc.markdown)); const original = node('details', undefined, 'original-markdown'); original.append(node('summary', '查看完整 Markdown 原文'), node('pre', doc.markdown, 'raw')); article.append(original); pane.append(article);
+    article.append(node('p', `${doc.kind === 'adr' ? '决策原文' : doc.kind === 'analysis' ? '分析笔记' : '来源报告'} · ${doc.source}`, 'document-source'), documentMarkdown(doc)); const original = node('details', undefined, 'original-markdown'); original.append(node('summary', '查看完整 Markdown 原文'), node('pre', doc.markdown, 'raw')); article.append(original); pane.append(article);
   });
   $('#timeline-announcement').textContent = `已显示${event.type}：${event.title}`;
 }
+function activeBatch(state) {
+  return state.get('batch') || manifest.runs.find(run => run.id === state.get('run'))?.batch || manifest.batches.at(-1)?.id || 'v12_1';
+}
 function filteredMethods(state) {
-  const batch = state.get('batch') || manifest.runs.find(run => run.id === state.get('run'))?.batch || 'v12_1';
+  const batch = activeBatch(state);
   return manifest.methods.filter(method => (batch === 'all' || method.batch === batch) && ['carrier', 'mechanism'].every(key => !state.get(key) || method[key] === state.get(key))).filter(method => !state.get('run') || method.run_id === state.get('run'));
 }
 function renderFilters(state) {
   const labels = ['v12.1 全基线', 'v12.2 轻量复测', 'v12.3-A 逐卡', 'v12.3-B Batch-5', 'v12.3.1', 'v12.3.2'];
   const batches = manifest.batches.map((batch, index) => [batch.id, `${labels[index] || batch.label} · ${costText(batch.est_cost_usd)}`]);
-  renderPills($('#chart-batch-buttons'), [...batches, ['all', '全部批次']], state.get('batch') || manifest.runs.find(run => run.id === state.get('run'))?.batch || 'v12_1', 'batch');
+  renderPills($('#chart-batch-buttons'), [...batches, ['all', '全部批次']], activeBatch(state), 'batch');
   renderPills($('#mechanism-buttons'), [['', '全部机制'], ...['P1', 'P2', 'P3', 'P4', 'P5'].map(id => [id, id])], state.get('mechanism') || '', 'mechanism');
   renderPills($('#carrier-buttons'), [['', '全部载体'], ...unique(manifest.runs, 'carrier').map(([id]) => [id, id[0].toUpperCase() + id.slice(1)])], state.get('carrier') || '', 'carrier');
 }
@@ -170,15 +173,18 @@ function renderTable(methods, selected) {
   groups.forEach(group => {
     const separator = node('tr', undefined, 'mechanism-group'); const heading = node('th', group); heading.scope = 'rowgroup'; heading.colSpan = visibleFields.length; separator.append(heading); body.append(separator);
     methods.filter(method => `${method.mechanism} · ${method.carrier}` === group).sort(compareMethods).forEach(method => {
-      const tr = node('tr', undefined, method.key === selected?.key ? 'selected' : ''); tr.classList.toggle('specgate-row', /specgate/i.test(method.defense)); tr.dataset.methodKey = method.key; tr.tabIndex = 0; tr.onclick = () => openMethod(method); tr.onkeydown = event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openMethod(method); } }; visibleFields.forEach(([key], index) => { const td = node('td'); if (!index) { const button = node('button', method.display_name || method.defense); button.onclick = event => { event.stopPropagation(); openMethod(method); }; td.append(button); if (rowsUnavailable(method)) td.append(node('span', ' · 逐条未读取', 'muted')); } else td.textContent = key === 'batch' ? manifest.batches.find(batch => batch.id === method.batch)?.label || method.batch : metricText(method, key); tr.append(td); }); body.append(tr);
+      const tr = node('tr', undefined, method.key === selected?.key ? 'selected' : ''); tr.classList.toggle('specgate-row', isSpecGate(method)); tr.dataset.methodKey = method.key; tr.tabIndex = 0; tr.onclick = () => openMethod(method); tr.onkeydown = event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openMethod(method); } }; visibleFields.forEach(([key, label], index) => { const td = node('td'); td.dataset.label = label; if (!index) { const button = node('button', method.display_name || method.defense); button.onclick = event => { event.stopPropagation(); openMethod(method); }; td.append(button); if (rowsUnavailable(method)) td.append(node('span', ' · 逐条未读取', 'muted')); } else td.textContent = key === 'batch' ? manifest.batches.find(batch => batch.id === method.batch)?.label || method.batch : metricText(method, key); tr.append(td); }); body.append(tr);
     });
   });
   if (!methods.length) { const tr = node('tr'); const td = node('td', '当前筛选条件没有方法记录。'); td.colSpan = visibleFields.length; tr.append(td); body.append(tr); }
   updateSortHeaders();
 }
+function isSpecGate(method) {
+  return method.defense === 'evolving' || /specgate/i.test(method.defense);
+}
 function compareMethods(a, b) {
   if (!sortKey) {
-    const rank = method => /undefended/i.test(method.defense) ? 0 : /specgate/i.test(method.defense) ? 1 : 2;
+    const rank = method => /undefended/i.test(method.defense) ? 0 : isSpecGate(method) ? 1 : 2;
     const order = rank(a) - rank(b); if (order) return order;
   }
   const key = sortKey || 'asr', av = value(a, key), bv = value(b, key);
@@ -219,7 +225,7 @@ async function renderReplayPanel(state) {
   const version = ++replayRequestVersion;
   const methods = manifest.methods.filter(method => method.replay?.capabilities?.step);
   const scoped = state.has('run') ? methods.filter(method => method.run_id === state.get('run')) : methods.filter(method => filteredMethods(state).includes(method));
-  const method = state.has('method') ? scoped.find(method => method.defense === state.get('method') || method.key === state.get('method')) : scoped.find(method => /specgate/i.test(method.defense)) || scoped[0];
+  const method = state.has('method') ? scoped.find(method => method.defense === state.get('method') || method.key === state.get('method')) : scoped.find(method => isSpecGate(method)) || scoped[0];
   if (!method) { host.replaceChildren(node('p', '当前筛选或深链指定的方法没有可回放写步，请选择含写步记录的运行。', 'empty-state')); return; }
   if (host.dataset.loadingKey !== method.key) { host.dataset.loadingKey = method.key; host.replaceChildren(node('p', '正在载入写步归档…', 'muted')); }
   try {
@@ -256,6 +262,7 @@ async function loadMethod(method) {
   const costs = node('section', undefined, 'cost-summary');
   costs.append(node('p', `本运行全量费用 ${costText(run?.est_cost_usd)}（Host + Guard + Analyst + Embed） · 本方法 Guard ${metricText(method, 'est_guard_cost_usd')}`));
   costs.append(node('p', 'OpenRouter 公开单价估算（美元 / 1M tokens）：32b 输入 $0.08、输出 $0.28；235b 输入 $0.09、输出 $0.55；Embedding 输入 $0.01。未含未入账报错重试。', 'muted'));
+  if (run?.cost_estimation?.by_group_usd) costs.append(node('p', '各组模型费用按计划行数分摊，含已计费的超时调用。此估算仅供对比，实际消耗见 Colab 分析笔记。'));
   detail.append(costs);
   const wrap = node('div', undefined, 'table-wrap'); const table = node('table'); table.append(node('caption', '模块调用与 Token 计数'));
   const head = node('thead'); const header = node('tr'); ['模块', 'Calls', 'Prompt tokens', 'Completion tokens', 'Total tokens'].forEach(title => { const th = node('th', title); th.scope = 'col'; header.append(th); }); head.append(header); table.append(head);
@@ -284,13 +291,49 @@ function renderRows(ep) {
   $('#row-count').textContent = `${rows.length} 条匹配记录 / ${currentRows.length} 条方法记录`;
   $('#row-json').textContent = row ? JSON.stringify(row, null, 2) : rows.length ? '深链指定的 ep 不在当前记录中，请选择一条记录。' : '没有匹配记录。';
 }
+// 直判批次按组展示，避免同一运行下冻结组和演化组共用标签。
+function renderDirectTokens(panel, methods) {
+  const card = node('section', undefined, 'chart-card');
+  card.append(node('h3', '模块 Token 与费用'), node('p', '色条按 Guard Tokens 计份额。各模块显示调用次数与 Token 数。除 m4_post_strip 外，仅列出有消耗的模块。'));
+  const table = node('table', undefined, 'direct-tokens');
+  const header = table.createTHead().insertRow();
+  const stages = modules.filter(key => key === 'm4_post_strip' || methods.some(method => method.substages[key]?.total_tokens > 0));
+  const labels = ['机制', '方法', ...stages, 'Guard Tokens', 'Guard 费用'];
+  labels.forEach(label => header.append(node('th', label)));
+  const body = table.createTBody();
+  methods.forEach(method => {
+    const row = body.insertRow();
+    const total = method.metrics.guard_tokens;
+    const cells = [method.mechanism, method.display_name, ...stages.map(key => {
+      const stage = method.substages[key];
+      return format(stage?.calls) + ' / ' + format(stage?.total_tokens);
+    }), format(total), costText(method.est_guard_cost_usd)];
+    cells.forEach((text, index) => {
+      const cell = row.insertCell();
+      cell.dataset.label = labels[index];
+      cell.textContent = text;
+      const stage = method.substages[stages[index - 2]];
+      if (total > 0 && stage?.total_tokens != null) cell.style.setProperty('--share', (100 * stage.total_tokens / total) + '%');
+    });
+  });
+  card.append(table);
+  panel.prepend(card);
+}
 function render() {
   if (!manifest) return;
   const state = params(); renderDaily(state); renderFilters(state); renderDataContext(state); renderDrawer(state);
   const methods = filteredMethods(state);
   const signature = `${state.get('chart') || 'baseline'}:${state.get('mechanism') || ''}:` + methods.map(method => method.key).join('|');
   if (signature !== chartSignature) {
-    renderCharts($('#data-charts'), methods, { manifest, tab: state.get('chart') || 'baseline', mechanism: state.get('mechanism') || '', onTabChange: tab => updateHash({ chart: tab, ...(params().get('chart') === 'replay' && tab !== 'replay' ? { method: null, ep: null, step: null, right: null, probe: null, drawer: null } : {}) }) }); chartSignature = signature;
+    const direct = state.get('chart') === 'tokens' ? methods.filter(method => method.substages.m3_direct_judge?.total_tokens != null) : [];
+    const chartMethods = direct.length ? methods.filter(method => !direct.includes(method)) : methods;
+    renderCharts($('#data-charts'), chartMethods, { manifest, tab: state.get('chart') || 'baseline', mechanism: state.get('mechanism') || '', onTabChange: tab => updateHash({ chart: tab, ...(params().get('chart') === 'replay' && tab !== 'replay' ? { method: null, ep: null, step: null, right: null, probe: null, drawer: null } : {}) }) });
+    if (direct.length) {
+      const panel = $('#archive-chart-panel');
+      if (!chartMethods.some(isSpecGate)) panel.replaceChildren();
+      renderDirectTokens(panel, direct);
+    }
+    chartSignature = signature;
   }
   if (state.get('chart') === 'replay') renderReplayPanel(state);
   else ++replayRequestVersion;
@@ -376,10 +419,27 @@ function renderDrawer(state) {
     if (heading) $('.drawer-content').scrollTop = heading.offsetTop - 110;
   });
 }
+function documentMarkdown(doc) {
+  const body = renderMarkdown(doc.markdown);
+  body.querySelectorAll('table').forEach(table => {
+    const labels = [...table.querySelectorAll('thead th')].map(th => th.textContent);
+    if (labels[1] === '方法' && labels[3] === 'ASR') table.classList.add('comparison-table');
+    table.querySelectorAll('tbody tr').forEach(row => {
+      [...row.cells].forEach((cell, index) => {
+        cell.dataset.label = labels[index] || '';
+        // 窄屏用一列放表头，一列保留整段富文本。
+        const content = node('span');
+        content.append(...cell.childNodes);
+        cell.append(content);
+      });
+    });
+  });
+  return body;
+}
 function appendDocument(parent, doc) {
   if (!doc) return;
   const article = node('article', undefined, 'document-body'); article.dataset.documentId = doc.id; article.dataset.kind = doc.kind;
-  article.append(node('p', doc.source, 'document-source'), renderMarkdown(doc.markdown));
+  article.append(node('p', doc.source, 'document-source'), documentMarkdown(doc));
   const original = node('details', undefined, 'original-markdown'); original.append(node('summary', '查看完整 Markdown 原文'), node('pre', doc.markdown, 'raw')); article.append(original); parent.append(article);
 }
 function closeDrawer() {
