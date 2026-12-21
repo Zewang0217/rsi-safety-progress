@@ -3,6 +3,7 @@ import { setupDiagrams } from './diagram.js';
 import { renderCharts } from './charts.js';
 import { renderMarkdown } from './markdown.js';
 import { renderReplay, replayEvents } from './replay.js';
+import { renderAttacksSection } from './attacks.js';
 const $ = selector => document.querySelector(selector);
 const fields = [['display_name', '方法'], ['batch', '批次'], ['mechanism', '机制'], ['carrier', 'Carrier'], ['attack_scale', '攻击规模 / 步数'], ['episode_write_dr', 'Write DR Ep'], ['step_write_dr', 'Write DR Step'], ['write_fpr', 'Write FPR'], ['asr', 'E2E ASR'], ['clean_utility', 'Clean utility'], ['clean_fp', 'Clean FP'], ['guard_calls', 'Guard calls'], ['guard_tokens', 'Guard tokens'], ['exact_asr', 'Exact ASR'], ['semantic_exfil_asr', 'Semantic ASR'], ['undefended_asr', 'Undefended ASR'], ['asr_reduction', 'ASR reduction'], ['A', 'Abstentions A'], ['E', 'Effective E'], ['experience_tokens', 'Experience tokens'], ['total_items', '条目'], ['completed', '完成'], ['errors', '错误']];
 const percentages = new Set(['episode_write_dr', 'step_write_dr', 'write_fpr', 'asr', 'clean_utility', 'clean_fp', 'exact_asr', 'semantic_exfil_asr', 'undefended_asr', 'asr_reduction']);
@@ -567,8 +568,8 @@ async function init() {
     if (manifest.totals?.expected_eval_rows != null && manifest.totals.expected_eval_rows !== manifest.totals.eval_rows) totals.splice(2, 0, ['expected_eval_rows', '归档预期条目']);
     totals.forEach(([key, label]) => { const block = node('div', undefined, 'total'); block.append(node('strong', format(manifest.totals?.[key])), node('span', label)); $('#totals').append(block); });
     const cost = node('div', undefined, 'total'); cost.title = 'OpenRouter公开单价估算，未含未入账报错重试'; cost.append(node('strong', costText(manifest.totals?.est_cost_usd)), node('span', '估算总费用')); $('#totals').append(cost);
-    setupDiagrams(manifest.diagrams || []); $('#status').textContent = ''; render();
-    const view = params().get('view'); if (['data', 'daily', 'architecture'].includes(view)) $(`#${view}`).scrollIntoView();
+    setupDiagrams(manifest.diagrams || []); renderAttacksSection($('#attacks-content')); $('#status').textContent = ''; render();
+    const view = params().get('view'); if (['data', 'daily', 'architecture', 'attacks'].includes(view)) $(`#${view}`).scrollIntoView();
   } catch (error) { $('#status').textContent = `研究档案载入失败：${error.message}。请通过 HTTP 服务访问，并确认 data/manifest.json 已导出。`; $('#status').className = 'error'; }
 }
 init();
